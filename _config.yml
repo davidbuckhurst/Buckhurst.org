@@ -1,3 +1,24 @@
-theme: jekyll-theme-minimal
-title: Octocat's homepage
-description: Bookmark this to keep an eye on my project updates!
+title: David Buckhurst
+description: Games, escape rooms and photographs of the sky by David Buckhurst.
+url: http://www.buckhurst.org
+
+# Details shown on the About page. Anything left blank is not shown.
+github: davidbuckhurst
+email:
+
+markdown: kramdown
+
+collections:
+  games: {output: true, permalink: "/games/:name/"}
+  escape-rooms: {output: true, permalink: "/escape-rooms/:name/"}
+  astro: {output: true, permalink: "/astro/:name/"}
+
+defaults:
+  - scope: {type: games}
+    values: {layout: item, section: games}
+  - scope: {type: escape-rooms}
+    values: {layout: item, section: escape-rooms}
+  - scope: {type: astro}
+    values: {layout: item, section: astro}
+
+exclude: [README.md]

@@ -1,0 +1,12 @@
+{% include head.html %}
+<body class="page {{ page.section }}">
+<header>
+  <nav class="chain" aria-label="Main">
+    <a class="home" href="{{ '/' | relative_url }}">Home</a>
+    {% for s in site.data.sections %}<a class="{{ s.id }}" href="{{ s.url | relative_url }}"{% if page.section == s.id %} aria-current="{% if page.url == s.url %}page{% else %}true{% endif %}"{% endif %}>{{ s.title }}</a>
+    {% endfor %}
+  </nav>
+</header>
+<main>{{ content }}</main>
+</body>
+</html>

@@ -1,0 +1,8 @@
+---
+layout: page
+---
+<h1>{{ page.title }}</h1>
+<p class="lead">{{ page.summary }}</p>
+{% if page.image %}{% if page.full %}<a class="full" href="{{ page.full | relative_url }}"><img src="{{ page.image | relative_url }}" alt="{{ page.alt | escape }}"><span>View full size</span></a>{% else %}<img src="{{ page.image | relative_url }}" alt="{{ page.alt | escape }}">{% endif %}{% endif %}
+<div class="prose">{{ content }}</div>
+{% if page.link %}<p><a class="more" href="{{ page.link }}">{{ page.link_text }}</a></p>{% endif %}

@@ -1,0 +1,6 @@
+<ul class="discs">
+{% assign items = site[page.section] | sort: 'order' %}
+{% for p in items %}
+<li><a href="{{ p.url | relative_url }}"{% if p.image %} class="photo" style="background-image:url('{{ p.image | relative_url }}');background-size:{{ p.disc_size | default: 'cover' }};background-position:{{ p.disc_pos | default: 'center' }}"{% endif %}><span>{{ p.title }}</span></a><p>{{ p.summary }}</p></li>
+{% endfor %}
+</ul>

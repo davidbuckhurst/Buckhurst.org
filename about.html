@@ -1,0 +1,12 @@
+---
+layout: page
+title: About
+section: about
+permalink: /about/
+---
+<h1>I'm David Buckhurst</h1>
+<p class="lead">I make small games and escape rooms, and I photograph the sky.</p>
+<dl>
+{% if site.email %}<div><dt>Email</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div>{% endif %}
+{% if site.github %}<div><dt>GitHub</dt><dd><a href="https://github.com/{{ site.github }}">{{ site.github }}</a></dd></div>{% endif %}
+</dl>
