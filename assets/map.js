@@ -32,16 +32,9 @@
     if (back) el.setAttribute('aria-label', 'Back to ' + n.label);
     else el.removeAttribute('aria-label');
     const reachable = kind === 'centre' || kind === 'bud';
-    el.tabIndex = reachable ? 0 : -1;
+    el.tabIndex = kind === 'bud' ? 0 : -1;   // the middle circle is only a label
     if (reachable) el.removeAttribute('aria-hidden');
     else el.setAttribute('aria-hidden', 'true');
-    const span = el.firstElementChild;
-    span.textContent = n.label;
-    if (kind === 'centre' && n.near.length > 1 && n !== root) {
-      const all = document.createElement('small');
-      all.textContent = 'See all';
-      span.append(all);
-    }
   };
 
   const layout = () => {
@@ -267,7 +260,7 @@
     const n = byEl.get(e.target.closest('a'));
     if (!n || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     if (leaving) return e.preventDefault();
-    if (n === open) { if (n === root) e.preventDefault(); return; }
+    if (n === open) return e.preventDefault();
     if ('spin' in n.el.dataset) return;   // spin.js takes these out of the site
     e.preventDefault();
     if (n === root || n.near.length > 1) {
