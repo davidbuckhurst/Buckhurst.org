@@ -1,0 +1,10 @@
+# The stops on the Japan trip, in order. Each post in japan/ names its stop.
+# "pattern" is a traditional pattern in japan/patterns.
+- {id: setting-off, title: Setting off, kanji: 出発, pattern: tatewaku}
+- {id: tokyo, title: Tokyo, kanji: 東京, pattern: asanoha}
+- {id: kyoto, title: Kyoto, kanji: 京都, pattern: shippo}
+- {id: kanazawa, title: Kanazawa, kanji: 金沢, pattern: kikko}
+- {id: hiroshima, title: Hiroshima, kanji: 広島, pattern: seigaiha}
+- {id: osaka, title: Osaka, kanji: 大阪, pattern: masu}
+- {id: hakone, title: Hakone, kanji: 箱根, pattern: uroko}
+- {id: tokyo-again, title: Tokyo again, kanji: 再び東京, pattern: asanoha}

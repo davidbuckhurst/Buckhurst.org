@@ -5,35 +5,58 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% unless page.welcome %}{{ page.title | escape }} | {% endunless %}japan.buckhurst.org</title>
 <meta name="description" content="Our Japan travel blog, October and November 2009.">
+<meta name="theme-color" content="#1b2a4e">
 <link rel="icon" href="{{ '/assets/icon.svg' | relative_url }}" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ '/japan/japan.css' | relative_url }}">
 </head>
-<body>
 {% assign posts = site.pages | where: "layout", "japan" | where_exp: "p", "p.posted" | sort: "posted" %}
-<header><a href="{{ '/japan/' | relative_url }}">japan.buckhurst.org</a></header>
-<div class="cols">
-<main>
+{% assign stops = site.data.japan_stops %}
+{% assign stop = stops | where: "id", page.stop | first %}
+<body class="{% if page.welcome %}seigaiha{% else %}{{ stop.pattern }}{% endif %}">
+<header class="band">
+<div class="bar"><a href="{{ '/japan/' | relative_url }}">japan.buckhurst.org</a><a href="{{ '/' | relative_url }}">buckhurst.org</a></div>
+{% if page.welcome %}<div class="hero welcome">
+<div>
 <h1>{{ page.title }}</h1>
-{% if page.posted %}<p class="posted">{{ page.posted | date: "%-d %B %Y, %H:%M" }}</p>{% endif %}
-<div class="{% if page.welcome %}welcome{% else %}post{% endif %}">
-{{ content }}</div>
-<nav class="step" aria-label="Posts in order">
-{% if page.welcome %}<a class="next" href="{{ posts[0].url | relative_url }}">Start: {{ posts[0].title }} &rarr;</a>
-{% else %}{% for p in posts %}{% if p.url == page.url %}{% unless forloop.first %}{% assign i = forloop.index0 | minus: 1 %}<a href="{{ posts[i].url | relative_url }}">&larr; {{ posts[i].title }}</a>{% endunless %}
-{% unless forloop.last %}<a class="next" href="{{ posts[forloop.index].url | relative_url }}">{{ posts[forloop.index].title }} &rarr;</a>{% endunless %}{% endif %}{% endfor %}{% endif %}
-</nav>
-</main>
+{{ content }}<a class="start" href="{{ posts[0].url | relative_url }}">Start: {{ posts[0].title }}</a>
+</div>
+<nav class="route" aria-label="Stops"><ol>
+{% for s in stops %}<li><a href="#{{ s.id }}">{{ s.title }} <span lang="ja">{{ s.kanji }}</span></a></li>
+{% endfor %}</ol></nav>
+</div>
+{% else %}<div class="hero">
+<div>
+<a class="stop" href="{{ '/japan/' | relative_url }}#{{ stop.id }}">{{ stop.title }}</a>
+<h1>{{ page.title }}</h1>
+<p class="posted">{{ page.posted | date: "%-d %B %Y, %H:%M" }}</p>
+</div>
+<p class="kanji" lang="ja" aria-hidden="true">{{ stop.kanji }}</p>
+</div>
+{% endif %}</header>
+{% if page.welcome %}<main class="trip">
+{% for s in stops %}{% assign here = posts | where: "stop", s.id %}<section id="{{ s.id }}" class="{{ s.pattern }}">
+<h2>{{ s.title }} <span lang="ja">{{ s.kanji }}</span></h2>
+<ul class="cards">
+{% for p in here %}<li><a href="{{ p.url | relative_url }}"><span class="pic">{% if p.photo %}<img src="{{ '/japan/photos/' | append: p.photo | relative_url }}" alt="" loading="lazy">{% endif %}</span><strong>{{ p.title }}</strong><time datetime="{{ p.posted | date: '%Y-%m-%d' }}">{{ p.posted | date: "%-d %B" }}</time></a></li>
+{% endfor %}</ul>
+</section>
+{% endfor %}</main>
+{% else %}<div class="cols">
+<main class="post">
+{{ content }}</main>
 <nav class="list" aria-label="Travel blog">
-<ul>
-<li><a href="{{ '/japan/' | relative_url }}"{% if page.welcome %} aria-current="page"{% endif %}>Welcome...</a></li>
-<li><a href="{{ '/' | relative_url }}">buckhurst.org</a></li>
-</ul>
-<h2>Travel Blog</h2>
-<ol>
-{% for p in posts %}<li><a href="{{ p.url | relative_url }}"{% if p.url == page.url %} aria-current="page"{% endif %}>{{ p.title }}</a></li>
+{% assign here = posts | where: "stop", page.stop %}<ol>
+{% for s in stops %}<li>{% if s.id == page.stop %}<strong>{{ s.title }}</strong><ol>
+{% for p in here %}<li><a href="{{ p.url | relative_url }}"{% if p.url == page.url %} aria-current="page"{% endif %}>{{ p.title }}</a></li>
+{% endfor %}</ol>{% else %}<a href="{{ '/japan/' | relative_url }}#{{ s.id }}">{{ s.title }}</a>{% endif %}</li>
 {% endfor %}</ol>
 </nav>
 </div>
-</body>
+<nav class="step" aria-label="Posts in order">
+{% for p in posts %}{% if p.url == page.url %}{% unless forloop.first %}{% assign i = forloop.index0 | minus: 1 %}<a href="{{ posts[i].url | relative_url }}"><small>Previous</small>{{ posts[i].title }}</a>{% endunless %}
+{% unless forloop.last %}<a class="next" href="{{ posts[forloop.index].url | relative_url }}"><small>Next</small>{{ posts[forloop.index].title }}</a>{% endunless %}{% endif %}{% endfor %}
+</nav>
+{% endif %}</body>
 </html>
