@@ -12,7 +12,7 @@
         {% if site[s.id] %}{% assign items = site[s.id] | sort: 'order' %}
         {% else %}{% assign items = '' | split: '' %}{% endif %}
         {% if items.size > 0 %}<ul>
-          {% for i in items limit: 6 %}{% assign name = i.short | default: i.title %}<li><a class="{{ s.id }}-item"{% if name.size > 20 %} data-long{% endif %} href="{% if i.visit %}{{ i.visit }}" data-spin="{% else %}{{ i.url | relative_url }}{% endif %}"{% if i.image %} data-photo="{{ i.image | relative_url }}" style="--photo:url('{{ i.image | relative_url }}');--size:{{ i.disc_size | default: 'cover' }};--pos:{{ i.disc_pos | default: 'center' }}"{% endif %}><span>{{ name }}</span></a></li>
+          {% for i in items limit: 6 %}{% assign name = i.short | default: i.title %}<li><a class="{{ s.id }}-item"{% assign words = name | split: ' ' %}{% if name.size > 20 or words.size == 1 and name.size > 10 %} data-long{% endif %} href="{% if i.visit %}{{ i.visit }}" data-spin="{% else %}{{ i.url | relative_url }}{% endif %}"{% if i.image %} data-photo="{{ i.image | relative_url }}" style="--photo:url('{{ i.image | relative_url }}');--size:{{ i.disc_size | default: 'cover' }};--pos:{{ i.disc_pos | default: 'center' }}"{% endif %}><span>{{ name }}</span></a></li>
           {% endfor %}</ul>{% endif %}
         </li>
       {% endfor %}
