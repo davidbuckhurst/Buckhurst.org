@@ -12,6 +12,7 @@ collections:
   games: {output: true, permalink: "/games/:name/"}
   escape-rooms: {output: true, permalink: "/escape-rooms/:name/"}
   astro: {output: true, permalink: "/astro/:name/"}
+  travel: {output: false}   # each one only points at pages kept elsewhere
 
 defaults:
   - scope: {type: games}

@@ -5,9 +5,10 @@ David Buckhurst's homepage. GitHub Pages builds it with Jekyll from `main`: push
 ## Changing things
 
 - **Games, Escape Rooms, Astro:** add a Markdown file to `_games`, `_escape-rooms` or `_astro`. `order` sets its position and `short` is an optional shorter name for the circle. For a picture, put it in `assets/images` and name it in `image`. For a photo that fills the width of its page, add a full-size copy as `full`, with its pixel width and height as `full_size`. Set `visit` to another site's address and the circle goes straight out to that site instead of opening a page here. `exit` picks the animation that plays once, on the click that opens the game itself: `spin`, `numbers`, `pixels`, `brush` or `shutdown`.
+- **Travel:** add a Markdown file to `_travel` in the same way, with the address of the trip's own pages as `permalink`. Japan points at `/japan/`.
 - **About text:** `about.html`.
 - **Contact details:** set `email` and `github` in `_config.yml`. Blank ones are not shown.
-- **Sections:** listed in `_data/sections.yml`. A new one also needs a page like `games.html` and an entry in `_config.yml`. One that is a single page, such as About or Japan, only needs its `url`.
+- **Sections:** listed in `_data/sections.yml`. A new one also needs a page like `games.html` and an entry in `_config.yml`. One that is a single page, such as About, only needs its `url`.
 - **Japan:** the 2009 travel blog, one file per post in `japan`, with its own look in `_layouts/japan.html`.
 - **Greys:** the first line of `assets/site.css`.
 
