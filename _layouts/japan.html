@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% unless page.welcome %}{{ page.title | escape }} | {% endunless %}japan.buckhurst.org</title>
+<meta name="description" content="Our Japan travel blog, October and November 2009.">
+<link rel="icon" href="{{ '/assets/icon.svg' | relative_url }}" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/japan/japan.css' | relative_url }}">
+</head>
+<body>
+{% assign posts = site.pages | where: "layout", "japan" | where_exp: "p", "p.posted" | sort: "posted" %}
+<header><a href="{{ '/japan/' | relative_url }}">japan.buckhurst.org</a></header>
+<div class="cols">
+<main>
+<h1>{{ page.title }}</h1>
+{% if page.posted %}<p class="posted">{{ page.posted | date: "%-d %B %Y, %H:%M" }}</p>{% endif %}
+<div class="{% if page.welcome %}welcome{% else %}post{% endif %}">
+{{ content }}</div>
+<nav class="step" aria-label="Posts in order">
+{% if page.welcome %}<a class="next" href="{{ posts[0].url | relative_url }}">Start: {{ posts[0].title }} &rarr;</a>
+{% else %}{% for p in posts %}{% if p.url == page.url %}{% unless forloop.first %}{% assign i = forloop.index0 | minus: 1 %}<a href="{{ posts[i].url | relative_url }}">&larr; {{ posts[i].title }}</a>{% endunless %}
+{% unless forloop.last %}<a class="next" href="{{ posts[forloop.index].url | relative_url }}">{{ posts[forloop.index].title }} &rarr;</a>{% endunless %}{% endif %}{% endfor %}{% endif %}
+</nav>
+</main>
+<nav class="list" aria-label="Travel blog">
+<ul>
+<li><a href="{{ '/japan/' | relative_url }}"{% if page.welcome %} aria-current="page"{% endif %}>Welcome...</a></li>
+<li><a href="{{ '/' | relative_url }}">buckhurst.org</a></li>
+</ul>
+<h2>Travel Blog</h2>
+<ol>
+{% for p in posts %}<li><a href="{{ p.url | relative_url }}"{% if p.url == page.url %} aria-current="page"{% endif %}>{{ p.title }}</a></li>
+{% endfor %}</ol>
+</nav>
+</div>
+</body>
+</html>
