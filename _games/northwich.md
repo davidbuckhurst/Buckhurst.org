@@ -7,6 +7,7 @@ alt: Northwich high street at night in pixel art, from the game.
 disc_size: auto 130%
 disc_pos: 50% 60%
 link: /northwich/
+exit: pixels
 link_text: Play the game
 ---
 Ray is a salt miner who has been stuck underground since February 1984. He climbs out of the hole where a shop used to be, on the night of the Christmas lights, and all he wants to do is clock off.

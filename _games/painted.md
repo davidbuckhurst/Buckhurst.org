@@ -7,6 +7,7 @@ alt: A village at night in swirling brush strokes, from the game.
 disc_size: auto 130%
 disc_pos: 50% 50%
 link: /painted/
+exit: brush
 link_text: Play the game
 ---
 Wren leaned in to read the label of a painting, and fell in. Vincent has run out of yellow and blue, and he can't finish his night without them.

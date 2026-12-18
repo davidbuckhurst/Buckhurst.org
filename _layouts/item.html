@@ -5,4 +5,5 @@ layout: page
 <p class="lead">{{ page.summary }}</p>
 {% if page.image %}{% if page.full %}<img class="full" src="{{ page.full | relative_url }}" alt="{{ page.alt | escape }}" width="{{ page.full_size[0] }}" height="{{ page.full_size[1] }}" style="max-width:{{ page.full_size[0] }}px;background-image:url('{{ page.image | relative_url }}')">{% else %}<img src="{{ page.image | relative_url }}" alt="{{ page.alt | escape }}">{% endif %}{% endif %}
 <div class="prose">{{ content }}</div>
-{% if page.link %}<p><a class="more" href="{{ page.link }}">{{ page.link_text }}</a></p>{% endif %}
+{% if page.link %}<p><a class="more" href="{{ page.link }}"{% if page.exit %} data-spin="{{ page.exit }}"{% endif %}>{{ page.link_text }}</a></p>{% endif %}
+{% if page.exit %}<script src="{{ '/assets/spin.js' | relative_url }}"></script>{% endif %}
