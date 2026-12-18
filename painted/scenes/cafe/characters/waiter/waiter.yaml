@@ -1,0 +1,6 @@
+name: the waiter
+frames: 2
+fps: 1
+color: "#f3ecc8"
+blocks: [-8, -3, 16, 4]
+look: The waiter. White apron, one smear of yellow, and a tray with one coffee.

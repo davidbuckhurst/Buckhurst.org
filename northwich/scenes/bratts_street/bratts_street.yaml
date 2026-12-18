@@ -1,0 +1,86 @@
+# =============================================================================
+#  SCENE: Bratts.  The picture is bratts_street.png in this folder (buildings and ground, with a see-through sky).
+#  Coordinates are pixels on a 320 x 144 screen: [x, y], from the top-left.
+# =============================================================================
+
+name: Bratts
+
+# pictures drawn BEHIND the scene picture: the sky, then clouds that drift sideways (px per second)
+behind:
+  - sky.png
+  - { image: clouds.png, drift: 3 }
+
+scale: [102, 0.55, 140, 0.72]
+
+walkable:
+  - rect 8 102 304 38
+
+exits:
+  - { name: Town Bridge, area: [0, 100, 14, 44], to: town_bridge, at: [296, 124], facing: left }
+  - { name: Boots and WH Smiths, area: [306, 100, 14, 44], to: high_street, at: [24, 124], facing: right }
+
+# items that belong to this scene (items/<name>/)
+items: [stick]
+
+# ---- who is here: characters/<name>/<name>.yaml + .png (what each IS); this scene says where they stand and what they say ----
+characters:
+  gary:
+    at: [244, 108]
+    walk: [244, 114]
+    talk: SQUAAAAWK.
+    give:
+      pie: Not a chance.
+
+# ---- scenery and things you can click or pick up (pictures are in this scene's objects/ folder) ----
+objects:
+  clouds_bs:
+    name: dusk clouds
+    area: [0, 0, 320, 8]
+    z: 0
+  bratts:
+    name: Bratts
+    area: [0, 0, 252, 100]
+    z: 2
+    look: Bratts. Shut.
+  bratts_sign:
+    name: Bratts sign
+    area: [0, 60, 252, 14]
+    z: 6
+    look: 'The sign reads: "Closed due to abandonment of high street."'
+  bratts_windows:
+    name: Bratts windows
+    area: [8, 74, 46, 26]
+    z: 5
+  bratts_windows2:
+    name: Bratts windows
+    area: [118, 74, 46, 26]
+    z: 5
+  bratts_windows3:
+    name: Bratts windows
+    area: [172, 74, 46, 26]
+    z: 5
+  bratts_door:
+    name: Bratts doors
+    area: [62, 76, 48, 24]
+    z: 5
+    walk: [86, 108]
+  butchers:
+    name: Adams Butchers
+    area: [254, 28, 66, 72]
+    z: 2
+    look: Adams Butchers. Shut.
+  bin:
+    name: litter bin
+    image: objects/litter_bin.png
+    at: [212, 112]
+    walk: [212, 117]
+    blocks: [-6, -3, 12, 4]
+    look: A litter bin.
+  stick:
+    name: lolly stick
+    image: objects/lolly_stick.png
+    at: [196, 125]
+    walk: [196, 129]
+    takeable: stick
+    pickup_msg: A lolly stick.
+    look: A lolly stick.

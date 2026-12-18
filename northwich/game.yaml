@@ -1,0 +1,107 @@
+# =============================================================================
+#  NORTHWICH: THE ADVENTURE GAME
+#  Ray, a Northwich salt miner trapped underground since 1984 (and not a day older), walks out into Christmas lights night.
+#  The whole town still knows him, and nobody seems remotely surprised. Shops sinking into the old salt workings is the town's
+#  way of not talking about the decline of the high street.
+#
+#  game.yaml                      the game itself: title, hero, start, item combinations, hints, intro
+#  characters/ray/                the hero: ray.png + ray.yaml
+#  scenes/<name>/                 one folder per scene, holding EVERYTHING in that scene:
+#    <name>.png + <name>.yaml       the picture, and where you can walk / exits / what is here / what people say
+#    characters/<who>/                the people in this scene (<who>.png + <who>.yaml)
+#    items/<what>/                    the items found in this scene (<what>.png + <what>.yaml)
+#
+#  Five scenes, west to east:
+#     Town Bridge  <->  Bratts  <->  High Street  <->  Library Square  <->  The Penny Black
+# =============================================================================
+
+title: NORTHWICH
+subtitle: The Adventure Game
+
+hero: ray                      # characters/ray/
+
+start:
+  scene: high_street
+  at: [166, 103]                # the middle of the pit that opens where Scoops stood
+  facing: right
+
+scenes: [town_bridge, bratts_street, high_street, library_square, penny_black]
+
+combine:
+  - items: [gum, stick]
+    do:
+      - remove: [gum, stick]
+      - sound: combine
+      - take: gumstick
+      - ray: Sticky stick.
+  - items: [choc, tweezers]
+    do:
+      - remove: choc
+      - sound: combine
+      - take: foil
+      - ray: Foil, in one piece.
+  - items: [foil, sellotape]
+    do:
+      - remove: [foil, sellotape]
+      - sound: combine
+      - take: fuse
+      - ray: A foil fuse.
+
+hints:
+  - if: lights_on
+    say: Job done.
+  - if: [has card, bridge_closed]
+    say: Use the card on the time clock.
+  - if: has card
+    say: The time clock by the Town Bridge needs a fuse.
+  - if: has key
+    say: The key opens my locker in Library Square.
+  - if: has pie
+    say: Give the pie to Dave.
+  - if: has coin
+    say: Take the coin to Maureen.
+  - if: has gumstick
+    say: Use the sticky stick on the storm drain.
+  - if: [has gum, has stick]
+    say: Combine the gum and the stick.
+  - if: [has fuse, not bridge_closed]
+    say: Use the fuse on the time clock.
+  - if: [has foil, has sellotape, not bridge_closed]
+    say: Combine the foil and the sellotape.
+  - if: [has foil, not bridge_closed]
+    say: I need sellotape.
+  - if: [has choc, has tweezers, not bridge_closed]
+    say: Use the tweezers on the chocolate coin.
+  - if: [has choc, not bridge_closed]
+    say: I need tweezers.
+  - if: [has tweezers, not bridge_closed]
+    say: I need a chocolate coin.
+  - if: [has stick, not has gum]
+    say: I need something sticky.
+  - if: [has gum, not has stick]
+    say: I need a stick.
+  - if: not bridge_closed
+    say: The time clock needs a fuse. Foil might do it.
+  - if: not dave_awake
+    say: Dave has my locker key. A hot pie should wake him.
+  - say: Time to clock off.
+
+intro:
+  - hero.hide: true
+  - fade: { color: black, ms: 0 }
+  - wait: 300
+  - fade: clear
+  - wait: 700
+  - sound: creak
+  - particles: { at: [166, 101], spread: 16, ms: 3600, rate: 34, rise: 38 }
+  - scoops.play: sinking
+  - sound: thud
+  - set: shop_sunk
+  - wait: 1200
+  - sound: creak
+  - particles: { at: [166, 102], spread: 10, ms: 3400, rate: 46, rise: 46 }
+  - hero.rise: 2200
+  - wait: 300
+  - hero.jump_to: { to: [166, 124], ms: 700, height: 20 }
+  - ray: February 1984. Still on shift.
+  - ray: I need to clock off.

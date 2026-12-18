@@ -1,0 +1,9 @@
+# CHARACTER: Ray Hulme, the player character: a Northwich salt miner. The picture is ray.png in this folder:
+# a strip of equal-sized frames, all facing right.
+name: Ray
+color: "#ffc266"              # the colour of his speech
+frame_size: [24, 44]          # width, height of ONE frame
+idle: 0                       # frame numbers, counting from 0
+walk: [1, 0, 2, 0]
+talk: [3, 4, 5, 4]            # a list of frames is cycled while he speaks
+walk_fps: 7

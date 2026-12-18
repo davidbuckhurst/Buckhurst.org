@@ -1,0 +1,161 @@
+# =============================================================================
+#  SCENE: The Wheat Field.   wheatfield.png is the 4x picture of the 320x144 screen.
+# =============================================================================
+
+name: The Wheat Field
+
+scale: [102, 0.55, 140, 0.85]
+
+walkable:
+  - rect 8 104 304 36
+
+exits:
+  - { name: The Village, area: [0, 100, 14, 44], to: village, at: [296, 124], facing: left }
+
+items: [letter]
+
+characters:
+  vincent:
+    at: [215, 114]
+    walk: [215, 120]
+    talk:
+      - vincent: Shh. I am painting.
+      - dialogue: vincent
+    give:
+      yellow:
+        - remove: yellow
+        - set: gave_yellow
+        - vincent: Yellow! Cadmium! The stars!
+        - if: gave_blue
+          then:
+            - run: finish_painting
+      blue:
+        - remove: blue
+        - set: gave_blue
+        - vincent: Blue! The whole night!
+        - if: gave_yellow
+          then:
+            - run: finish_painting
+  crow:
+    at: [95, 114]
+    walk: [95, 120]
+    talk:
+      - crow: Caw.
+      - dialogue: crow
+
+objects:
+  easel:
+    name: easel
+    sprites:
+      blank: objects/easel_blank.png
+      done: objects/easel_done.png
+    sprite: blank
+    at: [252, 112]
+    walk: [252, 120]
+    blocks: [-12, -4, 24, 4]
+    look:
+      - if: painting_done
+        then: The night, finished. It looks like the sky on the other side of the glass.
+        else: A canvas with a few grey lines. It needs colour.
+  letter:
+    name: letter
+    image: objects/letter.png
+    at: [150, 128]
+    walk: [150, 132]
+    takeable: letter
+    pickup_msg: A letter. A bit pecked.
+    look: A letter lying on the path. Addressed to Roulin.
+  wheat:
+    name: wheat
+    area: [0, 76, 320, 26]
+    z: 1
+    look: Wheat, moving like water.
+  crow_sky:
+    name: crow sky
+    area: [0, 0, 320, 70]
+    z: 0
+    look: A stormy sky full of crows. They look like they're up to something.
+
+scripts:
+  finish_painting:
+    - lock: true
+    - vincent: Blue for the night. Yellow for the stars.
+    - vincent: Watch.
+    - sound: win
+    - easel.sprite: done
+    - set: painting_done
+    - wait: 800
+    - wren: It's the whole sky.
+    - vincent: Now it is finished. And so are you.
+    - wren: I only wanted to read the label.
+    - fade: { color: "#ffffff", ms: 1500 }
+    - end:
+        - PAINTED
+        - The night is finished.
+        - Wren steps back out of the frame.
+        - The gallery label now reads "with visitor".
+        - Thanks for playing!
+
+dialogues:
+  vincent:
+    - ask: What are you painting?
+      then:
+        - vincent: The night.
+        - vincent: But I have no yellow for the stars and no blue for the sky.
+      next:
+        - ask: Can I help?
+          then:
+            - vincent: Bring me yellow and blue.
+
+    - ask: Are you really Vincent van Gogh?
+      then:
+        - vincent: Who else would be out here?
+        - wren: Fair.
+
+    - ask: What happened to your ear?
+      then:
+        - vincent: Don't.
+
+    # unlocked by the first paint being handed over
+    - ask: How is it coming along?
+      if: [gave_yellow, not gave_blue]
+      then:
+        - vincent: Yellow, yes. Now I need blue.
+
+    - ask: How is it coming along?
+      if: [gave_blue, not gave_yellow]
+      then:
+        - vincent: Blue, yes. Now I need yellow.
+
+    - ask: Is it good?
+      persistent: true
+      then:
+        - vincent: It will be.
+
+    - ask: Goodbye.
+      exit: true
+      then:
+        - vincent: Shh.
+
+  crow:
+    - ask: Did you steal a letter?
+      then:
+        - crow: Caw. Maybe.
+        - crow: Paper is boring.
+        - crow: It is on the path.
+
+    - ask: What do you do all day?
+      then:
+        - crow: Circle.
+        - wren: Sounds nice.
+        - crow: It is not.
+
+    - ask: Caw?
+      persistent: true
+      then:
+        - crow: Caw.
+
+    - ask: Goodbye.
+      exit: true
+      then:
+        - crow: Caw.

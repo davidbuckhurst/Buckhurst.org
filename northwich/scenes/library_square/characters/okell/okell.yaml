@@ -1,0 +1,6 @@
+# CHARACTER: okell. okell.png is in this folder (a strip of 2 animation frames unless it has `sprites`).
+name: Sandra, librarian
+frames: 2
+fps: 1
+color: "#9be8b0"
+look: Sandra, the librarian.

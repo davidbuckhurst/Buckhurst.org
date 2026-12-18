@@ -7,8 +7,8 @@ a{color:inherit;text-decoration-thickness:1px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* Every circle is an outline. The fill hides the lines that run behind it. */
-#map a,.chain a,.discs a{display:grid;place-items:center;border-radius:50%;background-color:var(--bg);box-shadow:inset 0 0 0 1px var(--line);text-align:center;text-decoration:none;line-height:1.15}
-#map a:hover,.chain a:hover,.discs a:hover,.chain a[aria-current]{box-shadow:inset 0 0 0 2px var(--ink)}
+#map a,.discs a{display:grid;place-items:center;border-radius:50%;background-color:var(--bg);box-shadow:inset 0 0 0 1px var(--line);text-align:center;text-decoration:none;line-height:1.15}
+#map a:hover,.discs a:hover{box-shadow:inset 0 0 0 2px var(--ink)}
 
 /* Front page. Without JavaScript the circles are a wrapping set of links. */
 .map ul{list-style:none;margin:0;padding:8px;display:flex;flex-wrap:wrap;gap:8px}
@@ -18,30 +18,47 @@ a{color:inherit;text-decoration-thickness:1px}
 .live svg{position:absolute;inset:0;width:100%;height:100%}
 .live line{stroke:var(--faint);stroke-width:1}
 #map.live a{position:absolute;left:0;top:0;width:var(--d);height:var(--d);transform:translate(var(--x),var(--y));font-size:max(13px,calc(var(--d)*.12))}
+#map.live a[data-long]{font-size:max(11px,calc(var(--d)*.12))}
 .live a span{max-width:90%}
 #map a.home{background-color:var(--shade)}
 .live a.back::before{content:"";position:absolute;inset:-10px}
 .live a.back span{position:absolute;left:100%;top:50%;transform:translateY(-50%);padding-left:10px;max-width:none;white-space:nowrap;font-size:clamp(14px,2.2vmin,19px)}
-.live a.centre{font-weight:200}
+.live a:not(.centre) span{opacity:var(--label,1)}
+.live a.centre{font-weight:200;z-index:1}
 .live a small{display:block;font-weight:300;font-size:max(13px,.5em);margin-top:.5em;text-decoration:underline}
 .live a.dot,.live a.off{pointer-events:none}.live a.dot span,.live a.off span{display:none}
-.live a.off{visibility:hidden}
+.live:not(.moving) a.off{visibility:hidden}
 
-/* Inner pages: the menu is a zigzag of linked circles. */
-.page{--w:min(104px,calc((100vw - 32px)/4.45))}
-header{padding:24px 16px 0 max(16px,5vw)}
-.chain{display:flex;height:calc(var(--w)*1.85)}
-.chain a{position:relative;flex:none;width:var(--w);height:var(--w);margin-right:calc(var(--w)*-.15);font-size:clamp(13px,calc(var(--w)*.17),17px)}
-.chain a:nth-child(even){transform:translateY(calc(var(--w)*.85))}
-/* Centres are .85w across and .85w down from each other: 1.202w apart at 45 degrees. */
-.chain a:not(:last-child)::after{content:"";position:absolute;left:50%;top:50%;width:calc(var(--w)*.202);height:1px;background:var(--line);transform-origin:0 0;transform:rotate(45deg) translateX(calc(var(--w)*.5))}
-.chain a:nth-child(even)::after{transform:rotate(-45deg) translateX(calc(var(--w)*.5))}
-main{padding:clamp(32px,6vw,72px) max(16px,5vw) 72px;max-width:1240px}
+/* The circle being zoomed into, with its photo fading in, and the page that fades in over it. */
+.live a.target{z-index:2}
+.live a.target::after{content:"";position:absolute;inset:1px;border-radius:50%;background:var(--photo,none) var(--pos,center)/var(--size,cover) no-repeat;opacity:var(--zoom,0)}
+.live a.target[data-photo] span{opacity:calc(1 - var(--zoom,0)*2)}
+.sheet{position:fixed;inset:0;z-index:3;overflow:hidden;background:var(--bg);opacity:0}
+
+/* Coming from an inner page's menu: the old page fades behind the growing circles. */
+.sheet.under{z-index:-1;background:none}
+.under .chain a::before,.under .chain a::after{display:none}
+.live.unfold a.centre span{opacity:var(--label,1)}
+
+/* Inner pages: the menu is a slim line of small linked nodes, named underneath. */
+.page{--pad:clamp(4px,calc((100vw - 265px)/10),26px)}
+header{padding:16px 16px 0 max(16px,5vw)}
+.chain{display:flex;margin-left:calc(-1*var(--pad))}
+.chain a{position:relative;flex:none;padding:30px var(--pad) 8px;font-size:13px;line-height:1.2;text-align:center;white-space:nowrap;text-decoration:none;color:#b4b4b4}
+.chain a::before{content:"";position:absolute;z-index:1;left:calc(50% - 7px);top:9px;width:14px;height:14px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.chain a.home::before{background:var(--shade)}
+.chain a::after{content:"";position:absolute;left:0;right:0;top:16px;height:1px;background:var(--faint)}
+.chain a:first-child::after{left:50%}.chain a:last-child::after{right:50%}
+.chain a:hover,.chain a[aria-current]{color:var(--ink)}
+.chain a:hover::before,.chain a[aria-current]::before{box-shadow:inset 0 0 0 2px var(--ink)}
+main{padding:clamp(28px,4vw,48px) max(16px,5vw) 72px;max-width:1240px}
 h1{font-size:clamp(36px,7vw,84px);line-height:1.05;font-weight:200;margin:0 0 .4em;text-wrap:balance;overflow-wrap:break-word}
 .lead{font-size:clamp(20px,2.6vw,28px);line-height:1.35;font-weight:200;margin:0 0 1.4em;max-width:34em}
 .prose{max-width:38em}.prose pre{overflow-x:auto}.prose strong{font-weight:500}
 img{display:block;max-width:100%;max-height:85vh;height:auto;margin:0 0 32px}
-.full{display:block;width:fit-content;max-width:100%;margin-bottom:32px;text-underline-offset:.25em}.full img{margin-bottom:12px}
+/* Full-size photos run the width of the window, over the smaller copy while they load. */
+.page{overflow-x:clip}
+.full{width:100vw;max-height:none;margin-left:calc(-1*max(16px,5vw));background-size:cover}
 .more{display:inline-block;padding:12px 0;text-underline-offset:.25em}
 dl{margin:0;font-size:clamp(22px,3.5vw,40px);font-weight:200}dt{font-size:17px;font-weight:300}dd{margin:0 0 24px;overflow-wrap:anywhere}
 

@@ -1,0 +1,6 @@
+# CHARACTER: kayleigh. kayleigh.png is in this folder (a strip of 2 animation frames unless it has `sprites`).
+name: Kayleigh, Boots
+frames: 2
+fps: 1
+color: "#7ab0ff"
+look: Kayleigh, from Boots.

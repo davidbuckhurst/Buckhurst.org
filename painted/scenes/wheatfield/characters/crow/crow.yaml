@@ -1,0 +1,6 @@
+name: a crow
+frames: 2
+fps: 1
+color: "#c0c0e0"
+blocks: [-6, -2, 12, 3]
+look: A crow. It looks back.

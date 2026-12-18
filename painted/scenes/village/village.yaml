@@ -1,0 +1,105 @@
+# =============================================================================
+#  SCENE: The Village.   village.png is the 4x picture of the 320x144 screen.
+# =============================================================================
+
+name: The Village
+
+scale: [102, 0.55, 140, 0.85]
+
+walkable:
+  - rect 8 104 304 36
+
+exits:
+  - { name: Cafe Terrace, area: [0, 100, 14, 44], to: cafe, at: [296, 124], facing: left }
+  - { name: Wheat Field, area: [306, 100, 14, 44], to: wheatfield, at: [24, 124], facing: right }
+
+items: [blue]
+
+characters:
+  roulin:
+    at: [190, 114]
+    walk: [190, 120]
+    talk:
+      - roulin: Ah. A visitor from outside the frame.
+      - dialogue: roulin
+    give:                                # giving him the letter from the wheat field
+      letter:
+        - remove: letter
+        - set: letter_returned
+        - roulin: My letter! The crows read it first.
+        - roulin: Here. I was saving this for Vincent.
+        - take: blue
+        - roulin: Take it to him. He is in the wheat field.
+
+objects:
+  village_sky:
+    name: swirling sky
+    area: [120, 0, 100, 70]
+    z: 0
+    look: A big swirl in the middle, like the sky is going down a drain. A beautiful drain.
+  moon:
+    name: crescent moon
+    area: [262, 0, 56, 50]
+    z: 1
+    look: A moon so orange it looks fried.
+  cypress:
+    name: cypress tree
+    area: [20, 2, 60, 100]
+    z: 2
+    look: A cypress, like a green flame. Everything in the painting leans away from it.
+  church:
+    name: church
+    area: [222, 30, 24, 70]
+    z: 2
+    look: The church spire pokes up into the swirls.
+  houses:
+    name: village
+    area: [140, 70, 160, 30]
+    z: 1
+    look: Little houses, each with a window lit yellow.
+
+dialogues:
+  roulin:
+    # back and forth
+    - ask: Who are you?
+      then:
+        - roulin: Joseph Roulin. Postman.
+        - wren: That is a lot of beard.
+        - roulin: Everyone says.
+
+    # setting `knows_vincent` here unlocks the waiter's yellow paint, back at the café
+    - ask: Where is the painter?
+      then:
+        - roulin: Vincent? In the wheat field, past the church.
+        - roulin: He is out of yellow and out of blue.
+        - set: knows_vincent
+
+    - ask: You look worried.
+      then:
+        - roulin: A crow took my letter.
+        - roulin: The wheat field is full of crows.
+      next:
+        - ask: Which crow?
+          then:
+            - roulin: The rude one.
+
+    # only offered once the hero is actually carrying the letter
+    - ask: I think I found your letter.
+      if: has letter
+      then:
+        - roulin: Then give it to me!
+
+    - ask: Thank you again.
+      if: letter_returned
+      then:
+        - roulin: Bring Vincent his blue. The night depends on it.
+
+    - ask: Nice beard.
+      persistent: true
+      then:
+        - roulin: Thank you. It is magnificent.
+
+    - ask: Goodbye.
+      exit: true
+      then:
+        - roulin: Au revoir.

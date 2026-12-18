@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Breach Terminal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="crt">
+    <main class="terminal" id="terminal">
+      <header class="term-header">
+        <div class="ai">
+          <div class="eye" id="eye" aria-hidden="true">
+            <div class="iris"></div>
+          </div>
+          <div>
+            <div id="ai-name" class="ai-name">AI</div>
+            <div id="term-title" class="ai-sub">BREACH TERMINAL</div>
+          </div>
+        </div>
+        <div class="status-wrap">
+          <span id="term-status">BALLS POTTED: 0/8</span>
+          <span id="ai-state" class="ai-state">AI INTEGRITY: 100%</span>
+        </div>
+      </header>
+
+      <section class="panel locks-panel">
+        <div class="panel-title">// INFECTED TABLE NODES</div>
+        <ol id="locks" class="locks"></ol>
+      </section>
+
+      <section class="panel log-panel">
+        <div id="target" class="target">
+          <div class="target-visual">
+            <div class="reticle"></div>
+            <div class="big-ball" id="big-ball"></div>
+          </div>
+          <div class="target-info">
+            <div class="target-label">TARGET NODE</div>
+            <div id="target-name" class="target-name">NONE</div>
+            <div id="target-meta" class="target-meta">select a ball to begin the breach</div>
+            <div class="breach-bar"><div id="breach-fill" class="breach-fill"></div></div>
+          </div>
+        </div>
+        <div id="log" class="log" aria-live="polite"></div>
+        <form id="prompt-form" class="prompt" autocomplete="off">
+          <label for="prompt-input" id="prompt-label">&gt;</label>
+          <input id="prompt-input" type="text" spellcheck="false" autocapitalize="characters" autofocus />
+        </form>
+      </section>
+
+      <section class="panel final-panel">
+        <div class="final-label" id="final-label">MASTER OVERRIDE CODE</div>
+        <div id="final" class="final" aria-label="Scrambled override code"></div>
+        <div id="final-progress" class="final-progress"></div>
+        <div id="stage-entry" class="stage-entry" hidden>
+          <div id="stage-label" class="stage-label">ENTER THE BREAK</div>
+          <form id="stage-form" class="stage-form" autocomplete="off">
+            <div id="digits" class="digits" aria-hidden="true"></div>
+            <input id="stage-input" class="stage-input" type="text" inputmode="numeric" spellcheck="false" aria-label="Final code" />
+          </form>
+        </div>
+        <div id="override-timer" class="override-timer" hidden>
+          <span class="timer-label">CORE PURGE IN</span>
+          <span id="override-timer-value" class="timer-value">01:40.00</span>
+        </div>
+        <div id="stage-msg" class="stage-msg" hidden></div>
+      </section>
+    </main>
+    <div id="flash" class="flash" aria-hidden="true"></div>
+
+    <!-- Self-termination countdown -->
+    <div id="destruct" class="destruct" hidden>
+      <div class="destruct-label">SELF-TERMINATION SEQUENCE</div>
+      <div id="destruct-count" class="destruct-count">5</div>
+      <div class="destruct-sub">CORE PURGE IN PROGRESS // ALL SYSTEMS FAILING</div>
+    </div>
+
+    <!-- Ending page, replaces the terminal -->
+    <div id="ending" class="ending" hidden>
+      <div class="ending-eye" aria-hidden="true"><div class="iris"></div></div>
+      <div id="ending-text" class="ending-text"></div>
+      <form id="ending-form" autocomplete="off">
+        <input id="ending-input" class="ending-input" type="text" spellcheck="false" aria-label="Game master command" />
+      </form>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

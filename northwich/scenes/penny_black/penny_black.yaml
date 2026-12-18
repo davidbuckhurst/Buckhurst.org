@@ -1,0 +1,93 @@
+# =============================================================================
+#  SCENE: The Penny Black.  The picture is penny_black.png in this folder (buildings and ground, with a see-through sky).
+#  Coordinates are pixels on a 320 x 144 screen: [x, y], from the top-left.
+# =============================================================================
+
+name: The Penny Black
+
+# pictures drawn BEHIND the scene picture: the sky, then clouds that drift sideways (px per second)
+behind:
+  - sky.png
+  - { image: clouds.png, drift: 3 }
+
+scale: [102, 0.55, 140, 0.72]
+
+walkable:
+  - rect 8 102 304 38
+
+exits:
+  - { name: Library Square, area: [0, 100, 14, 44], to: library_square, at: [296, 124], facing: left }
+
+# items that belong to this scene (items/<name>/)
+items: [gum, key]
+
+# ---- who is here: characters/<name>/<name>.yaml + .png (what each IS); this scene says where they stand and what they say ----
+characters:
+  dave:
+    at: [116, 114]
+    walk: [116, 119]
+    talk:
+      - if: dave_awake
+        then: Locker's by the library.
+        else: Zzzz...
+    give:
+      pie:
+        - remove: pie
+        - dave.sprite: awake
+        - set: dave_awake
+        - dave: Pie!
+        - dave: Take the key. Locker's by the library.
+        - take: key
+
+# ---- scenery and things you can click or pick up (pictures are in this scene's objects/ folder) ----
+objects:
+  clouds_pb:
+    name: dusk clouds
+    area: [0, 0, 320, 8]
+    z: 0
+  webbs:
+    name: Webbs Butchers
+    area: [0, 28, 90, 72]
+    z: 2
+    look: Webbs Butchers. Shut.
+  cardshop:
+    name: Cards and Gifts
+    area: [236, 28, 84, 72]
+    z: 2
+    look: Cards and Gifts. Shut.
+  pennyblack:
+    name: The Penny Black
+    area: [92, 4, 144, 96]
+    z: 2
+    look: The Penny Black.
+  pb_door:
+    name: Penny Black doors
+    area: [144, 87, 34, 13]
+    z: 5
+    walk: [161, 108]
+  pb_plaque:
+    name: plaque
+    area: [180, 90, 8, 8]
+    z: 6
+    walk: [184, 108]
+    look: A plaque. The building gets jacked up whenever it sinks. Nobody jacks up the high street.
+  pb_sign:
+    name: Penny Black sign
+    area: [112, 80, 100, 7]
+    z: 6
+    walk: [164, 108]
+  phonebox:
+    name: red telephone box
+    area: [220, 85, 12, 15]
+    z: 6
+    walk: [226, 108]
+    look: A phone box.
+  gum:
+    name: chewing gum
+    image: objects/gum.png
+    at: [136, 116]
+    z: 117
+    walk: [136, 121]
+    takeable: gum
+    pickup_msg: Chewing gum.
+    look: Chewing gum on the bench.

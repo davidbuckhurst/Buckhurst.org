@@ -1,0 +1,143 @@
+# =============================================================================
+#  SCENE: Town Bridge.  The picture is town_bridge.png in this folder (buildings and ground, with a see-through sky).
+#  Coordinates are pixels on a 320 x 144 screen: [x, y], from the top-left.
+# =============================================================================
+
+name: Town Bridge
+
+# pictures drawn BEHIND the scene picture: the sky, then clouds that drift sideways (px per second)
+behind:
+  - sky.png
+  - { image: clouds.png, drift: 3 }
+
+scale: [102, 0.55, 140, 0.72]
+
+walkable:
+  - rect 8 102 304 38
+
+exits:
+  - { name: Bratts, area: [306, 100, 14, 44], to: bratts_street, at: [24, 124], facing: right }
+
+# items that belong to this scene (items/<name>/)
+items: [gumstick, coin, foil, fuse]
+
+# ---- scenery and things you can click or pick up (pictures are in this scene's objects/ folder) ----
+objects:
+  clouds:
+    name: dusk clouds
+    area: [0, 0, 320, 24]
+    z: 0
+  farbank:
+    name: far bank
+    area: [0, 28, 320, 44]
+    z: 1
+  river:
+    name: River Weaver
+    area: [0, 73, 320, 22]
+    z: 2
+    look: The River Weaver.
+  cable:
+    name: lights cable
+    area: [130, 58, 62, 40]
+    z: 8
+    look:
+      - if: bridge_closed
+        then: The cable is connected.
+        else: The lights cable. Both ends dangle over the gap.
+  bridge:
+    name: Town Bridge
+    sprites:
+      open: objects/town_bridge_open.png
+      closing: { image: objects/town_bridge.png, frames: 7, fps: 4, loop: false }
+    sprite: open
+    at: [160, 100]
+    z: 99
+    walk: [160, 108]
+    look:
+      - if: bridge_closed
+        then: The Town Bridge, shut.
+        else: The Town Bridge. Stuck open.
+  barrier:
+    name: bridge barrier
+    image: { image: objects/bridge_barrier.png, frames: 2, fps: 2 }
+    at: [160, 106]
+    walk: [160, 112]
+    look: Bridge open.
+  cabin:
+    name: pit-head cabin
+    image: objects/control_cabin.png
+    at: [84, 108]
+    walk: [84, 114]
+    blocks: [-18, -8, 36, 8]
+    look: The pit-head cabin. I can see the time clock.
+  panel:
+    name: pit-head time clock
+    area: [86, 90, 14, 18]
+    z: 109
+    walk: [94, 114]
+    look:
+      - if: bridge_closed
+        then: The time clock is on.
+        else: The time clock is dead. The fuse is gone.
+    use:
+      - if: bridge_closed
+        then: It wants my clock card.
+        else: It needs a fuse.
+    use_with:
+      fuse: { run: fix_the_bridge }
+      card:
+        - if: bridge_closed
+          then: { run: clock_off }
+          else: It needs a fuse first.
+  drain:
+    name: storm drain
+    sprites:
+      coin: objects/drain_coin.png
+      empty: objects/drain_empty.png
+    sprite: coin
+    at: [232, 130]
+    walk: [232, 135]
+    look:
+      - if: drain_empty
+        then: An empty drain.
+        else: A pound coin, out of reach.
+    use_with:
+      gumstick:
+        - sound: plop
+        - wait: 700
+        - remove: gumstick
+        - take: coin
+        - drain.sprite: empty
+        - set: drain_empty
+        - ray: Got it.
+
+scripts:
+  fix_the_bridge:
+    - lock: true
+    - remove: fuse
+    - sound: combine
+    - set: bridge_closed
+    - hide: barrier
+    - bridge.play: closing
+    - ray: The bridge is shut and the clock's working.
+    - unlock: true
+
+  clock_off:
+    - lock: true
+    - sound: combine
+    - wait: 500
+    - sound: thud
+    - ray: Clocked off.
+    - fade: { color: black, ms: 1000 }
+    - go: { room: library_square, at: [60, 126] }
+    - set: lights_on
+    - tree.sprite: on
+    - lights.sprite: on
+    - wait: 500
+    - fade: clear
+    - okell: Tea's at six, Ray.
+    - wait: 700
+    - fade: { color: black, ms: 1500 }
+    - end:
+        - "NORTHWICH: THE ADVENTURE GAME"
+        - Thanks for playing!

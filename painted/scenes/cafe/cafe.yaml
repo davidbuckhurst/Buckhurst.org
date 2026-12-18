@@ -1,0 +1,111 @@
+# =============================================================================
+#  SCENE: Cafe Terrace.   cafe.png is the 4x picture of the 320x144 screen.
+#  Coordinates are in SCREEN pixels: [x, y], from the top-left.
+# =============================================================================
+
+name: Cafe Terrace
+
+scale: [102, 0.55, 140, 0.85]          # the hero's size at y=102 and y=140
+
+walkable:
+  - rect 8 104 304 36
+
+exits:
+  - { name: The Village, area: [306, 100, 14, 44], to: village, at: [24, 124], facing: right }
+
+items: [yellow]
+
+characters:
+  waiter:
+    at: [120, 114]
+    walk: [120, 120]
+    talk:
+      - waiter: Bonsoir.
+      - dialogue: waiter
+
+objects:
+  cafe_sky:
+    name: swirling sky
+    area: [0, 0, 320, 40]
+    z: 0
+    look: The sky is made of swirls. The stars have halos.
+  cafe_front:
+    name: cafe
+    area: [42, 48, 160, 50]
+    z: 2
+    look: The café glows yellow, the only warm thing in the whole night.
+  lamp:
+    name: hanging lamp
+    area: [96, 38, 40, 36]
+    z: 5
+    look: A lamp so bright it has rings.
+  tables:
+    name: terrace tables
+    area: [55, 84, 150, 18]
+    z: 6
+    look: Empty tables. Nobody ever sits down.
+  lantern:
+    name: lantern
+    area: [199, 28, 16, 72]
+    z: 3
+    look: A lantern on a pole.
+  flats:
+    name: tall building
+    area: [210, 15, 110, 85]
+    z: 2
+    look: Tall and dark, with a few windows lit like butter.
+
+dialogues:
+  waiter:
+    # a simple ask and answer
+    - ask: Where am I?
+      then:
+        - waiter: The Café Terrace. Night, always night.
+        - waiter: The painter never finished the day.
+
+    # asking this sets `knows_vincent`, which Roulin's dialogue and the yellow paint below both depend on
+    - ask: Who painted this?
+      if: not knows_vincent
+      then:
+        - waiter: Monsieur Vincent. Fire in his beard.
+        - waiter: He is out in the wheat field. No yellow, no blue.
+        - set: knows_vincent
+
+    # a follow-up that stays locked until `knows_vincent` is set (here, or by Roulin in the village)
+    - ask: What is that yellow on your apron?
+      then:
+        - waiter: Cadmium. The last tube in Arles.
+      next:
+        - ask: May I have it?
+          if: knows_vincent
+          gives: yellow
+          then:
+            - waiter: For Monsieur Vincent? Of course.
+            - waiter: Tell him the café is still lit.
+
+    # several follow-ups make a sub-menu; `exit: true` on one leaves it for the top-level menu
+    - ask: Tell me about the café.
+      then:
+        - waiter: It is famous.
+      next:
+        - ask: Famous for what?
+          exit: true
+          then:
+            - waiter: The light.
+            - wren: Of course.
+        - ask: Why is it always night?
+          exit: true
+          then:
+            - waiter: Nobody has ever asked the painter to stop.
+
+    # persistent: always on the menu
+    - ask: One coffee, please.
+      persistent: true
+      then:
+        - waiter: There is only ever the one coffee.
+        - wren: I'll pass.
+
+    - ask: Goodbye.
+      exit: true
+      then:
+        - waiter: Bonne nuit.

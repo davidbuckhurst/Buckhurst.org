@@ -1,0 +1,6 @@
+# CHARACTER: brian. brian.png is in this folder (a strip of 2 animation frames unless it has `sprites`).
+name: Brian, WH Smiths
+frames: 2
+fps: 1
+color: "#ffe08a"
+look: Brian, from WH Smiths.

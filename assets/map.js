@@ -11,7 +11,7 @@
     if (n.parent) { n.near.push(n.parent); n.parent.near.push(n); }
   }
   const root = nodes[0];
-  let open = root;
+  let open = root, orbit, leaving = false;
 
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('aria-hidden', 'true');
@@ -37,7 +37,7 @@
     else el.setAttribute('aria-hidden', 'true');
     const span = el.firstElementChild;
     span.textContent = n.label;
-    if (kind === 'centre' && n !== root) {
+    if (kind === 'centre' && n.near.length > 1 && n !== root) {
       const all = document.createElement('small');
       all.textContent = 'See all';
       span.append(all);
@@ -53,6 +53,7 @@
     let rx = cx - edge, ry = cy - edge;
     rx = Math.min(rx, ry * 1.5);
     ry = Math.min(ry, rx * 1.5);
+    orbit = { cx, cy, rx, ry };
     for (const n of nodes) n.seen = false;
     put(open, cx, cy, open === root ? Math.max(R * 0.8, 47) : R, 'centre');
     open.near.forEach((n, i) => {
@@ -72,14 +73,13 @@
     // Anything further away waits, hidden, inside the circle it buds from.
     for (const n of nodes) if (!n.seen) {
       const at = n.parent && n.parent.seen ? n.parent : open;
-      put(n, at.to[0], at.to[1], 1, 'off');
+      put(n, at.to[0], at.to[1], 0, 'off');
     }
   };
 
-  // Draw the circles and lines part of the way (0 to 1) to where they are going.
-  const paint = p => {
+  // Put every circle and line on the screen where `at` says.
+  const show = () => {
     for (const n of nodes) {
-      n.at = n.to.map((v, i) => n.from[i] + (v - n.from[i]) * p);
       const [x, y, r] = n.at, s = n.el.style;
       s.setProperty('--d', 2 * r + 'px');
       s.setProperty('--x', x - r + 'px');
@@ -91,45 +91,206 @@
     }
   };
 
-  let run = 0;
-  const draw = animate => {
-    const id = ++run;
-    layout();
-    if (animate !== true || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      for (const n of nodes) n.from = n.to;
-      return paint(1);
+  // Draw the circles and lines part of the way (0 to 1) to where they are going.
+  // The old layout turns gently as it leaves and the new one turns the same way
+  // as it arrives. `way` is 1 for clockwise, -1 for anticlockwise.
+  const TURN = 0.6;   // how far, in radians: about 35 degrees
+  const paint = (p, way = 1) => {
+    const { cx, cy, rx, ry } = orbit;
+    // Turn a point about the middle, along the ellipse the buds sit on.
+    const turned = ([x, y], a) => {
+      const u = (x - cx) / rx, v = (y - cy) / ry, cos = Math.cos(a), sin = Math.sin(a);
+      return [cx + rx * (u * cos - v * sin), cy + ry * (u * sin + v * cos)];
+    };
+    nav.classList.toggle('moving', p < 1);
+    nav.style.setProperty('--label', Math.max(0, (p - 0.65) / 0.35));
+    for (const n of nodes) {
+      let [x, y, r] = n.to;
+      if (p < 1) {
+        const a = turned(n.from, way * TURN * p), b = turned(n.to, way * TURN * (p - 1));
+        x = a[0] + (b[0] - a[0]) * p;
+        y = a[1] + (b[1] - a[1]) * p;
+        r = n.from[2] + (r - n.from[2]) * p;
+      }
+      n.at = [x, y, r];
     }
-    for (const n of nodes) n.from = n.at;
-    const start = performance.now(), time = 600;
+    show();
+  };
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const smooth = p => p * p * (3 - 2 * p);
+  let run = 0;
+  // Call `step` with 0 to 1 over `time` ms, then `done`. A newer run cancels it.
+  const animate = (time, step, done) => {
+    const id = ++run;
+    const finish = () => {
+      if (id !== run) return;
+      run++;
+      step(1);
+      if (done) done();
+    };
+    let start;
     const tick = now => {
       if (id !== run) return;
-      const p = Math.min(1, Math.max(0, (now - start) / time));
-      paint(1 - (1 - p) ** 3);
-      if (p < 1) requestAnimationFrame(tick);
+      start ??= now;
+      const p = (now - start) / time;
+      if (p >= 1) return finish();
+      step(p);
+      requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
     // Browsers pause animation frames in hidden tabs, so make sure it finishes.
-    setTimeout(() => { if (id === run) { run++; paint(1); } }, time + 100);
+    setTimeout(finish, time + 200);
   };
 
-  const fromHash = animate => {
+  // Lay the circles out afresh, turning there if `way` is given, then call `done`.
+  const draw = (way, done) => {
+    run++;
+    layout();
+    // Have the photos ready for zooming into.
+    for (const n of open.near) if (n.el.dataset.photo) new Image().src = n.el.dataset.photo;
+    if (!way || still.matches) {
+      paint(1);
+      if (done) done();
+      return;
+    }
+    for (const n of nodes) n.from = n.at;
+    animate(800, p => paint(smooth(p), way), done);
+  };
+
+  // Fetch a page of this site and lay it out, unseen, over the diagram.
+  let sheet = null;
+  const bring = async href => {
+    const reply = await fetch(href);
+    if (!reply.ok) throw new Error(reply.status);
+    const body = new DOMParser().parseFromString(await reply.text(), 'text/html').body;
+    const div = document.createElement('div');
+    div.className = body.className + ' sheet';
+    div.inert = true;
+    div.append(...body.children);
+    document.body.append(div);
+    sheet = div;
+    await Promise.all([...div.querySelectorAll('img')].map(i => i.decode().catch(() => {})));
+  };
+
+  // A camera on one circle. `zoom` goes from 0, the whole diagram, to 1, that
+  // circle filling the screen; `sight` from 0 to 1 fades its page into view.
+  const cameraOn = n => {
+    const w = nav.clientWidth, h = nav.clientHeight;
+    const from = nodes.map(m => m.at), [tx, ty, tr] = n.at;
+    const grow = Math.min(w, h) * 0.46 / tr;
+    n.el.classList.add('target');
+    return (zoom, sight) => {
+      const k = grow ** (zoom + 0.12 * sight);   // keep drifting in during the fade
+      const x = tx + (w / 2 - tx) * zoom, y = ty + (h / 2 - ty) * zoom;
+      nodes.forEach((m, i) => {
+        const [mx, my, mr] = from[i];
+        m.at = [x + (mx - tx) * k, y + (my - ty) * k, mr * k];
+      });
+      show();
+      nav.style.setProperty('--zoom', zoom);
+      if (sheet) sheet.style.opacity = sight;
+    };
+  };
+
+  // Zoom into a circle, then fade its page into sight.
+  const enter = (n, also) => {
+    const leave = () => { location.href = n.el.href; };
+    if (still.matches) return leave();
+    leaving = true;
+    const page = bring(n.el.href).catch(() => {});
+    const camera = cameraOn(n);
+    animate(900, p => { camera(smooth(p), 0); if (also) also(p); }, async () => {
+      // Give a slow page a moment longer; failing that, just open it.
+      await Promise.race([page, new Promise(ok => setTimeout(ok, 1200))]);
+      if (!leaving) return;
+      if (!sheet) return leave();
+      animate(800, p => camera(1, smooth(p)), leave);
+    });
+  };
+
+  // Clockwise on the way in, anticlockwise on the way back.
+  const go = n => {
+    const way = n === root ? -1 : 1;
+    if (n === open) return;
+    open = n;
+    draw(way);
+  };
+  const wanted = () => {
     const n = nodes.find(n => n.el.id && '#' + n.el.id === location.hash);
-    open = n && n.near.length > 1 ? n : root;
-    draw(animate);
+    return n && n.near.length > 1 ? n : root;
+  };
+
+  // Arriving from an inner page's menu (see back.js): the menu's small circles
+  // are already a diagram, so grow them into this one as the old page fades.
+  const unfold = () => {
+    let page = null;
+    try {
+      page = JSON.parse(sessionStorage.getItem('from'));
+      sessionStorage.removeItem('from');
+    } catch { /* nothing usable was left behind */ }
+    const chosen = nodes.find(n => n.el.id && '#' + n.el.id === location.hash);
+    const leaf = chosen && chosen.near.length < 2 ? chosen : null;
+    if (leaf) history.replaceState(null, '', location.pathname);
+    if (!page || !page.dots) return;
+    if (still.matches) return leaf && enter(leaf);
+
+    const dotOf = n => page.dots[n === root ? 'home' : n.el.id];
+    for (const n of nodes) n.from = dotOf(n) || [...dotOf(n.parent).slice(0, 2), 0];
+
+    const old = document.createElement('div');
+    old.className = page.look + ' sheet under';
+    old.inert = true;
+    old.innerHTML = page.html;
+    document.body.append(old);
+    // Keep the page where it was scrolled to, even before its pictures load.
+    old.firstElementChild.style.marginTop = -page.scroll + 'px';
+    const fade = p => { old.style.opacity = Math.max(0, 1 - p * 2.5); };
+    fade(0);
+
+    if (leaf) {
+      // Nothing to unfold: its circle grows until its page appears.
+      for (const n of nodes) n.at = n.from;
+      show();
+      return enter(leaf, p => { fade(p); if (p === 1) old.remove(); });
+    }
+    nav.classList.add('unfold');
+    const step = p => { paint(smooth(p), 0); fade(p); };
+    step(0);
+    animate(1000, step, () => {
+      nav.classList.remove('unfold');
+      old.remove();
+    });
   };
 
   nav.addEventListener('click', e => {
     const n = byEl.get(e.target.closest('a'));
     if (!n || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (leaving) return e.preventDefault();
     if (n === open) { if (n === root) e.preventDefault(); return; }
-    if (n !== root && n.near.length < 2) return;
+    if ('spin' in n.el.dataset) return;   // spin.js takes these out of the site
     e.preventDefault();
-    history.pushState(null, '', n === root ? location.pathname : '#' + n.el.id);
-    open = n;
-    draw(true);
+    if (n === root || n.near.length > 1) {
+      history.pushState(null, '', n === root ? location.pathname : '#' + n.el.id);
+      go(n);
+    } else {
+      enter(n);
+    }
   });
-  addEventListener('popstate', () => fromHash(true));
-  addEventListener('resize', () => draw());
+  addEventListener('popstate', () => { if (!leaving) go(wanted()); });
+  addEventListener('resize', () => { if (!leaving) draw(); });
+  // The Back button can restore this page just as it was left.
+  addEventListener('pageshow', e => {
+    if (!e.persisted) return;
+    leaving = false;
+    if (sheet) sheet.remove();
+    sheet = null;
+    nav.style.setProperty('--zoom', 0);
+    open = wanted();
+    draw();
+  });
   nav.classList.add('live');
-  fromHash();
+  open = wanted();
+  draw();
+  unfold();
 }

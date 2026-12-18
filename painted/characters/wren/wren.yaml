@@ -1,0 +1,8 @@
+# The hero. wren.png is a strip of equal frames, all facing right. frame_size is in PICTURE pixels (the art is 4x).
+name: Wren
+color: "#9be8b0"          # speech colour
+frame_size: [80, 144]     # width, height of ONE frame
+idle: 0
+walk: [1, 0, 2, 0]
+talk: [3, 4, 5, 4]
+walk_fps: 7

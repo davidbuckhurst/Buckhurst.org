@@ -1,0 +1,199 @@
+# =============================================================================
+#  SCENE: High Street (Boots, WH Smiths, Maureen's pie stall).  The picture is high_street.png in this folder (buildings and ground, with a see-through sky).
+#  Coordinates are pixels on a 320 x 144 screen: [x, y], from the top-left.
+# =============================================================================
+
+name: High Street
+
+# pictures drawn BEHIND the scene picture: the sky, then clouds that drift sideways (px per second)
+behind:
+  - sky.png
+  - { image: clouds.png, drift: 3 }
+
+scale: [102, 0.55, 140, 0.72]
+
+walkable:
+  - rect 8 102 304 38
+
+exits:
+  - { name: Bratts, area: [0, 100, 14, 44], to: bratts_street, at: [296, 124], facing: left }
+  - { name: Library Square, area: [306, 100, 14, 44], to: library_square, at: [24, 124], facing: right }
+
+# every now and then, salt drifts up out of the hole where Scoops was (once it has sunk)
+ambient:
+  - at: [166, 101]
+    spread: 12
+    rise: 30
+    rate: 14                              # specks per second while a puff lasts
+    ms: 1600                              # how long each puff lasts
+    every: [4, 9]                         # a puff every 4 to 9 seconds
+    if: shop_sunk
+
+# items that belong to this scene (items/<name>/)
+items: [pie, tweezers, sellotape, choc]
+
+# ---- who is here: characters/<name>/<name>.yaml + .png (what each IS); this scene says where they stand and what they say ----
+characters:
+  kayleigh:
+    at: [113, 112]
+    z: 112
+    walk: [113, 118]
+    talk: Tweezers are on the stand by the door. Take a pair.
+  brian:
+    at: [273, 101]
+    z: 101
+    walk: [273, 108]
+    talk: Chocolate coins and sellotape are on the stand. Put them on the town tab.
+  maureen:
+    at: [50, 126]
+    walk: [50, 130]
+    talk:
+      - maureen: Ey up, love.
+      - dialogue: maureen
+    give:
+      coin:
+        - remove: coin
+        - sound: combine
+        - take: pie
+        - maureen: Here you go.
+        - set: maureen_paid
+
+# ---- scenery and things you can click or pick up (pictures are in this scene's objects/ folder) ----
+objects:
+  scoops:
+    name: Scoops
+    sprites:
+      stand: objects/shop_stand.png
+      sinking: { image: objects/shop_sinking.png, frames: 14, fps: 7, loop: false }
+    sprite: stand
+    at: [166, 114]
+    z: 90
+    walk: [166, 120]
+    blocks: [-22, -14, 44, 8]
+    look:
+      - if: shop_sunk
+        then: A hole where Scoops was.
+        else: Scoops. Is it leaning?
+  clouds_hs:
+    name: dusk clouds
+    area: [0, 0, 320, 14]
+    z: 0
+  boots:
+    name: Boots
+    area: [0, 14, 142, 86]
+    z: 2
+    look: Boots.
+  whsmith:
+    name: WH Smiths
+    area: [190, 14, 130, 86]
+    z: 2
+    look: WH Smiths.
+  alley:
+    name: gap between the shops
+    area: [142, 24, 48, 76]
+    z: 3
+  boots_stand:
+    name: gift display
+    image: objects/boots_stand.png
+    at: [134, 114]
+    walk: [134, 118]
+    look: A gift display with tweezers under it.
+  tweezers:
+    name: tweezers
+    image: objects/tweezers.png
+    at: [134, 104]
+    area: [128, 98, 12, 8]
+    z: 115
+    walk: [134, 118]
+    takeable: tweezers
+    pickup_msg: Tweezers.
+    look: Tweezers.
+  whsmith_stand:
+    name: Christmas stand
+    image: objects/whsmith_stand.png
+    at: [230, 114]
+    walk: [230, 118]
+    look: A stand of sellotape and chocolate coins.
+  sellotape:
+    name: sellotape
+    image: objects/sellotape.png
+    at: [224, 104]
+    z: 115
+    walk: [226, 118]
+    takeable: sellotape
+    pickup_msg: Sellotape.
+    look: Sellotape.
+  chocolate_coins:
+    name: chocolate coins
+    image: objects/chocolate_coins.png
+    at: [236, 104]
+    z: 115
+    walk: [236, 118]
+    takeable: choc
+    pickup_msg: A chocolate coin.
+    look: Chocolate coins.
+
+dialogues:
+  maureen:
+    # SIMPLE: one question, one answer.
+    - ask: How much for a pie?
+      if: not maureen_paid
+      then:
+        - maureen: A pound.
+
+    # BACK AND FORTH: several lines, alternating speakers. No choices for the player.
+    - ask: Why's your foot on a stool?
+      then:
+        - maureen: Bunion. Don't ask.
+        - ray: Sorry.
+        - maureen: You just did, love.
+
+    # FORWARD ASKS: `next` offers further asks once this one is picked (they can have their own `next`).
+    # With more than one follow-up they form a sub-menu; `exit: true` leaves it for the main menu.
+    - ask: What's in the pies?
+      then:
+        - maureen: Steak and ale, cheese and onion, and a mystery one.
+      next:
+        - ask: Tell me about the mystery pie!
+          then:
+            - maureen: Well it's a mystery
+            - ray: What is?
+            - maureen: The ingredients
+            - ray: What's in it then?
+            - maureen: It's just whatever we didn't eat from last week.
+          next:
+            - ask: Is it safe?
+              then:
+                - maureen: Nobody's complained.
+            - ask: Never mind the pie.
+              exit: true
+              then:
+                - maureen: Suit yourself.
+
+    # A NEW ASK APPEARS: a single follow-up simply joins the main menu once this one is picked.
+    - ask: I haven't got a pound.
+      if: not maureen_paid
+      then:
+        - maureen: There's one down the drain by the bridge.
+      next:
+        - ask: How do I get it out?
+          if: not maureen_paid
+          then:
+            - maureen: Something sticky on a stick.
+
+    # UNLOCKED BY SOMETHING ELSEWHERE: `dave_awake` is set in the Penny Black when you give Dave the pie.
+    - ask: Dave ate your pie.
+      if: dave_awake
+      then:
+        - maureen: Bless him. He's had worse.
+
+    - ask: Where's Dave?
+      if: not dave_awake
+      then:
+        - maureen: Asleep outside the Penny Black.
+        - maureen: A hot pie will wake him.
+
+    - ask: Never mind.
+      exit: true
+      then:
+        - maureen: Mind how you go.

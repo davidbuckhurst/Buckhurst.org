@@ -1,0 +1,6 @@
+# CHARACTER: gary. gary.png is in this folder (a strip of 2 animation frames unless it has `sprites`).
+name: Gary the seagull
+frames: 2
+fps: 1
+blocks: [-3, -3, 6, 4]
+look: Gary the seagull.

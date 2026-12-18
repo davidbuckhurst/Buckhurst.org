@@ -1,0 +1,56 @@
+# =============================================================================
+#  PAINTED: a Van Gogh adventure.
+#  Wren leaned in to read the label of a painting, and fell in.
+#  Vincent has run out of yellow and blue and can't finish his night.
+#
+#  Three scenes, west to east:   Cafe Terrace  <->  Village  <->  Wheat Field
+#
+#  The puzzle:
+#     Waiter ........ gives you YELLOW (once you know who painted the place)
+#     Crow, wheat ... a letter lies on the path -> pick it up -> give it to Roulin
+#     Roulin ........ gives you BLUE for the letter
+#     Vincent ....... give him yellow and blue and he finishes the painting
+#
+#  The pictures are painted in brush strokes by tools/make-vangogh-game.js, at 4x the 320x144 screen.
+# =============================================================================
+
+title: PAINTED
+subtitle: A Van Gogh Adventure
+
+# the pictures are drawn at 4x the 320-pixel-wide screen
+resolution: 4
+
+hero: wren
+
+start:
+  scene: cafe
+  at: [50, 120]
+  facing: right
+
+scenes: [cafe, village, wheatfield]
+
+hints:
+  - if: [has yellow, has blue]
+    say: Take both paints to Vincent, in the wheat field.
+  - if: has yellow
+    say: Vincent needs this yellow. He's in the wheat field, past the village.
+  - if: has blue
+    say: Vincent needs this blue. He's in the wheat field, past the village.
+  - if: has letter
+    say: This letter belongs to Roulin, the postman, in the village.
+  - if: not knows_vincent
+    say: Talk to people. Someone knows who painted this place.
+  - if: [knows_vincent, not gave_yellow]
+    say: The waiter has yellow paint on his apron. Ask him nicely.
+  - if: [not has blue, not gave_blue, not letter_returned]
+    say: Roulin lost a letter. A crow took it. Look in the wheat field.
+  - say: Take the paints to Vincent.
+
+intro:
+  - fade: { color: "#ffffff", ms: 0 }
+  - wait: 600
+  - fade: clear
+  - wait: 800
+  - wren: I only leaned in to read the label.
+  - wren: Why is the sky swirling?
+  - wren: ...I'm inside the painting.

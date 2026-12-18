@@ -1,0 +1,116 @@
+# =============================================================================
+#  SCENE: Library Square.  The picture is library_square.png in this folder (buildings and ground, with a see-through sky).
+#  Coordinates are pixels on a 320 x 144 screen: [x, y], from the top-left.
+# =============================================================================
+
+name: Library Square
+
+# pictures drawn BEHIND the scene picture: the sky, then clouds that drift sideways (px per second)
+behind:
+  - sky.png
+  - { image: clouds.png, drift: 3 }
+
+scale: [102, 0.55, 140, 0.72]
+
+walkable:
+  - rect 8 102 304 38
+
+exits:
+  - { name: Boots and WH Smiths, area: [0, 100, 14, 44], to: high_street, at: [296, 124], facing: left }
+  - { name: The Penny Black, area: [306, 100, 14, 44], to: penny_black, at: [24, 124], facing: right }
+
+# ---- who is here: characters/<name>/<name>.yaml + .png (what each IS); this scene says where they stand and what they say ----
+items: [card]
+
+characters:
+  okell:
+    at: [250, 100]
+    z: 100
+    walk: [250, 108]
+    talk:
+      - okell: You're still on shift, Ray.
+      - okell: Clock off at the cabin by the Town Bridge.
+
+# ---- scenery and things you can click or pick up (pictures are in this scene's objects/ folder) ----
+objects:
+  clouds_sq:
+    name: dusk clouds
+    area: [0, 0, 140, 22]
+    z: 0
+  clock:
+    name: town clock
+    area: [148, 0, 26, 24]
+    z: 3
+    look: Two minutes to six.
+  gifts:
+    name: gift shop
+    area: [0, 14, 66, 86]
+    z: 2
+    look: Shut.
+  cafe:
+    name: cafe
+    area: [66, 26, 74, 74]
+    z: 2
+    look: Shut.
+  library:
+    name: Northwich Library
+    area: [140, 0, 180, 100]
+    z: 2
+    look: Northwich Library.
+  lights:
+    name: festoon lights
+    sprites:
+      off: objects/festoons_off.png
+      on: { image: objects/festoons_on.png, frames: 2, fps: 3 }
+    sprite: off
+    at: [160, 62]
+    z: -5
+    look:
+      - if: lights_on
+        then: The lights are on.
+        else: The lights are off.
+  tree:
+    name: Christmas tree
+    sprites:
+      off: objects/tree_off.png
+      on: { image: objects/tree_on.png, frames: 2, fps: 3 }
+    sprite: off
+    at: [152, 120]
+    walk: [152, 126]
+    blocks: [-9, -4, 18, 5]
+    look:
+      - if: lights_on
+        then: The tree is lit.
+        else: The tree. No power.
+  cabinet:
+    name: my old locker
+    sprites:
+      closed: objects/cabinet_closed.png
+      open: objects/cabinet_open.png
+      on: objects/cabinet_on.png
+    sprite: closed
+    at: [70, 110]
+    walk: [70, 116]
+    face: left
+    blocks: [-14, -4, 28, 5]
+    look:
+      - if: locker_open
+        then: My locker. Empty.
+        else: My locker. Padlocked.
+    use:
+      - if: locker_open
+        then: It's empty.
+        else: It's padlocked. I need the key.
+    use_with:
+      key:
+        - lock: true
+        - remove: key
+        - sound: combine
+        - cabinet.sprite: open
+        - sound: creak
+        - ray: My clock card.
+        - take: card
+        - sound: pickup
+        - cabinet.sprite: on
+        - set: locker_open
+        - unlock: true

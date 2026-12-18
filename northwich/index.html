@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northwich: The Adventure Game</title>
+<meta name="description" content="A point and click adventure about a Northwich salt miner, back above ground after forty years.">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0614; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Press Start 2P', monospace; color: #8a77b0; }
+  canvas {
+    width: min(100vw, calc((100vh - 48px) * 1.6)); aspect-ratio: 8 / 5;
+    image-rendering: pixelated; image-rendering: crisp-edges; touch-action: none;
+    box-shadow: 0 0 40px rgba(255, 79, 154, .25);
+  }
+  a { margin-top: 8px; padding: 12px; font-size: 9px; color: #8a77b0; text-decoration: none; }
+  a:hover, a:focus-visible { color: #ff4f9a; }
+  #error { display: none; max-width: 90vw; white-space: pre-wrap; color: #ffb3c6; background: #2a0f1a; border: 2px solid #ff4f9a;
+           padding: 16px; font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<a href="/games/northwich/">Leave the game</a>
+<pre id="error"></pre>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+<script src="engine.js"></script>
+<script src="loader.js"></script>
+<script>
+  PAC.load('game.yaml')
+    .then(adv => { window.game = new PAC.Game(document.getElementById('game'), adv); })
+    .catch(e => {
+      console.error(e);
+      document.getElementById('game').style.display = 'none';
+      const box = document.getElementById('error');
+      box.style.display = 'block';
+      box.textContent = e.message;
+    });
+</script>
+</body>
+</html>

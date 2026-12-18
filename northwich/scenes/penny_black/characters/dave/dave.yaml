@@ -1,0 +1,12 @@
+# CHARACTER: dave. dave.png is in this folder (a strip of 2 animation frames unless it has `sprites`).
+name: Dave, in a Santa suit
+sprites:
+  asleep: { image: santa_asleep.png, frames: 2, fps: 1 }
+  awake: { image: santa_awake.png, frames: 2, fps: 3 }
+sprite: asleep
+blocks: [-22, -6, 44, 6]
+color: "#ff8a8a"
+look:
+  - if: dave_awake
+    then: Dave, eating a pie.
+    else: Dave, asleep on the bench. There's a key round his neck.
