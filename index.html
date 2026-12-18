@@ -8,7 +8,7 @@
     <li><a class="home" href="{{ '/' | relative_url }}"><span>buckhurst.org</span></a>
       <ul>
       {% for s in site.data.sections %}
-        <li><a class="{{ s.id }}" id="{{ s.id }}" href="{{ s.url | relative_url }}"><span>{{ s.title }}</span></a>
+        <li><a class="{{ s.id }}" id="{{ s.id }}" href="{{ s.url | relative_url }}"{% if s.image %} data-photo="{{ s.image | relative_url }}" style="--photo:url('{{ s.image | relative_url }}')"{% endif %}><span>{{ s.title }}</span></a>
         {% if site[s.id] %}{% assign items = site[s.id] | sort: 'order' %}
         {% else %}{% assign items = '' | split: '' %}{% endif %}
         {% if items.size > 0 %}<ul>

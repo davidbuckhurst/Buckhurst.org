@@ -1,4 +1,5 @@
 - {id: games, title: Games, url: /games/}
 - {id: escape-rooms, title: Escape Rooms, url: /escape-rooms/}
 - {id: astro, title: Astro, url: /astro/}
+- {id: japan, title: Japan, url: /japan/, image: /japan/photos/miyajima-1.jpg}
 - {id: about, title: About, url: /about/}

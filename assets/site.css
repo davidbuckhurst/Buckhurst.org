@@ -40,7 +40,7 @@ a{color:inherit;text-decoration-thickness:1px}
 .live.unfold a.centre span{opacity:var(--label,1)}
 
 /* Inner pages: the menu is a slim line of small linked nodes, named underneath. */
-.page{--pad:clamp(4px,calc((100vw - 265px)/10),26px)}
+.page{--pad:clamp(2px,calc((100vw - 285px)/12),26px)}
 header{padding:16px 16px 0 max(16px,5vw)}
 .chain{display:flex;margin-left:calc(-1*var(--pad))}
 .chain a{position:relative;flex:none;padding:30px var(--pad) 8px;font-size:13px;line-height:1.2;text-align:center;white-space:nowrap;text-decoration:none;color:#b4b4b4}

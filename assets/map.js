@@ -156,10 +156,22 @@
   const bring = async href => {
     const reply = await fetch(href);
     if (!reply.ok) throw new Error(reply.status);
-    const body = new DOMParser().parseFromString(await reply.text(), 'text/html').body;
+    const page = new DOMParser().parseFromString(await reply.text(), 'text/html'), body = page.body;
     const div = document.createElement('div');
     div.className = body.className + ' sheet';
     div.inert = true;
+    // A page with its own look, such as Japan, goes in a frame to keep it.
+    if (!page.querySelector('link[href$="/assets/site.css"]')) {
+      const frame = document.createElement('iframe');
+      frame.style.cssText = 'display:block;border:0;width:100%;height:100%';
+      const loaded = new Promise(ok => { frame.onload = ok; });
+      frame.src = href;
+      div.append(frame);
+      document.body.append(div);
+      await loaded;
+      sheet = div;
+      return;
+    }
     div.append(...body.children);
     document.body.append(div);
     sheet = div;
