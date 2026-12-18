@@ -1,6 +1,6 @@
 # Buckhurst.org
 
-David Buckhurst's homepage. GitHub Pages builds it with Jekyll from `main`: push and it goes live at http://www.buckhurst.org.
+David Buckhurst's homepage. GitHub Pages builds it with Jekyll from `main`: push and it goes live at https://www.buckhurst.org.
 
 ## Changing things
 
