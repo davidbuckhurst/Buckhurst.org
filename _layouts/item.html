@@ -4,8 +4,20 @@ layout: page
 {% if page.full and page.full_size[1] > page.full_size[0] %}{% assign upright = true %}{% else %}{% assign upright = false %}{% endif %}{% if upright %}<div class="upright">{% endif %}
 <h1>{{ page.title }}</h1>
 <p class="lead">{{ page.summary }}</p>
-{% if page.image %}{% if page.full %}{% if upright %}<a class="photo" href="{{ page.full | relative_url }}" title="Open full size">{% endif %}<img class="full" src="{{ page.full | relative_url }}" alt="{{ page.alt | escape }}" width="{{ page.full_size[0] }}" height="{{ page.full_size[1] }}" style="max-width:{{ page.full_size[0] }}px;background-image:url('{{ page.image | relative_url }}')">{% if upright %}</a>{% endif %}{% else %}<img src="{{ page.image | relative_url }}" alt="{{ page.alt | escape }}">{% endif %}{% endif %}
+{% if page.labels %}<div class="details" role="group" aria-label="Details on the photo">
+<label><input type="checkbox">All details</label>
+{% for l in page.labels %}<label><input type="checkbox">{{ l.name }}</label>
+{% endfor %}</div>
+<noscript><style>.details{display:none!important}</style></noscript>{% endif %}
+{% if page.frames %}{% assign f = page.frames %}<div class="frames" data-across="{{ f.across }}">
+<div class="frame" role="img" aria-label="{{ page.title | escape }}, one frame at a time" style="background-image:url('{{ page.full | relative_url }}'),url('{{ page.image | relative_url }}');--w:{{ page.full_size[0] }};--h:{{ page.full_size[1] }};--start:{{ f.start }};--step:{{ f.step }};--size:{{ f.size }}"></div>
+<input type="range" min="1" max="{{ f.count }}" value="1" aria-label="Frame"><output>Frame 1 of {{ f.count }}</output>
+</div>
+<noscript><style>.frames{display:none}</style></noscript>{% endif %}
+{% if page.image %}{% if page.full %}{% if upright %}<div class="photo"><a href="{{ page.full | relative_url }}" title="Open full size">{% endif %}<img class="full" src="{{ page.full | relative_url }}" alt="{{ page.alt | escape }}" width="{{ page.full_size[0] }}" height="{{ page.full_size[1] }}" style="max-width:{{ page.full_size[0] }}px;background-image:url('{{ page.image | relative_url }}')">{% if upright %}</a>{% for l in page.labels %}<div class="name {{ l.side }}" style="--x:{{ l.x }}%;--y:{{ l.y }}%;--r:{{ l.r }}%"><i></i><p><strong>{{ l.name }}</strong> <span>{{ l.note }}</span> {{ l.far }}</p></div>{% endfor %}</div>{% endif %}{% else %}<img src="{{ page.image | relative_url }}" alt="{{ page.alt | escape }}">{% endif %}{% endif %}
 <div class="prose">{{ content }}</div>
 {% if page.link %}<p><a class="more" href="{{ page.link }}"{% if page.exit %} data-spin="{{ page.exit }}"{% endif %}>{{ page.link_text }}</a></p>{% endif %}
 {% if upright %}</div>{% endif %}
 {% if page.exit %}<script src="{{ '/assets/spin.js' | relative_url }}"></script>{% endif %}
+{% if page.frames %}<script src="{{ '/assets/frames.js' | relative_url }}"></script>{% endif %}
+{% if page.labels %}<script src="{{ '/assets/details.js' | relative_url }}"></script>{% endif %}

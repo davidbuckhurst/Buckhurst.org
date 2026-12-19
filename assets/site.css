@@ -1,4 +1,4 @@
-:root{color-scheme:dark;--bg:#161616;--ink:#ececec;--line:#8a8a8a;--faint:#707070;--shade:#272727}
+:root{color-scheme:dark;--bg:#161616;--ink:#ececec;--line:#8a8a8a;--faint:#707070;--shade:#272727;--thick:2px}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;min-height:100%}
 body{font:300 17px/1.6 Outfit,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
@@ -7,16 +7,17 @@ a{color:inherit;text-decoration-thickness:1px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* Every circle is an outline. The fill hides the lines that run behind it. */
-#map a,.discs a{display:grid;place-items:center;border-radius:50%;background-color:var(--bg);box-shadow:inset 0 0 0 1px var(--line);text-align:center;text-decoration:none;line-height:1.15}
-#map a:hover,.discs a:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+#map a,.discs a{display:grid;place-items:center;border-radius:50%;background-color:var(--bg);box-shadow:inset 0 0 0 var(--thick) var(--line);text-align:center;text-decoration:none;line-height:1.15}
+#map a:hover,.discs a:hover{box-shadow:inset 0 0 0 calc(var(--thick) + 1px) var(--ink)}
 
 /* Front page. Without JavaScript the circles are a wrapping set of links. */
 .map ul{list-style:none;margin:0;padding:8px;display:flex;flex-wrap:wrap;gap:8px}
 #map a{width:130px;height:130px}
 .live{position:fixed;inset:0;overflow:hidden}
 .live ul{display:contents}
+.sky{position:absolute;inset:0;width:100%;height:100%}
 .live svg{position:absolute;inset:0;width:100%;height:100%}
-.live line{stroke:var(--faint);stroke-width:1}
+.live line{stroke:var(--faint);stroke-width:var(--thick)}
 #map.live a{position:absolute;left:0;top:0;width:var(--d);height:var(--d);transform:translate(var(--x),var(--y));font-size:max(13px,calc(var(--d)*.12))}
 #map.live a[data-long]{font-size:max(11px,calc(var(--d)*.12))}
 .live a span{max-width:90%}
@@ -24,13 +25,21 @@ a{color:inherit;text-decoration-thickness:1px}
 .live a.back::before{content:"";position:absolute;inset:-10px}
 .live a.back span{position:absolute;left:100%;top:50%;transform:translateY(-50%);padding-left:10px;max-width:none;white-space:nowrap;font-size:clamp(14px,2.2vmin,19px)}
 .live a:not(.centre) span{opacity:var(--label,1)}
-.live a.centre{font-weight:200;z-index:1;pointer-events:none}
+.live a.centre{font-weight:200;z-index:1;pointer-events:none;outline:0}
+#map.live a{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .live a.dot,.live a.off{pointer-events:none}.live a.dot span,.live a.off span{display:none}
 .live:not(.moving) a.off{visibility:hidden}
 
+/* Pointing at a circle that has a photo shows it, with the name on a dark band. */
+.live a[data-photo]::after{content:"";position:absolute;inset:var(--thick);border-radius:50%;background:var(--photo) var(--pos,center)/var(--size,cover) no-repeat;opacity:0;transition:opacity .35s}
+.live a[data-photo] span{position:relative;z-index:1;border-radius:1em;padding:.25em .6em;margin:0 -.6em;max-width:calc(90% + 1.2em);transition:background-color .35s}
+@media(hover:hover){.live a.bud[data-photo]:hover::after{opacity:1}.live a.bud[data-photo]:hover span{background:#161616d9}}
+.live a.bud[data-photo]:focus-visible::after{opacity:1}.live a.bud[data-photo]:focus-visible span{background:#161616d9}
+
 /* The circle being zoomed into, with its photo fading in, and the page that fades in over it. */
 .live a.target{z-index:2}
-.live a.target::after{content:"";position:absolute;inset:1px;border-radius:50%;background:var(--photo,none) var(--pos,center)/var(--size,cover) no-repeat;opacity:var(--zoom,0)}
+#map.live a.target::after{opacity:var(--zoom,0);transition:none}
+#map.live a.target.peeked::after{opacity:1}
 .live a.target[data-photo] span{opacity:calc(1 - var(--zoom,0)*2)}
 .sheet{position:fixed;inset:0;z-index:3;overflow:hidden;background:var(--bg);opacity:0}
 
@@ -58,15 +67,50 @@ img{display:block;max-width:100%;max-height:85vh;height:auto;margin:0 0 32px}
 /* Full-size photos run the width of the window, over the smaller copy while they load. */
 .page{overflow-x:clip}
 .full{width:100vw;max-height:none;margin-left:calc(-1*max(16px,5vw));background-size:cover}
+/* An upright photo sits in a box its own size, so that names can be pinned to it. */
+.photo:not(a){position:relative;width:100vw;margin:0 0 32px calc(-1*max(16px,5vw));overflow:hidden}
+.photo>a{display:block}.photo .full{margin:0}
+/* What to name on it: a small circle for each, strung on a line where there is room beside the photo. */
+.details{display:flex;flex-wrap:wrap;gap:0 24px;margin:0 0 20px}
+.details label{position:relative;display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}
+.details input{appearance:none;flex:none;position:relative;z-index:1;width:20px;height:20px;margin:0;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer}
+.details input:checked{background:var(--ink);box-shadow:inset 0 0 0 1px var(--ink),inset 0 0 0 5px var(--bg)}
+.details input:indeterminate{background:var(--shade)}
+.name{visibility:hidden;opacity:0;transition:opacity .4s,visibility .4s;pointer-events:none}
+.name.shown{visibility:visible;opacity:1}
+.name i{position:absolute;left:calc(var(--x) - var(--r));top:var(--y);width:calc(2*var(--r));aspect-ratio:1;transform:translateY(-50%);border:1px solid #fff;border-radius:50%}
+.name p{position:absolute;margin:0;left:calc(var(--x) - var(--r));top:var(--y);max-width:min(34%,15em);font-size:clamp(12px,1.25vw,16px);line-height:1.35;text-shadow:0 0 4px #000,0 0 10px #000,0 0 18px #000}
+.name strong{display:block;font-size:1.2em;font-weight:500}
+.name.right p{left:calc(var(--x) + var(--r) + 10px);transform:translateY(-50%);max-width:42%}
+/* --r is of the width and --y of the height, so the ring's height is stepped over with padding, which goes by width. */
+.name.below p{padding-top:calc(var(--r) + 8px)}
+.name.above p{padding-bottom:calc(var(--r) + 8px);transform:translateY(-100%)}
+.name span{display:none}
+@media(min-width:1100px){.name span{display:block}}
+
+/* One frame at a time out of a grid of them. */
+.frames{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px 20px;width:min(560px,100%,max(260px,50vh));margin:0 0 48px}
+.frame{--col:0;--row:0;grid-column:1/-1;aspect-ratio:1;background-repeat:no-repeat;background-size:calc(var(--w)/var(--size)*100%) calc(var(--h)/var(--size)*100%);background-position:calc((var(--start) + var(--step)*var(--col))/(var(--w) - var(--size))*100%) calc((var(--start) + var(--step)*var(--row))/(var(--h) - var(--size))*100%);cursor:grab;touch-action:pan-y;user-select:none}
+.frame:active{cursor:grabbing}
+.frames output{font-size:15px;min-width:7.5em;order:-1;grid-row:2}
+.frames input{appearance:none;width:100%;height:44px;margin:0;background:linear-gradient(var(--faint),var(--faint)) center/100% 1px no-repeat;cursor:pointer}
+.frames input::-webkit-slider-thumb{appearance:none;width:24px;height:24px;border-radius:50%;background:var(--bg);border:1px solid var(--ink)}
+.frames input::-moz-range-thumb{box-sizing:border-box;width:24px;height:24px;border-radius:50%;background:var(--bg);border:1px solid var(--ink)}
+
 /* Upright ones stand beside the words on a wide screen, whole, up to about twice the height of the window. */
-@media(min-width:701px){
+@media(min-width:501px){
 main:has(.upright){max-width:none}
 .upright h1{font-size:min(5vw,84px)}
-.upright{display:grid;grid-template-columns:minmax(min-content,1fr) auto;grid-template-rows:auto auto 1fr;column-gap:min(5vw,64px)}
+.upright{display:grid;grid-template-columns:minmax(min-content,1fr) auto;grid-template-rows:auto auto auto 1fr;column-gap:min(5vw,64px)}
 .upright>*{grid-column:1}
-.upright .photo{grid-column:2;grid-row:1/span 4}
+.upright .photo{grid-column:2;grid-row:1/span 4;width:auto;margin:0;align-self:start}
 .upright .full{width:auto;max-width:58vw!important;max-height:max(640px,calc(200vh - 272px));margin:0}
+/* The controls come last, so that they can stay in view all the way down the photo. */
+.upright:has(.details) .prose{grid-row:3;margin-bottom:8px}
+.upright .details{grid-row:4;position:sticky;top:16px;align-self:start;flex-direction:column;flex-wrap:nowrap;margin:0}
+.details label:not(:last-child)::after{content:"";position:absolute;left:9.5px;top:50%;width:1px;height:100%;background:var(--faint)}
 }
+@media(min-width:501px) and (max-width:700px){.upright{column-gap:24px}.upright .lead{font-size:18px}.upright .prose{font-size:16px}.upright .full{max-width:54vw!important}}
 .more{display:inline-block;padding:12px 0;text-underline-offset:.25em}
 dl{margin:0;font-size:clamp(22px,3.5vw,40px);font-weight:200}dt{font-size:17px;font-weight:300}dd{margin:0 0 24px;overflow-wrap:anywhere}
 
@@ -74,7 +118,7 @@ dl{margin:0;font-size:clamp(22px,3.5vw,40px);font-weight:200}dt{font-size:17px;f
 .discs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;overflow:hidden}
 .discs li{position:relative}
 .discs a{position:relative;aspect-ratio:1;font-size:clamp(18px,2.1vw,26px)}
-.discs li:not(:last-child) a::after{content:"";position:absolute;left:100%;top:50%;width:48px;height:1px;background:var(--line)}
+.discs li:not(:last-child) a::after{content:"";position:absolute;left:100%;top:50%;width:48px;height:var(--thick);background:var(--line)}
 .discs span{padding:0 12%}
 .discs .photo{align-items:end}
 .discs .photo span{background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);border-radius:99px;padding:8px 18px;margin-bottom:16%;font-size:17px}
@@ -83,6 +127,6 @@ dl{margin:0;font-size:clamp(22px,3.5vw,40px);font-weight:200}dt{font-size:17px;f
 .discs{grid-template-columns:minmax(0,1fr);gap:32px}
 .discs li{display:grid;grid-template-columns:132px minmax(0,1fr);gap:20px;align-items:center}
 .discs a{font-size:15px}.discs p{margin:0}
-.discs li:not(:last-child) a::after{left:50%;top:100%;width:1px;height:32px}
+.discs li:not(:last-child) a::after{left:50%;top:100%;width:var(--thick);height:32px}
 .discs .photo{align-items:center}.discs .photo span{margin:0;padding:5px 10px;font-size:13px}
 }
