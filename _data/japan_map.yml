@@ -1,0 +1,14 @@
+# Places on the route map, over the drawing in _includes/japan-map.svg. x and y are
+# percent from the top left; "side" is where the name goes. "n" is the order we
+# went in, and places without one were day trips.
+- {name: Narita, to: "/japan/#setting-off", x: 92.8, y: 41.5, side: down}
+- {name: Tokyo, n: "1, 7", to: "/japan/#tokyo", x: 86.5, y: 44.0, side: up}
+- {name: Kyoto, n: 2, to: "/japan/#kyoto", x: 45.5, y: 64.7, side: left}
+- {name: Kanazawa, n: 3, to: "/japan/#kanazawa", x: 54.6, y: 17.3, side: right}
+- {name: Hiroshima, n: 4, to: "/japan/#hiroshima", x: 12.0, y: 82.2, side: up}
+- {name: Osaka, n: 5, to: "/japan/#osaka", x: 42.9, y: 72.7, side: down}
+- {name: Hakone, n: 6, to: "/japan/#hakone", x: 78.9, y: 58.3, side: down}
+- {name: Miyajima, to: "/japan/miyajima/", x: 10.4, y: 85.2, side: down}
+- {name: Himeji, to: "/japan/himeji-jo/", x: 34.6, y: 69.4, side: down}
+- {name: Uji, to: "/japan/uji/", x: 46.0, y: 67.6, side: right}
+- {name: Nara, to: "/japan/nara/", x: 46.2, y: 73.6, side: right}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% unless page.welcome %}{{ page.title | escape }} | {% endunless %}japan.buckhurst.org</title>
+<title>{% unless page.welcome %}{{ page.title | escape }} | {% endunless %}Japan, 2009 | {{ site.title | escape }}</title>
 <meta name="description" content="Our Japan travel blog, October and November 2009.">
 <meta name="theme-color" content="#1b2a4e">
 <link rel="icon" href="{{ '/assets/icon.svg' | relative_url }}" type="image/svg+xml">
@@ -16,7 +16,7 @@
 {% assign stop = stops | where: "id", page.stop | first %}
 <body class="{% if page.welcome %}seigaiha{% else %}{{ stop.pattern }}{% endif %}">
 <header class="band">
-<div class="bar"><a href="{{ '/japan/' | relative_url }}">japan.buckhurst.org</a><a href="{{ '/' | relative_url }}">buckhurst.org</a></div>
+{% include menu.html section="travel" %}
 {% if page.welcome %}<div class="hero welcome">
 <div>
 <h1>{{ page.title }}</h1>
@@ -28,7 +28,7 @@
 </div>
 {% else %}<div class="hero">
 <div>
-<a class="stop" href="{{ '/japan/' | relative_url }}#{{ stop.id }}">{{ stop.title }}</a>
+<p class="stop"><a href="{{ '/japan/' | relative_url }}">Japan, 2009</a> <a href="{{ '/japan/' | relative_url }}#{{ stop.id }}">{{ stop.title }}</a></p>
 <h1>{{ page.title }}</h1>
 <p class="posted">{{ page.posted | date: "%-d %B %Y, %H:%M" }}</p>
 </div>
@@ -36,8 +36,15 @@
 </div>
 {% endif %}</header>
 {% if page.welcome %}<main class="trip">
-{% for s in stops %}{% assign here = posts | where: "stop", s.id %}<section id="{{ s.id }}" class="{{ s.pattern }}">
-<h2>{{ s.title }} <span lang="ja">{{ s.kanji }}</span></h2>
+<section aria-label="Our route">
+<div class="map seigaiha">
+{% include japan-map.svg %}<ul>
+{% for m in site.data.japan_map %}<li class="{{ m.side }}{% unless m.n %} day{% endunless %}" style="left:{{ m.x }}%;top:{{ m.y }}%">{% if m.n %}<i>{{ m.n }}</i>{% endif %}<span><a href="{{ m.to | relative_url }}">{{ m.name }}</a></span></li>
+{% endfor %}</ul>
+</div>
+</section>
+{% for s in stops %}{% assign here = posts | where: "stop", s.id %}<section id="{{ s.id }}" class="leg {{ s.pattern }}">
+<h2><i aria-hidden="true">{{ s.n }}{% case s.icon %}{% when "plane" %}<svg viewBox="0 0 24 24"><path d="M12 1.5c-1 0-1.7 1.2-1.7 2.8v5L1.5 14.8v2.3l8.8-2.6v4.6l-2.5 1.8v1.8l4.2-1.2 4.2 1.2v-1.8l-2.5-1.8v-4.6l8.8 2.6v-2.3l-8.8-5.5v-5c0-1.6-.7-2.8-1.7-2.8z"/></svg>{% when "house" %}<svg viewBox="0 0 24 24"><path d="M12 2.5 1.5 12h3v9.5h5.3v-6h4.4v6h5.3V12h3z"/></svg>{% endcase %}</i>{{ s.title }} <span lang="ja">{{ s.kanji }}</span></h2>
 <ul class="cards">
 {% for p in here %}<li><a href="{{ p.url | relative_url }}"><span class="pic">{% if p.photo %}<img src="{{ '/japan/photos/' | append: p.photo | relative_url }}" alt="" loading="lazy">{% endif %}</span><strong>{{ p.title }}</strong><time datetime="{{ p.posted | date: '%Y-%m-%d' }}">{{ p.posted | date: "%-d %B" }}</time></a></li>
 {% endfor %}</ul>
@@ -58,5 +65,6 @@
 {% for p in posts %}{% if p.url == page.url %}{% unless forloop.first %}{% assign i = forloop.index0 | minus: 1 %}<a href="{{ posts[i].url | relative_url }}"><small>Previous</small>{{ posts[i].title }}</a>{% endunless %}
 {% unless forloop.last %}<a class="next" href="{{ posts[forloop.index].url | relative_url }}"><small>Next</small>{{ posts[forloop.index].title }}</a>{% endunless %}{% endif %}{% endfor %}
 </nav>
-{% endif %}</body>
+{% endif %}<script src="{{ '/assets/back.js' | relative_url }}"></script>
+</body>
 </html>

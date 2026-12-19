@@ -12,7 +12,7 @@ David Buckhurst's homepage. GitHub Pages builds it with Jekyll from `main`: push
 - **About text:** `about.html`.
 - **Contact details:** set `email` and `github` in `_config.yml`. Blank ones are not shown.
 - **Sections:** listed in `_data/sections.yml`. A new one also needs a page like `games.html` and an entry in `_config.yml`. One that is a single page, such as About, only needs its `url`.
-- **Japan:** the 2009 travel blog, one file per post in `japan`, with its own look in `_layouts/japan.html`. The stops and their patterns are in `_data/japan_stops.yml`.
+- **Japan:** the 2009 travel blog, one file per post in `japan`, with its own look in `_layouts/japan.html`. The stops and their patterns are in `_data/japan_stops.yml`, and the places on the route map are in `_data/japan_map.yml`. The coast in `_includes/japan-map.svg` is drawn by hand.
 - **Greys:** the first line of `assets/site.css`.
 
 The front page shows up to six items in each section. The section pages list everything.
