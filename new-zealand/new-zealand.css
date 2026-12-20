@@ -14,15 +14,8 @@ img{display:block;max-width:100%;height:auto}
 .band::before,.contours::before{content:"";position:absolute;inset:0;z-index:-1;background:currentColor;-webkit-mask:url(contours.svg);mask:url(contours.svg)}
 .band{color:#fff;background:var(--green);padding:0 var(--side)}
 .band::before{opacity:.15}
-/* The main site's menu, in white. back.js reads the circles' places from here. */
-.chain{--pad:clamp(2px,calc((100vw - 285px)/12),26px);display:flex;padding-top:16px;margin-left:calc(-1*var(--pad))}
-.chain a{position:relative;flex:none;padding:30px var(--pad) 8px;font-size:13px;line-height:1.2;text-align:center;white-space:nowrap;text-decoration:none;color:var(--pale)}
-.chain a::before{content:"";position:absolute;z-index:1;left:calc(50% - 7px);top:9px;width:14px;height:14px;border-radius:50%;background:var(--green);box-shadow:inset 0 0 0 1px var(--pale)}
-.chain a.home::before{background:#3f6f66}
-.chain a::after{content:"";position:absolute;left:0;right:0;top:16px;height:1px;background:#86aba2}
-.chain a:first-child::after{left:50%}.chain a:last-child::after{right:50%}
-.chain a:hover,.chain a[aria-current]{color:#fff}
-.chain a:hover::before,.chain a[aria-current]::before{box-shadow:inset 0 0 0 2px #fff}
+/* Colours for the main site's menu, which is in assets/menu.css. */
+.chain{--m-text:var(--pale);--m-ring:var(--pale);--m-line:#86aba2;--m-bg:var(--green);--m-home:#3f6f66;--m-on:#fff;--m-top:16px}
 .band a:focus-visible{outline-color:#fff}
 .hero{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding:clamp(36px,5vw,64px) 0 clamp(28px,3.4vw,44px)}
 .hero>div:first-child{min-width:0}
