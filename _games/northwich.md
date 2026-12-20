@@ -1,5 +1,6 @@
 ---
 title: "Northwich: The Adventure Game"
+menu: Northwich
 order: 3
 summary: A point and click adventure set in a town that is sinking into its own salt mines.
 image: /assets/images/northwich.png

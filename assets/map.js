@@ -20,7 +20,7 @@
   svg.setAttribute('aria-hidden', 'true');
   nav.prepend(svg);
   for (const n of nodes) if (n.parent) {
-    n.line = document.createElementNS(svg.namespaceURI, 'line');
+    n.line = document.createElementNS(svg.namespaceURI, 'polyline');
     svg.append(n.line);
   }
 
@@ -77,6 +77,10 @@
     }
   };
 
+  // How far the lines are bent into the menu's shape, down and then across, and
+  // how freely the circles float. Both change as the menu forms.
+  let bend = 0, loose = 1;
+
   // Put every circle and line on the screen where `at` says, plus however far
   // it has floated or been pulled from there.
   const show = () => {
@@ -90,8 +94,8 @@
         y += dy / d * host.swell * host.extra;
       }
       n.now = [x, y, r];
-      x += n.off[0];
-      y += n.off[1];
+      x += n.off[0] * loose;
+      y += n.off[1] * loose;
       n.on = [x, y];
       s.setProperty('--d', 2 * r + 'px');
       s.setProperty('--x', x - r + 'px');
@@ -99,7 +103,8 @@
     }
     for (const n of nodes) if (n.line) {
       const [x1, y1] = n.parent.on, [x2, y2] = n.on;
-      for (const [k, v] of Object.entries({ x1, y1, x2, y2 })) n.line.setAttribute(k, v);
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+      n.line.setAttribute('points', `${x1},${y1} ${mx + (x1 - mx) * bend},${my + (y2 - my) * bend} ${x2},${y2}`);
     }
   };
 
@@ -117,19 +122,17 @@
   // The old layout turns gently as it leaves and the new one turns the same way
   // as it arrives. `way` is 1 for clockwise, -1 for anticlockwise.
   const TURN = 0.6;   // how far, in radians: about 35 degrees
-  const paint = (p, way = 1) => {
+  const shift = (p, turn) => {
     const { cx, cy, rx, ry } = orbit;
     // Turn a point about the middle, along the ellipse the buds sit on.
     const turned = ([x, y], a) => {
       const u = (x - cx) / rx, v = (y - cy) / ry, cos = Math.cos(a), sin = Math.sin(a);
       return [cx + rx * (u * cos - v * sin), cy + ry * (u * sin + v * cos)];
     };
-    nav.classList.toggle('moving', p < 1);
-    nav.style.setProperty('--label', Math.max(0, (p - 0.65) / 0.35));
     for (const n of nodes) {
       let [x, y, r] = n.to;
       if (p < 1) {
-        const a = turned(n.from, way * TURN * p), b = turned(n.to, way * TURN * (p - 1));
+        const a = turned(n.from, turn * p), b = turned(n.to, turn * (p - 1));
         x = a[0] + (b[0] - a[0]) * p;
         y = a[1] + (b[1] - a[1]) * p;
         r = n.from[2] + (r - n.from[2]) * p;
@@ -137,6 +140,11 @@
       n.at = [x, y, r];
     }
     show();
+  };
+  const paint = (p, way = 1) => {
+    nav.classList.toggle('moving', p < 1);
+    nav.style.setProperty('--label', Math.max(0, (p - 0.65) / 0.35));
+    shift(p, way * TURN);
   };
 
   const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -170,7 +178,7 @@
     run++;
     settle();
     layout();
-    // Have the photos ready for zooming into.
+    // Have the photos ready for opening their pages.
     for (const n of open.near) if (n.el.dataset.photo) new Image().src = n.el.dataset.photo;
     if (!way || still.matches) {
       paint(1);
@@ -181,8 +189,10 @@
     animate(800, p => paint(smooth(p), way), done);
   };
 
-  // Fetch a page of this site and lay it out, unseen, over the diagram.
+  // Fetch a page of this site and lay it out, unseen, over the diagram. `sheet`
+  // is set once its menu can be measured.
   let sheet = null;
+  const pause = time => new Promise(ok => setTimeout(ok, time));
   const bring = async href => {
     const reply = await fetch(href);
     if (!reply.ok) throw new Error(reply.status);
@@ -190,61 +200,91 @@
     const div = document.createElement('div');
     div.className = body.className + ' sheet';
     div.inert = true;
+    let inside = div, doc = document;
     // A page with its own look, such as Japan, goes in a frame to keep it.
     if (!page.querySelector('link[href$="/assets/site.css"]')) {
       const frame = document.createElement('iframe');
       frame.style.cssText = 'display:block;border:0;width:100%;height:100%';
-      const loaded = new Promise(ok => { frame.onload = ok; });
       frame.src = href;
       div.append(frame);
       document.body.append(div);
-      await loaded;
-      sheet = div;
-      return;
+      // Its styles are in once its script, at the end, has run.
+      do await pause(20); while (frame.contentDocument.URL === 'about:blank' || frame.contentDocument.readyState === 'loading');
+      inside = doc = frame.contentDocument;
+    } else {
+      div.append(...body.children);
+      document.body.append(div);
     }
-    div.append(...body.children);
-    document.body.append(div);
-    sheet = div;
-    await Promise.all([...div.querySelectorAll('img')].map(i => i.decode().catch(() => {})));
+    // Wait for the lettering, and a moment for the pictures at the top.
+    const seen = [...inside.querySelectorAll('img:not([loading=lazy])')].map(i => i.decode().catch(() => {}));
+    await Promise.race([Promise.all([doc.fonts.ready, ...seen]), pause(600)]);
+    const chain = inside.querySelector('.chain');
+    if (chain) sheet = { div, chain };
   };
 
-  // A camera on one circle. `zoom` goes from 0, the whole diagram, to 1, that
-  // circle filling the screen; `sight` from 0 to 1 fades its page into view.
-  const cameraOn = n => {
+  // The photo in a circle grows behind the others until its page covers it.
+  const grow = n => {
+    if (!n.el.dataset.photo) return;
+    const w = nav.clientWidth, h = nav.clientHeight, R = Math.min(w, h) * 0.46, [x, y] = n.on, r = Math.max(n.now[2], 1);
+    const photo = document.createElement('div');
+    photo.className = 'glow';
+    photo.style.cssText = n.el.style.cssText + `;width:${2 * R}px;height:${2 * R}px;left:${w / 2 - R}px;top:${h / 2 - R}px`;
+    document.body.append(photo);
+    photo.animate([
+      { transform: `translate(${x - w / 2}px,${y - h / 2}px) scale(${r / R})`, opacity: 0 },
+      { opacity: 1, offset: 0.3 },
+      { transform: 'none', opacity: 1 },
+    ], { duration: 1100, easing: 'cubic-bezier(.4,0,.3,1)', fill: 'forwards' });
+  };
+
+  // The circles swing round to become the menu at the top of the page.
+  const form = done => {
+    const { div, chain } = sheet, look = getComputedStyle(chain), spots = {};
+    for (const a of chain.querySelectorAll('a')) {
+      const box = a.getBoundingClientRect(), dot = getComputedStyle(a, '::before'), r = parseFloat(dot.width) / 2;
+      spots[a.dataset.id || 'home'] = [box.left + box.width / 2, box.top + parseFloat(dot.top) + r, r];
+    }
+    chain.style.opacity = 0;
     settle();
-    const w = nav.clientWidth, h = nav.clientHeight;
-    const from = nodes.map(m => m.at), [tx, ty, tr] = n.at;
-    const grow = Math.min(w, h) * 0.46 / tr;
-    if (n.el.matches(':hover,:focus-visible')) n.el.classList.add('peeked');
-    n.el.classList.add('target');
-    return (zoom, sight) => {
-      const k = grow ** (zoom + 0.12 * sight);   // keep drifting in during the fade
-      const x = tx + (w / 2 - tx) * zoom, y = ty + (h / 2 - ty) * zoom;
-      nodes.forEach((m, i) => {
-        const [mx, my, mr] = from[i];
-        m.at = [x + (mx - tx) * k, y + (my - ty) * k, mr * k];
-      });
-      show();
-      nav.style.setProperty('--zoom', zoom);
-      if (sheet) sheet.style.opacity = sight;
-    };
+    const spot = n => spots[n === root ? 'home' : n.el.id];
+    for (const n of nodes) {
+      n.from = n.at;
+      // Anything the menu doesn't show goes into the circle it belongs to.
+      n.to = spot(n) || [...spot(n.parent).slice(0, 2), 0];
+    }
+    nav.classList.add('moving', 'unfold', 'forming');
+    for (const [ours, theirs] of [['--bg', '--m-bg'], ['--shade', '--m-home'], ['--line', '--m-ring'], ['--faint', '--m-line']]) {
+      nav.style.setProperty(ours, look.getPropertyValue(theirs));
+    }
+    nav.style.setProperty('--thick', '1px');
+    animate(1100, p => {
+      bend = smooth(p);
+      loose = 1 - bend;
+      shift(bend, TURN * 2);
+      nav.style.setProperty('--label', Math.max(0, 1 - p * 4));
+      div.style.opacity = smooth(Math.min(1, Math.max(0, (p - 0.3) / 0.6)));
+    }, () => animate(220, p => {
+      chain.style.opacity = p;
+      nav.style.opacity = 1 - p;
+    }, done));
   };
 
-  // Zoom into a circle, then fade its page into sight.
-  const enter = (n, also) => {
-    const leave = () => { location.href = n.el.href; };
-    if (still.matches) return leave();
+  // Open a circle's page. `page` is its page, if already on its way.
+  const enter = async (n, page = bring(n.el.href).catch(() => {})) => {
     leaving = true;
-    const page = bring(n.el.href).catch(() => {});
-    const camera = cameraOn(n);
-    animate(900, p => { camera(smooth(p), 0); if (also) also(p); }, async () => {
-      // Give a slow page a moment longer; failing that, just open it.
-      await Promise.race([page, new Promise(ok => setTimeout(ok, 1200))]);
-      if (!leaving) return;
-      if (!sheet) return leave();
-      animate(800, p => camera(1, smooth(p)), leave);
-    });
+    nav.classList.add('over');
+    grow(n);
+    // Give a slow page a moment longer; failing that, just open it.
+    await Promise.race([page, pause(2000)]);
+    if (!leaving) return;
+    const leave = () => { location.href = n.el.href; };
+    if (sheet) form(leave);
+    else leave();
   };
+
+  // The circles are the way from here to a page; leave the browser's fade, which
+  // menu.css asks for between inner pages, out of it.
+  addEventListener('pageswap', e => e.viewTransition?.skipTransition());
 
   // Clockwise on the way in, anticlockwise on the way back.
   const go = n => {
@@ -268,9 +308,16 @@
     } catch { /* nothing usable was left behind */ }
     const chosen = nodes.find(n => n.el.id && '#' + n.el.id === location.hash);
     const leaf = chosen && chosen.near.length < 2 ? chosen : null;
-    if (leaf) history.replaceState(null, '', location.pathname);
+    if (leaf) {
+      open = leaf.parent;
+      history.replaceState(null, '', location.pathname + (open === root ? '' : '#' + open.el.id));
+      draw();
+    }
     if (!page || !page.dots) return;
-    if (still.matches) return leaf && enter(leaf);
+    if (still.matches) {
+      if (leaf) location.href = leaf.el.href;
+      return;
+    }
 
     const dotOf = n => page.dots[n === root ? 'home' : n.el.id];
     for (const n of nodes) n.from = dotOf(n) || [...dotOf(n.parent).slice(0, 2), 0];
@@ -285,18 +332,20 @@
     const fade = p => { old.style.opacity = Math.max(0, 1 - p * 2.5); };
     fade(0);
 
+    // On the way to a page with nothing inside it, the diagram opens only briefly
+    // before it forms the new page's menu.
+    let ready;
     if (leaf) {
-      // Nothing to unfold: its circle grows until its page appears.
-      for (const n of nodes) n.at = n.from;
-      show();
-      return enter(leaf, p => { fade(p); if (p === 1) old.remove(); });
+      leaving = true;
+      ready = bring(leaf.el.href).catch(() => {});
     }
     nav.classList.add('unfold');
-    const step = p => { paint(smooth(p), 0); fade(p); };
+    const step = p => { bend = 1 - smooth(p); paint(smooth(p), 0); fade(p); };
     step(0);
-    animate(1000, step, () => {
+    animate(leaf ? 750 : 1000, step, () => {
       nav.classList.remove('unfold');
       old.remove();
+      if (leaf) enter(leaf, ready);
     });
   };
 
@@ -306,7 +355,7 @@
   const float = now => {
     const dt = Math.min(0.033, (now - before) / 1000), t = now / 1000;
     before = now;
-    // Settle down before zooming in, and start from rest.
+    // Settle down before opening a page, and start from rest.
     calm += ((leaving ? 0 : 1) - calm) * Math.min(1, dt * (leaving ? 9 : 1.5));
     const size = Math.min(nav.clientWidth, nav.clientHeight);
     const spring = (n, i) => {
@@ -387,6 +436,8 @@
     if (n === root || n.near.length > 1) {
       history.pushState(null, '', n === root ? location.pathname : '#' + n.el.id);
       go(n);
+    } else if (still.matches) {
+      location.href = n.el.href;
     } else {
       enter(n);
     }
@@ -397,9 +448,12 @@
   addEventListener('pageshow', e => {
     if (!e.persisted) return;
     leaving = false;
-    if (sheet) sheet.remove();
+    for (const el of document.querySelectorAll('.sheet,.glow')) el.remove();
     sheet = null;
-    nav.style.setProperty('--zoom', 0);
+    bend = 0;
+    loose = 1;
+    nav.classList.remove('over', 'unfold', 'forming');
+    nav.removeAttribute('style');
     open = wanted();
     draw();
   });

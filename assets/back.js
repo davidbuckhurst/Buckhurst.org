@@ -1,8 +1,13 @@
-// The menu on inner pages grows out into the diagram. This leaves a note of
+// The menu on inner pages grows out into the diagram, except for the links below
+// a section, which go straight from one page to the next. This leaves a note of
 // where the menu's circles are, and a copy of the page to fade, for map.js.
 document.querySelector('.chain').addEventListener('click', e => {
   const link = e.target.closest('a');
   if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if (link.closest('.twigs')) {
+    if (link.getAttribute('aria-current') === 'page') e.preventDefault();
+    return;
+  }
   e.preventDefault();
   const links = [...document.querySelectorAll('.chain a')], home = links[0].href;
   const dots = {};
@@ -29,4 +34,10 @@ document.querySelector('.chain').addEventListener('click', e => {
     }));
   } catch { /* no storage: the diagram simply opens */ }
   location.href = id ? home + '#' + id : home;
+});
+
+// Only those pages fade into each other (see menu.css), also with the Back button.
+addEventListener('pageswap', e => {
+  const to = e.activation?.entry.url;
+  if (![...document.querySelectorAll('.twigs a')].some(a => a.href === to)) e.viewTransition?.skipTransition();
 });

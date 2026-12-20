@@ -1,7 +1,7 @@
 {% assign at = include.section | default: page.section %}  <nav class="chain" aria-label="Main">
     <a class="home" href="{{ '/' | relative_url }}"><span>buckhurst.org</span></a>
-    {% for s in site.data.sections %}{% if s.id == 'travel' %}<span class="branch">{% endif %}<a class="{{ s.id }}" data-id="{{ s.id }}"{% unless site[s.id] %} data-leaf="true"{% endunless %} href="{{ s.url | relative_url }}"{% if at == s.id %} aria-current="{% if page.url == s.url %}page{% else %}true{% endif %}"{% endif %}>{{ s.title }}</a>{% if s.id == 'travel' %}<span class="twigs">
-      {% assign trips = site.travel | sort: 'order' %}{% for t in trips %}<a data-id="{{ t.slug }}" data-leaf="true" href="{{ t.url | relative_url }}"{% if page.url == t.url %} aria-current="page"{% elsif page.url contains t.url %} aria-current="true"{% endif %}>{{ t.short | default: t.title }}</a>{% endfor %}
+    {% for s in site.data.sections %}{% if at == s.id and site[s.id] %}{% assign items = site[s.id] | sort: 'order' %}{% else %}{% assign items = '' | split: '' %}{% endif %}{% if items.size > 0 %}<span class="branch {{ s.id }}">{% endif %}<a data-id="{{ s.id }}"{% unless site[s.id] %} data-leaf="true"{% endunless %} href="{{ s.url | relative_url }}"{% if at == s.id %} aria-current="{% if page.url == s.url %}page{% else %}true{% endif %}"{% endif %}>{{ s.title }}</a>{% if items.size > 0 %}<span class="twigs">
+      {% for i in items %}<a data-id="{{ i.slug }}" href="{{ i.url | relative_url }}"{% if page.url == i.url %} aria-current="page"{% elsif page.url contains i.url %} aria-current="true"{% endif %}>{% if page.url contains i.url %}<i></i>{% endif %}{{ i.menu | default: i.short | default: i.title }}</a>{% endfor %}
     </span></span>{% endif %}
     {% endfor %}
   </nav>

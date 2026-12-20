@@ -1,5 +1,6 @@
 ---
 title: "Painted: A Van Gogh Adventure"
+menu: Painted
 order: 4
 summary: A point and click adventure inside the paintings of Vincent van Gogh.
 image: /assets/images/painted.jpg

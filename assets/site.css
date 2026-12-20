@@ -17,7 +17,7 @@ a{color:inherit;text-decoration-thickness:1px}
 .live ul{display:contents}
 .sky{position:absolute;inset:0;width:100%;height:100%}
 .live svg{position:absolute;inset:0;width:100%;height:100%}
-.live line{stroke:var(--faint);stroke-width:var(--thick)}
+.live polyline{fill:none;stroke:var(--faint);stroke-width:var(--thick)}
 #map.live a{position:absolute;left:0;top:0;width:var(--d);height:var(--d);transform:translate(var(--x),var(--y));font-size:max(13px,calc(var(--d)*.12))}
 #map.live a[data-long]{font-size:max(11px,calc(var(--d)*.12))}
 .live a span{max-width:90%}
@@ -36,16 +36,17 @@ a{color:inherit;text-decoration-thickness:1px}
 @media(hover:hover){.live a.bud[data-photo]:hover::after{opacity:1}.live a.bud[data-photo]:hover span{background:#161616d9}}
 .live a.bud[data-photo]:focus-visible::after{opacity:1}.live a.bud[data-photo]:focus-visible span{background:#161616d9}
 
-/* The circle being zoomed into, with its photo fading in, and the page that fades in over it. */
-.live a.target{z-index:2}
-#map.live a.target::after{opacity:var(--zoom,0);transition:none}
-#map.live a.target.peeked::after{opacity:1}
-.live a.target[data-photo] span{opacity:calc(1 - var(--zoom,0)*2)}
+/* Opening a page: its photo grows behind the circles, which swing up to form its menu as it fades in. */
+.live.over{z-index:4;pointer-events:none}
+.live.over .sky{opacity:0;transition:opacity .8s}
+#map.forming a{transition:background-color .8s,box-shadow .8s}
+.forming polyline{transition:stroke .8s,stroke-width .8s}
+.glow{position:fixed;border-radius:50%;background:var(--photo) var(--pos,center)/var(--size,cover) no-repeat}
 .sheet{position:fixed;inset:0;z-index:3;overflow:hidden;background:var(--bg);opacity:0}
 
 /* Coming from an inner page's menu: the old page fades behind the growing circles. */
 .sheet.under{z-index:-1;background:none}
-.under .chain a::before,.under .chain a::after,.under .twigs::before{display:none}
+.under .chain a::before,.under .chain a::after,.under .twigs::before,.under .twigs i{display:none}
 .live.unfold a.centre span{opacity:var(--label,1)}
 
 /* Inner pages. The menu is in menu.css. */
