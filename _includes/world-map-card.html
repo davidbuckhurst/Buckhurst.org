@@ -1,0 +1,7 @@
+<article class="card" data-card="{{ include.p.id }}" hidden>
+<img src="{{ include.p.photo | relative_url }}" alt="" loading="lazy">
+<h2 tabindex="-1">{{ include.p.name }}</h2>
+<p class="when">{{ include.p.when }}</p>
+<p>{{ include.p.about }}</p>
+<p class="go"><span>Goto:</span>{% for l in include.p.links %}<a href="{{ l.to | relative_url }}">{{ l.text }}</a>{% endfor %}</p>
+</article>

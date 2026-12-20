@@ -1,0 +1,42 @@
+# Places we've been to but not written about yet: the brown dots on the World
+# Map. "lat" and "lon" are in degrees; for a country, somewhere in the middle.
+- {name: Ireland, lat: 53.2, lon: -8}
+- {name: England, lat: 52.6, lon: -1.2}
+- {name: Scotland, lat: 56.8, lon: -4.2}
+- {name: Wales, lat: 52.3, lon: -3.8}
+- {name: France, lat: 46.6, lon: 2.4}
+- {name: Belgium, lat: 50.6, lon: 4.6}
+- {name: Germany, lat: 51, lon: 10}
+- {name: Italy, lat: 42.8, lon: 12.5}
+- {name: Portugal, lat: 39.6, lon: -8}
+- {name: Kuwait, lat: 29.3, lon: 47.7}
+- {name: Bahrain, lat: 26.05, lon: 50.5}
+- {name: Austria, lat: 47.5, lon: 14.2}
+- {name: North Carolina, lat: 35.6, lon: -79.2}
+- {name: South Carolina, lat: 33.9, lon: -80.9}
+- {name: Portland, lat: 45.5, lon: -122.7}
+- {name: New York, lat: 40.7, lon: -74}
+- {name: Atlanta, lat: 33.75, lon: -84.4}
+- {name: Spain, lat: 40.2, lon: -3.6}
+- {name: Athens, lat: 38, lon: 23.7}
+- {name: Rhodes, lat: 36.2, lon: 28}
+- {name: Crete, lat: 35.2, lon: 24.9}
+- {name: Morocco, lat: 31.8, lon: -6.5}
+- {name: Orlando, lat: 28.5, lon: -81.4}
+- {name: Miami Beach, lat: 25.8, lon: -80.1}
+- {name: Toronto, lat: 43.65, lon: -79.4}
+- {name: Niagara Falls, lat: 43.08, lon: -79.07}
+- {name: Sydney, lat: -33.87, lon: 151.2}
+- {name: Adelaide, lat: -34.93, lon: 138.6}
+- {name: Penang, lat: 5.41, lon: 100.33}
+- {name: Thailand, lat: 15.5, lon: 101}
+- {name: San Francisco, lat: 37.8, lon: -122.4}
+- {name: Las Vegas, lat: 36.2, lon: -115.1}
+- {name: Turkey, lat: 39, lon: 35}
+- {name: Canary Islands, lat: 28.3, lon: -16}
+- {name: Cyprus, lat: 35.1, lon: 33.2}
+- {name: Vancouver, lat: 49.28, lon: -123.1}
+- {name: Sweden, lat: 61, lon: 15}
+- {name: Vatican, lat: 41.9, lon: 12.45}
+- {name: Gibraltar, lat: 36.14, lon: -5.35}
+- {name: Malta, lat: 35.9, lon: 14.4}

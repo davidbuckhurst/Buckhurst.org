@@ -1,5 +1,5 @@
 {% include head.html %}
-<body class="page {{ page.section }}">
+<body class="page {{ page.section }}{% if page.look %} {{ page.look }}{% endif %}">
 <header>
   {% include menu.html %}</header>
 <main>{{ content }}</main>

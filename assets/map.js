@@ -197,6 +197,8 @@
     const reply = await fetch(href);
     if (!reply.ok) throw new Error(reply.status);
     const page = new DOMParser().parseFromString(await reply.text(), 'text/html'), body = page.body;
+    // Read this way, a page's fallbacks for browsers without scripts would show.
+    for (const el of body.querySelectorAll('noscript')) el.remove();
     const div = document.createElement('div');
     div.className = body.className + ' sheet';
     div.inert = true;

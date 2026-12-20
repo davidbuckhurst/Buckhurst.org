@@ -1,0 +1,47 @@
+# The places on the World Map. Each region is one circle on the whole world, and
+# opens to show its places. "lat" and "lon" are in degrees, "side" is where the
+# name goes (left, right, up or down), and the first of the links is the main one.
+# A region's "x" and "y" are percent across and down the whole map.
+# A "split" region has no circle of its own: each of its places has one, at its "x" and "y".
+- id: japan
+  name: Japan
+  when: October and November 2009
+  x: 85.14
+  y: 43.88
+  side: up
+  about: Three weeks by bullet train, from Tokyo to Hiroshima and back, with a stop for every temple, castle and beer on the way.
+  photo: /japan/photos/miyajima-1.jpg
+  links: [{text: The Japan blog, to: /japan/}]
+  places:
+    - {id: tokyo, name: Tokyo, lat: 35.68, lon: 139.77, side: up, when: October and November 2009, photo: /japan/photos/scariest-lift-ever-1.jpg, about: "Where the trip began and ended. We went to the Ghibli Museum in the rain, the Imperial Palace gardens in the sun, a grand old Sapporo beer hall and DisneySea.", links: [{text: Tokyo, to: "/japan/#tokyo"}, {text: Tokyo again, to: "/japan/#tokyo-again"}]}
+    - {id: kyoto, name: Kyoto, lat: 35.01, lon: 135.77, side: up, when: October and November 2009, photo: /japan/photos/fushimi-inari-taisha-1.jpg, about: "Temple after temple in the eastern hills, and more than 10,000 red gates at Fushimi Inari. We took the train out to Uji, and caught three geisha on camera.", links: [{text: Kyoto, to: "/japan/#kyoto"}, {text: Uji, to: /japan/uji/}]}
+    - {id: kanazawa, name: Kanazawa, lat: 36.56, lon: 136.65, side: up, when: November 2009, photo: /japan/photos/kanazawa-castle-and-garden-1.jpg, about: "We decided it was the Manchester of Japan, because of the rain. Between downpours we saw a castle that kept burning down, and the museum of modern art.", links: [{text: Kanazawa, to: "/japan/#kanazawa"}]}
+    - {id: hiroshima, name: Hiroshima, lat: 34.39, lon: 132.46, side: down, when: November 2009, photo: /japan/photos/hiroshima-peace-gardens-and-museum-1.jpg, about: "The peace park and museum, the rebuilt castle, and okonomiyaki cooked on a giant hotplate. We took the ferry to Miyajima and reached its floating gate at high tide.", links: [{text: Hiroshima, to: "/japan/#hiroshima"}, {text: Miyajima, to: /japan/miyajima/}]}
+    - {id: himeji, name: Himeji, lat: 34.83, lon: 134.69, side: left, when: November 2009, photo: /japan/photos/himeji-jo-1.jpg, about: "Home of the castle from You Only Live Twice, half an hour from Osaka by bullet train. It looks superb, but the wooden stairs are deadly in slippers.", links: [{text: Himeji, to: /japan/himeji-jo/}]}
+    - {id: osaka, name: Osaka, lat: 34.69, lon: 135.5, side: down, when: November 2009, photo: /japan/photos/osaka-aquarium-1.jpg, about: "Noisy and bustling, with a breathtaking aquarium: you wind your way down around a huge tank that holds two whale sharks.", links: [{text: Osaka, to: "/japan/#osaka"}, {text: The aquarium, to: /japan/osaka-aquarium/}]}
+    - {id: nara, name: Nara, lat: 34.68, lon: 135.83, side: right, when: November 2009, photo: /japan/photos/nara-2.jpg, about: "The capital of Japan 1,200 years ago. We saw a five-storey pagoda, gardens full of red leaves, and an enormous bronze Buddha inside a vast wooden temple.", links: [{text: Nara, to: /japan/nara/}]}
+    - {id: hakone, name: Hakone, lat: 35.2, lon: 139.02, side: down, when: November 2009, photo: /japan/photos/hakone-1.jpg, about: "One stroll by the lake, then a downpour that shut the cable car and hid Mount Fuji. The aquarium next to the hotel saved the day.", links: [{text: Hakone, to: "/japan/#hakone"}]}
+- id: singapore-and-langkawi
+  split: true
+  places:
+    - {id: singapore, name: Singapore, lat: 1.29, lon: 103.85, side: down, x: 76.07, y: 63.01, when: "16–20 April and 3–4 May 2007", photo: /new-zealand/photos/0345.jpg, about: "Spotless, hot and full of good food. We found biryani in Little India, saw white tigers and elephants at the zoo, and walked much too far to the orchid garden.", links: [{text: First visit, to: "/new-zealand/#singapore"}, {text: On the way back, to: "/new-zealand/#singapore-again"}]}
+    - {id: langkawi, name: Langkawi, lat: 6.35, lon: 99.8, side: left, x: 74.94, y: 60.37, when: "4–10 May 2007", photo: /new-zealand/photos/0808.jpg, about: "A week on the beach to finish. We kayaked around Turtle Island, hired a lime green convertible, and went up a cable car that tested David's nerves.", links: [{text: Langkawi, to: "/new-zealand/#langkawi"}]}
+- id: new-zealand
+  name: New Zealand
+  when: April and May 2007
+  x: 94.58
+  y: 89.25
+  side: left
+  about: Our honeymoon, around the South Island in a camper van, with a diary written by hand along the way.
+  photo: /new-zealand/photos/0704.jpg
+  links: [{text: The honeymoon diary, to: /new-zealand/}]
+  places:
+    - {id: christchurch, name: Christchurch, lat: -43.53, lon: 172.64, side: down, when: "21–23 April and 2 May 2007", photo: /new-zealand/photos/0416.jpg, about: "Where we picked up the camper van, and where we gave it back. We rode the trams, and took the gondola up into the fog for the views once it cleared.", links: [{text: 21 April, to: /new-zealand/21-april/}, {text: 22 April, to: /new-zealand/22-april/}, {text: 2 May, to: /new-zealand/2-may/}]}
+    - {id: hanmer-springs, name: Hanmer Springs, lat: -42.52, lon: 172.83, side: up, when: 23 April 2007, photo: /new-zealand/photos/0427.jpg, about: "Our first stop in the camper van. We spent a couple of hours in the hot spring pools, some of them sulphurous.", links: [{text: 23 April, to: /new-zealand/23-april/}]}
+    - {id: hokitika, name: Hokitika, lat: -42.72, lon: 170.97, side: left, when: 24 April 2007, photo: /new-zealand/photos/0441.jpg, about: "We came over Lewis Pass, by way of a scary suspension bridge at Cannibal Gorge. Dinner was a giant pizza and a bowl of chips the size of a planet.", links: [{text: 24 April, to: /new-zealand/24-april/}]}
+    - {id: franz-josef, name: Franz Josef, lat: -43.39, lon: 170.18, side: left, when: 25 April 2007, photo: /new-zealand/photos/0488.jpg, about: "A helicopter put us down on the glacier, and we had it to ourselves: ice caves, deep fissures and great chunks of ice breaking off above us.", links: [{text: 25 April, to: /new-zealand/25-april/}]}
+    - {id: wanaka, name: Wanaka, lat: -44.7, lon: 169.13, side: right, when: 26 April 2007, photo: /new-zealand/photos/0555.jpg, about: "A lakeside town you could imagine living in forever. We had a picnic by the water, with the finest sausage rolls we've ever tasted.", links: [{text: 26 April, to: /new-zealand/26-april/}]}
+    - {id: queenstown, name: Queenstown, lat: -45.03, lon: 168.66, side: left, when: "26–27 and 30 April 2007", photo: /new-zealand/photos/0569.jpg, about: "We met the kiwis at the bird park, climbed Queenstown Hill, and came back later for the most elaborate mini-golf we've ever seen.", links: [{text: 27 April, to: /new-zealand/27-april/}, {text: 30 April, to: /new-zealand/30-april/}]}
+    - {id: te-anau, name: Te Anau, lat: -45.41, lon: 167.72, side: down, when: 28 April 2007, photo: /new-zealand/photos/0613.jpg, about: "A tiny place on the way to Milford Sound. We looked around the nature reserve, then stayed in with chilli con carne and a game of Tantrix.", links: [{text: 28 April, to: /new-zealand/28-april/}]}
+    - {id: milford-sound, name: Milford Sound, lat: -44.67, lon: 167.93, side: up, when: 29 April 2007, photo: /new-zealand/photos/0622.jpg, about: "Jaw-droppingly beautiful, without a cloud in the sky. We went out on a small boat and saw dolphins, waterfalls and a seal eating a big fish.", links: [{text: 29 April, to: /new-zealand/29-april/}]}
+    - {id: oamaru, name: Oamaru, lat: -45.1, lon: 170.97, side: right, when: 1 May 2007, photo: /new-zealand/photos/0741.jpg, about: "Blue penguins come out of the sea here every evening and walk up to bed. Down the coast are the Moeraki Boulders, round as marbles.", links: [{text: 1 May, to: /new-zealand/1-may/}]}

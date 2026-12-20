@@ -1,0 +1,26 @@
+---
+layout: page
+title: World Map
+section: travel
+look: atlas-page
+summary: The places David Buckhurst has been and written about, on one map.
+permalink: /world-map/
+---
+<h1 class="sr">World Map</h1>
+<div class="atlas">
+<div class="globe">
+{% include world-map.svg %}
+<div class="pins">
+{% for b in site.data.world_been %}<span class="pin been up" role="img" aria-label="{{ b.name }}" tabindex="0" data-lat="{{ b.lat }}" data-lon="{{ b.lon }}"><span>{{ b.name }}</span></span>
+{% endfor %}{% for b in site.data.world_parks %}<span class="pin park up" role="img" aria-label="{{ b.name }}" tabindex="0" data-lat="{{ b.lat }}" data-lon="{{ b.lon }}" hidden><span>{{ b.name }}</span></span>
+{% endfor %}{% for r in site.data.world_map %}{% unless r.split %}<a class="pin region {{ r.side }}" data-id="{{ r.id }}" href="{{ r.links[0].to | relative_url }}" style="left:{{ r.x }}%;top:{{ r.y }}%"><span>{{ r.name }}</span></a>
+{% endunless %}{% for p in r.places %}<a class="pin{% if r.split %} region{% endif %} {{ p.side }}" data-id="{{ p.id }}" data-in="{{ r.id }}" data-lat="{{ p.lat }}" data-lon="{{ p.lon }}" href="{{ p.links[0].to | relative_url }}" {% if r.split %}data-alone style="left:{{ p.x }}%;top:{{ p.y }}%"{% else %}hidden{% endif %}><span>{{ p.name }}</span></a>
+{% endfor %}{% endfor %}</div>
+<button class="coasters" type="button" aria-pressed="false"><svg viewBox="0 0 24 20" width="24" height="20" aria-hidden="true"><path d="M1 18C10 18 17.5 14 17.5 7.5A5.5 5.5 0 0 0 6.5 7.5C6.5 14 14 18 23 18"/></svg>Roller coasters</button>
+<button class="out" type="button" aria-label="Zoom right out" title="Zoom right out" hidden></button>
+</div>
+<div class="cards" aria-live="polite">
+{% for r in site.data.world_map %}{% unless r.split %}{% include world-map-card.html p=r %}{% endunless %}{% for p in r.places %}{% include world-map-card.html p=p %}{% endfor %}{% endfor %}</div>
+</div>
+<noscript><style>.card[hidden]{display:block!important}</style></noscript>
+<script src="{{ '/assets/world-map.js' | relative_url }}"></script>
