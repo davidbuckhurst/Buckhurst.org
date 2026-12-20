@@ -131,9 +131,8 @@ dl{margin:0;font-size:clamp(22px,3.5vw,40px);font-weight:200}dt{font-size:17px;f
 .atlas-page main{max-width:none;padding:18px 0 24px}
 .atlas{position:relative}
 .globe{position:relative;aspect-ratio:3600/1920;width:100%;max-height:max(560px,calc(100vh - 150px));overflow:hidden;background:#dcebea}
-/* Contour lines in the sea, as on the New Zealand pages, with folds over the lot. */
+/* Contour lines in the sea, as on the New Zealand pages. */
 .globe::before{content:"";position:absolute;inset:0;background:#2f6f70;opacity:.14;-webkit-mask:url(../new-zealand/contours.svg);mask:url(../new-zealand/contours.svg)}
-.globe::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0000 calc(33.3% - 5px),#5a3a1426 33.3%,#fff3 calc(33.3% + 1px),#0000 calc(33.3% + 7px),#0000 calc(66.6% - 7px),#fff3 calc(66.6% - 1px),#5a3a1426 66.6%,#0000 calc(66.6% + 5px)),linear-gradient(#0000 calc(50% - 5px),#5a3a1420 50%,#fff3 calc(50% + 1px),#0000 calc(50% + 7px))}
 .globe>svg,.pins{position:absolute;left:0;bottom:0;width:100%;aspect-ratio:3600/1920}
 .globe>svg{display:block}
 .ready :is(.globe>svg,.pins){height:100%;aspect-ratio:auto}
@@ -147,7 +146,9 @@ dl{margin:0;font-size:clamp(22px,3.5vw,40px);font-weight:200}dt{font-size:17px;f
 .globe text{font:44px "IM Fell English SC","IM Fell English",Georgia,serif;letter-spacing:.16em;text-anchor:middle;fill:#6b4c26}
 .globe .sea{font:italic 38px "IM Fell English",Georgia,serif;letter-spacing:.08em;fill:#37696b}.globe .sub{font-size:30px}
 .near{display:none}.close .near{display:inline}.close .far{display:none}.near .sea{font-size:16px}
+.globe .far text{font-size:calc(44px*var(--lettering,1))}.globe .far .sea{font-size:calc(38px*var(--lettering,1))}.globe .far .sub{font-size:calc(30px*var(--lettering,1))}
 .pins{z-index:1}
+.around{position:absolute;border:2.5px dotted #4a2f14;border-radius:50%;background:#4a2f140d;pointer-events:none}.around[hidden]{display:none}
 .pin{--r:7px;position:absolute;left:0;top:0;width:0;height:0;color:var(--ink);font:18px/1 "IM Fell English",Georgia,serif;white-space:nowrap;text-decoration:none;outline:0}
 .pin[hidden],.card[hidden],.out[hidden]{display:none}
 .pin.region{--r:11px;font-size:21px}
@@ -169,8 +170,8 @@ dl{margin:0;font-size:clamp(22px,3.5vw,40px);font-weight:200}dt{font-size:17px;f
 .coasters{position:absolute;z-index:2;left:16px;bottom:16px;display:flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 14px;border:0;border-radius:99px;background:#fff;color:#6a35a8;font:500 15px/1 Outfit,system-ui,sans-serif;box-shadow:0 1px 5px #3b281466;cursor:pointer}
 .coasters svg{position:static;width:24px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 .coasters[aria-pressed=true]{background:#6a35a8;color:#fff}.coasters:hover{box-shadow:0 0 0 2px #fff,0 0 0 4px #6a35a8}
-.out{position:absolute;z-index:2;right:16px;bottom:16px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:linear-gradient(var(--ink),var(--ink)) center/16px 2px no-repeat #fff;box-shadow:0 1px 5px #3b281466;cursor:pointer}
-.out:hover{box-shadow:0 0 0 2px var(--ink)}
+.out{position:absolute;z-index:2;display:flex;align-items:center;gap:9px;height:48px;padding:0 20px 0 16px;border:2px solid #fff;border-radius:99px;background:#4a2f14;color:#fff;font:500 16px/1 Outfit,system-ui,sans-serif;white-space:nowrap;box-shadow:0 2px 10px #3b281480;cursor:pointer;transition:opacity .25s}
+.out svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}.out:hover{background:#6b4520}.moving .out{opacity:0;pointer-events:none;transition:none}
 .cards{position:absolute;z-index:2;left:16px;top:16px;width:300px}
 .card{padding:12px 12px 4px;background:#fff;box-shadow:0 4px 14px #3b281466}
 .card img{width:100%;aspect-ratio:16/9;object-fit:cover;margin:0 0 12px}
@@ -182,7 +183,8 @@ dl{margin:0;font-size:clamp(22px,3.5vw,40px);font-weight:200}dt{font-size:17px;f
 .globe{aspect-ratio:5/4;max-height:none}.globe>svg,.pins{bottom:auto;top:50%;transform:translateY(-50%)}.ready :is(.globe>svg,.pins){top:0;transform:none}
 .globe::before{-webkit-mask-size:150px;mask-size:150px}
 .cards{position:static;width:auto;max-width:480px;margin:20px max(16px,5vw) 0}.card{padding:0;box-shadow:none}
-.pin:not(.region){--r:6px;font-size:15px}.pin.region{--r:9px;font-size:17px}.pin.been{--r:3.5px;font-size:15px}.pin.park{--r:9px;font-size:15px}
+.pin:not(.region){--r:6px;font-size:15px}.pin.region{--r:9px;font-size:17px}.pin.been{--r:3.5px;font-size:15px}.pin.park{--r:9px;font-size:15px}.area .pin.been{--r:5.5px}.area .pin.park{--r:12px}
 .globe text{display:none}
 }
 @media(max-width:360px){.pin.region{--r:8px;font-size:15px}}
+@media(max-width:360px){.out{height:40px;padding:0 12px 0 10px;gap:6px;font-size:14px}.coasters{font-size:14px}}

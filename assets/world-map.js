@@ -23,12 +23,29 @@
   const find = id => pins.find(p => p.dataset.id === id);
   const placesIn = id => pins.filter(p => p.dataset.in === id);
 
+  // Dots that sit close together, four or more, make an area to zoom in to.
+  const areas = ['.been', '.park'].flatMap(kind => {
+    const left = pins.filter(p => p.matches(kind)), found = [];
+    while (left.length) {
+      const area = [left.shift()];
+      for (const a of area) {
+        for (const b of left.filter(b => Math.hypot(a.at[0] - b.at[0], a.at[1] - b.at[1]) < 125)) area.push(...left.splice(left.indexOf(b), 1));
+      }
+      if (area.length > 3) found.push(area);
+    }
+    return found;
+  });
+  // Its address is "around-" and the name of its first dot.
+  const address = area => 'around-' + area[0].textContent.trim().toLowerCase().replace(/[^a-z]+/g, '-');
+
   // What is in view: the middle, and how many units wide.
-  let view, region = null, place = null;
+  let view, area = null, region = null, place = null;
   const size = () => [globe.clientWidth, globe.clientHeight];
   const show = () => {
     const [w, h] = size(), k = w / view[2];
     svg.setAttribute('viewBox', [view[0] - view[2] / 2, view[1] - h / k / 2, view[2], h / k].join(' '));
+    // Keep the lettering on the map from growing as it zooms in.
+    svg.style.setProperty('--lettering', Math.min(1, 1.3 * view[2] / W));
     const seen = pins.filter(p => !p.hidden);
     for (const p of seen) {
       p.xy = [w / 2 + (p.at[0] - view[0]) * k, h / 2 + (p.at[1] - view[1]) * k];
@@ -52,13 +69,18 @@
     for (const p of seen) p.style.transform = `translate(${p.xy[0]}px,${p.xy[1]}px)`;
   };
   // The view that fits a region's places, beside the card where that lies over the map.
-  const fit = id => {
+  const fit = () => {
     const [w, h] = size();
     // On a short, wide screen the whole world loses some of the Arctic.
-    if (!id) return [W / 2, Math.max(H / 2, H - h / w * W / 2), W];
-    const at = placesIn(id).map(p => p.at), xs = at.map(a => a[0]), ys = at.map(a => a[1]);
+    if (!region && !area) return [W / 2, Math.max(H / 2, H - h / w * W / 2), W];
+    const at = (area || placesIn(region)).map(p => p.at), xs = at.map(a => a[0]), ys = at.map(a => a[1]);
     const left = getComputedStyle(atlas.querySelector('.cards')).position === 'absolute' ? 330 : 0;
     const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    // An area has no card, but needs room for the buttons along the bottom.
+    if (area) {
+      const k = Math.min((w - 110) / (x1 - x0), (h - 120) / (y1 - y0), w / 450);
+      return [(x0 + x1) / 2, (y0 + y1) / 2 + 18 / k, w / k];
+    }
     const k = Math.min((w - left - (left ? 130 : 110)) / (x1 - x0), (h - 110) / (y1 - y0));
     return [(x0 + x1) / 2 - left / 2 / k, (y0 + y1) / 2, w / k];
   };
@@ -75,24 +97,83 @@
     if (named) named.classList.remove('named');
     if (pin) pin.classList.add('named');
     named = pin;
-    globe.style.cursor = pin && pin.dataset.id ? 'pointer' : '';
+  };
+  // A dotted line goes round the area being pointed at.
+  const around = globe.querySelector('.around');
+  const circle = area => {
+    const on = area.map(p => p.xy), mid = [0, 1].map(i => on.reduce((sum, q) => sum + q[i], 0) / on.length);
+    let far;
+    for (let i = 1; i < 300; i++) {
+      far = on.reduce((a, b) => Math.hypot(a[0] - mid[0], a[1] - mid[1]) > Math.hypot(b[0] - mid[0], b[1] - mid[1]) ? a : b);
+      mid[0] += (far[0] - mid[0]) / (i + 1);
+      mid[1] += (far[1] - mid[1]) / (i + 1);
+    }
+    return [...mid, Math.max(...on.map(q => Math.hypot(q[0] - mid[0], q[1] - mid[1]))) + area[0].r + 10];
+  };
+  const areaAt = e => {
+    if (region || area) return null;
+    const b = globe.getBoundingClientRect();
+    return areas.find(a => {
+      if (a[0].hidden) return false;
+      const [x, y, r] = circle(a);
+      return Math.hypot(x + b.left - e.clientX, y + b.top - e.clientY) < r;
+    }) || null;
+  };
+  let outlined = null;
+  const outline = a => {
+    if (a === outlined) return;
+    outlined = a;
+    around.hidden = !a;
+    if (!a) return;
+    const [x, y, r] = circle(a);
+    around.style.cssText = `left:${x - r}px;top:${y - r}px;width:${2 * r}px;height:${2 * r}px`;
   };
   globe.addEventListener('pointermove', e => {
-    if (e.pointerType === 'mouse') name(e.target.closest('button') || atlas.matches('.moving') ? null : nearest(e, 10) || null);
+    if (e.pointerType !== 'mouse') return;
+    const off = e.target.closest('button') || atlas.matches('.moving'), pin = off ? null : nearest(e, 10) || null;
+    name(pin);
+    outline(off ? null : areaAt(e));
+    globe.style.cursor = pin && pin.dataset.id ? 'pointer' : outlined ? 'zoom-in' : '';
   });
-  globe.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') name(null); });
+  globe.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { name(null); outline(null); } });
+
+  // Put the way back out beside the places in view: to their right if it fits, or
+  // in the nearest clear spot to that.
+  const beside = () => {
+    if (!region && !area) return;
+    const [w, h] = size(), bw = out.offsetWidth, bh = out.offsetHeight, gap = 16;
+    const on = (area || placesIn(region)).map(p => p.xy), xs = on.map(q => q[0]), ys = on.map(q => q[1]);
+    const ideal = [Math.max(...xs) + 32, (Math.min(...ys) + Math.max(...ys) - bh) / 2];
+    const clear = pins.filter(p => !p.hidden && !p.style.visibility).map(p => [p.xy[0] - p.r, p.xy[1] - p.r, p.xy[0] + p.r, p.xy[1] + p.r]);
+    clear.push([0, coasters.offsetTop, coasters.offsetLeft + coasters.offsetWidth, h]);
+    if (region && getComputedStyle(atlas.querySelector('.cards')).position === 'absolute') clear.push([0, 0, 316, h]);
+    let best = [w - bw - gap, h - bh - gap], least = Infinity;
+    const spots = [ideal];
+    for (let x = gap; x <= w - bw - gap; x += 6) for (let y = gap; y <= h - bh - gap; y += 6) spots.push([x, y]);
+    for (const [x, y] of spots) {
+      const far = Math.hypot(x - ideal[0], y - ideal[1]);
+      if (far >= least || x < gap || y < gap || x + bw > w - gap || y + bh > h - gap) continue;
+      if (clear.some(c => x < c[2] + 10 && x + bw > c[0] - 10 && y < c[3] + 10 && y + bh > c[1] - 10)) continue;
+      best = [x, y];
+      least = far;
+    }
+    out.style.cssText = `left:${best[0]}px;top:${best[1]}px`;
+  };
 
   let run = 0;
   const move = to => {
     const id = ++run, from = view;
     name(null);
+    outline(null);
     atlas.classList.toggle('close', !!region);
+    atlas.classList.toggle('area', !!area);
     const arrive = () => {
       if (id !== run) return;
       run++;
       view = to;
       show();
       atlas.classList.remove('moving');
+      beside();
     };
     if (!from || still.matches) return arrive();
     atlas.classList.add('moving');
@@ -113,9 +194,17 @@
     setTimeout(arrive, 1100);   // in case the browser pauses animation
   };
 
+  // The parks take the place of the brown dots, so that neither crowds the other.
+  const parks = on => {
+    coasters.setAttribute('aria-pressed', on);
+    for (const p of pins) if (!p.dataset.id) p.hidden = p.matches('.park') !== on;
+  };
+
   // Show what the address asks for.
   const read = () => {
-    const pin = find(location.hash.slice(1)), was = region;
+    const to = location.hash.slice(1), pin = to && find(to), was = region, old = area;
+    area = areas.find(a => address(a) === to) || null;
+    if (area && area[0].hidden) parks(area[0].matches('.park'));
     place = pin && pin.dataset.in ? pin : null;
     region = pin ? pin.dataset.in || pin.dataset.id : null;
     for (const p of pins) {
@@ -126,8 +215,8 @@
       else p.removeAttribute('aria-current');
     }
     for (const c of cards) c.hidden = !pin || c.dataset.card !== pin.dataset.id;
-    out.hidden = !region;
-    if (!view || was !== region) move(fit(region));
+    out.hidden = !region && !area;
+    if (!view || was !== region || old !== area) move(fit());
   };
   const go = (id, replace) => {
     history[replace ? 'replaceState' : 'pushState'](null, '', id ? '#' + id : location.pathname);
@@ -136,31 +225,31 @@
   };
 
   globe.addEventListener('click', e => {
-    if (e.target === out) {
+    if (e.target.closest('.out')) {
       go('');
       return document.activeElement.blur();
     }
     if (e.target.closest('.coasters')) {
-      // The parks take the place of the brown dots, so that neither crowds the other.
-      const on = coasters.getAttribute('aria-pressed') !== 'true';
-      coasters.setAttribute('aria-pressed', on);
-      for (const p of pins) if (!p.dataset.id) p.hidden = p.matches('.park') !== on;
+      parks(coasters.getAttribute('aria-pressed') !== 'true');
       name(null);
-      return show();
+      outline(null);
+      show();
+      return beside();
     }
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     if (e.target.closest('a')) e.preventDefault();
     // A click from the keyboard has no position. Fingers need more room than a mouse.
     const pin = e.detail ? nearest(e, e.pointerType === 'mouse' ? 10 : 20) : e.target.closest('.pin');
-    name(pin && !pin.dataset.id ? pin : null);
-    if (pin && !pin.dataset.id) return;
-    if (pin) go(pin.dataset.id, !!region);
+    if (pin && pin.dataset.id) return go(pin.dataset.id, !!region);
+    const into = region || area ? null : areas.find(a => a.includes(pin)) || (e.detail ? areaAt(e) : null);
+    if (into) go(address(into));
+    else name(pin || null);
   });
   // These act as buttons, so the space bar should work too.
   globe.addEventListener('keydown', e => {
-    if (e.key === ' ' && e.target.closest('.pin')) { e.preventDefault(); e.target.click(); }
+    if ((e.key === ' ' || e.key === 'Enter' && !e.target.dataset.id) && e.target.closest('.pin')) { e.preventDefault(); e.target.click(); }
   });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && region) go(''); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && (region || area)) go(''); });
   addEventListener('popstate', read);
   read();
   let was = size().join();
@@ -169,7 +258,9 @@
     was = size().join();
     run++;
     atlas.classList.remove('moving');
-    view = fit(region);
+    outline(null);
+    view = fit();
     show();
+    beside();
   }).observe(globe);
 }
