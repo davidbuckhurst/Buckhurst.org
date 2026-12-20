@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Kalam&family=Patrick+Hand&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ '/assets/menu.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/new-zealand/new-zealand.css' | relative_url }}">
-</head>
+{% include counter.html %}</head>
 {% assign days = site.pages | where: "layout", "new-zealand" | where_exp: "p", "p.posted" | sort: "posted" %}
 {% assign trip = site.data.new_zealand %}
 {% assign leg = trip.legs | where: "id", page.leg | first %}
