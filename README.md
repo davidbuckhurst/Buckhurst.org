@@ -5,7 +5,7 @@ David Buckhurst's homepage. GitHub Pages builds it with Jekyll from `main`: push
 ## Changing things
 
 - **Games, Escape Rooms, Astro:** add a Markdown file to `_games`, `_escape-rooms` or `_astro`. `order` sets its position and `short` is an optional shorter name for the circle. For a picture, put it in `assets/images` and name it in `image`. For a photo that fills the width of its page, add a full-size copy as `full`, with its pixel width and height as `full_size`. Set `visit` to another site's address and the circle goes straight out to that site instead of opening a page here. `exit` picks the animation that plays once, on the click that opens the game itself: `spin`, `numbers`, `pixels`, `brush` or `shutdown`.
-- **Travel:** add a Markdown file to `_travel` in the same way, with the address of the trip's own pages as `permalink`. Japan points at `/japan/`.
+- **Travel:** add a Markdown file to `_travel` in the same way, with the address of the trip's own pages as `permalink`. Japan points at `/japan/` and New Zealand at `/new-zealand/`.
 - **Names on a photo:** an upright photo with a `full` copy can have `labels`, as in `_astro/andromeda.md`. The page then gets controls beside the photo that show and hide each one.
 - **Frames:** a full-size picture that is a regular grid of shots can have `frames`, as in `_astro/eclipse.md`. The page then gets a slider that shows them one at a time.
 - **Night sky:** `assets/sky.js` draws the stars behind the front page. It guesses where the visitor is from their time zone.
@@ -13,6 +13,7 @@ David Buckhurst's homepage. GitHub Pages builds it with Jekyll from `main`: push
 - **Contact details:** set `email` and `github` in `_config.yml`. Blank ones are not shown.
 - **Sections:** listed in `_data/sections.yml`. A new one also needs a page like `games.html` and an entry in `_config.yml`. One that is a single page, such as About, only needs its `url`.
 - **Japan:** the 2009 travel blog, one file per post in `japan`, with its own look in `_layouts/japan.html`. The stops and their patterns are in `_data/japan_stops.yml`, and the places on the route map are in `_data/japan_map.yml`. The coast in `_includes/japan-map.svg` is drawn by hand.
+- **New Zealand:** the 2007 diary, one file per day in `new-zealand`, with its own look in `_layouts/new-zealand.html`. The parts of the trip and the places on both maps are in `_data/new_zealand.yml`; the maps in `_includes` are drawn by hand. `dates` and `drawings` hold the handwriting and sketches cut from the diary. `dates/short` has the same dates without the day names, for the front page. The contour pattern is `contours.svg`. `photos` holds the pictures, named after the camera's own numbers. To add another, put a copy 1200 pixels wide in `new-zealand/photos` and one 2000 wide in `new-zealand/photos/large`, both without the camera's details, and write `<figure class="photos"><span><a href="/new-zealand/photos/large/name.jpg"><img src="/new-zealand/photos/name.jpg" alt="..."></a></span></figure>` where it belongs in the day. `photo: name.jpg` at the top of the file is the one shown on the front page.
 - **Greys:** the first line of `assets/site.css`.
 
 The front page shows up to six items in each section. The section pages list everything.

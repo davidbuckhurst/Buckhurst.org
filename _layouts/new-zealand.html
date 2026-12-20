@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% unless page.cover %}{{ page.title | escape }} | {% endunless %}New Zealand, 2007 | {{ site.title | escape }}</title>
+<meta name="description" content="Our diary of a trip to New Zealand, Singapore and Langkawi in April and May 2007.">
+<meta name="theme-color" content="#12453d">
+<link rel="icon" href="{{ '/assets/icon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Kalam&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/new-zealand/new-zealand.css' | relative_url }}">
+</head>
+{% assign days = site.pages | where: "layout", "new-zealand" | where_exp: "p", "p.posted" | sort: "posted" %}
+{% assign trip = site.data.new_zealand %}
+{% assign leg = trip.legs | where: "id", page.leg | first %}
+<body>
+<header class="band">
+{% include menu.html section="travel" %}
+{% if page.cover %}<div class="hero welcome">
+<div>
+<h1>{{ page.title }}</h1>
+{{ content }}<a class="start" href="{{ days[0].url | relative_url }}">Start: {{ days[0].title }}</a>
+</div>
+<nav class="route" aria-label="Stops"><ol>
+{% for s in trip.route %}<li><a href="{{ s.to | relative_url }}">{{ s.name }} <span>{{ s.date }}</span></a></li>
+{% endfor %}</ol></nav>
+</div>
+{% else %}{% assign date = page.posted | date: "%m-%d" %}<div class="hero">
+<div>
+<p class="stop"><a href="{{ '/new-zealand/' | relative_url }}">New Zealand, 2007</a> <a href="{{ '/new-zealand/' | relative_url }}#{{ leg.id }}">{{ leg.title }}</a></p>
+<h1><img src="{{ '/new-zealand/dates/' | append: date | append: '.png' | relative_url }}" width="{{ page.date_size[0] }}" height="{{ page.date_size[1] }}" alt="{{ page.title }}"></h1>
+<p class="posted">{{ page.place }}</p>
+</div>
+{% if leg.map %}{% assign n = page.n | append: "" %}<div class="where" aria-hidden="true">{% include new-zealand-map.svg %}{% for m in trip.map %}{% assign all = m.n | append: "" | split: ", " %}{% if all contains n %}<i style="left:{{ m.x }}%;top:{{ m.y }}%"></i>{% endif %}{% endfor %}</div>
+{% endif %}</div>
+{% endif %}</header>
+{% if page.cover %}<main class="trip">
+<section aria-label="The whole journey">
+<div class="map world contours">
+{% include new-zealand-world.svg %}<ul>
+{% for m in trip.world %}<li class="day {{ m.side }}" style="left:{{ m.x }}%;top:{{ m.y }}%"><span><a href="{{ m.to | relative_url }}">{{ m.name }}</a></span></li>
+{% endfor %}</ul>
+</div>
+</section>
+{% for l in trip.legs %}{% assign here = days | where: "leg", l.id %}<section id="{{ l.id }}" class="leg">
+<h2><i aria-hidden="true"><svg viewBox="0 0 24 24">{% case l.icon %}{% when "plane" %}<path d="M12 1.5c-1 0-1.7 1.2-1.7 2.8v5L1.5 14.8v2.3l8.8-2.6v4.6l-2.5 1.8v1.8l4.2-1.2 4.2 1.2v-1.8l-2.5-1.8v-4.6l8.8 2.6v-2.3l-8.8-5.5v-5c0-1.6-.7-2.8-1.7-2.8z"/>{% when "van" %}<path fill-rule="evenodd" d="M2 5.5h13.5c1 0 1.8.4 2.4 1.2l3.3 4.6c.5.6.8 1.3.8 2.1V17h-2.2a2.8 2.8 0 0 1-5.6 0H9.8a2.8 2.8 0 0 1-5.6 0H1V6.5c0-.6.4-1 1-1zM3.5 8v3.5h4V8zm6 0v3.5h4V8zm6 0v3.5h3.6L16.8 8z"/>{% when "sun" %}<path d="M12 6.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zM11 1h2v3.4h-2zm0 18.6h2V23h-2zM1 11h3.4v2H1zm18.6 0H23v2h-3.4zM3.5 4.9l1.4-1.4 2.4 2.4-1.4 1.4zm13.2 13.2 1.4-1.4 2.4 2.4-1.4 1.4zM4.9 20.5l-1.4-1.4 2.4-2.4 1.4 1.4zM18.1 7.3l-1.4-1.4 2.4-2.4 1.4 1.4z"/>{% endcase %}</svg></i>{{ l.title }}</h2>
+{% if l.map %}<div class="beside">
+<div class="map island contours">
+{% include new-zealand-map.svg %}<ul>
+{% for m in trip.map %}<li class="{{ m.side }}{% unless m.n %} day{% endunless %}{% if m.n contains ',' %} wide{% endif %}" style="left:{{ m.x }}%;top:{{ m.y }}%">{% if m.n %}<i>{{ m.n }}</i>{% endif %}<span><a href="{{ m.to | relative_url }}">{{ m.name }}</a></span></li>
+{% endfor %}</ul>
+</div>
+{% endif %}<ul class="cards">
+{% for p in here %}{% assign date = p.posted | date: "%m-%d" %}<li><a href="{{ p.url | relative_url }}"><span class="pic{% if p.photo %}{% elsif p.drawing %} drawn{% endif %}">{% if p.photo %}<img src="{{ '/new-zealand/photos/' | append: p.photo | relative_url }}" alt="" loading="lazy">{% elsif p.drawing %}<img src="{{ '/new-zealand/drawings/' | append: p.drawing | relative_url }}" alt="" loading="lazy">{% else %}<span class="{{ p.hand }}">{{ p.opening }}</span>{% endif %}</span>{% if p.n %}<i>{{ p.n }}</i>{% endif %}<img class="date" src="{{ '/new-zealand/dates/short/' | append: date | append: '.png' | relative_url }}" alt="{{ p.title }}" loading="lazy"><strong>{{ p.place }}</strong></a></li>
+{% endfor %}</ul>{% if l.map %}
+</div>{% endif %}
+</section>
+{% endfor %}</main>
+{% else %}<div class="cols contours">
+<main class="post">
+{% if page.hand %}<p class="by">{{ page.hand | capitalize }} writes</p>
+{% endif %}{{ content }}</main>
+<nav class="list" aria-label="Diary">
+{% assign here = days | where: "leg", page.leg %}<ol>
+{% for l in trip.legs %}<li>{% if l.id == page.leg %}<strong>{{ l.title }}</strong><ol>
+{% for p in here %}<li><a href="{{ p.url | relative_url }}"{% if p.url == page.url %} aria-current="page"{% endif %}><time datetime="{{ p.posted }}">{{ p.posted | date: "%-d %B" }}</time> {{ p.place }}</a></li>
+{% endfor %}</ol>{% else %}<a href="{{ '/new-zealand/' | relative_url }}#{{ l.id }}">{{ l.title }}</a>{% endif %}</li>
+{% endfor %}</ol>
+</nav>
+</div>
+<nav class="step" aria-label="Days in order">
+{% for p in days %}{% if p.url == page.url %}{% unless forloop.first %}{% assign i = forloop.index0 | minus: 1 %}<a href="{{ days[i].url | relative_url }}"><small>Previous</small>{{ days[i].title }}</a>{% endunless %}
+{% unless forloop.last %}<a class="next" href="{{ days[forloop.index].url | relative_url }}"><small>Next</small>{{ days[forloop.index].title }}</a>{% endunless %}{% endif %}{% endfor %}
+</nav>
+{% endif %}{% unless page.cover %}<script src="{{ '/new-zealand/photos.js' | relative_url }}"></script>
+{% endunless %}<script src="{{ '/assets/back.js' | relative_url }}"></script>
+</body>
+</html>
