@@ -35,3 +35,7 @@
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 ::view-transition-group(*){animation-duration:.5s}
 ::view-transition-old(*),::view-transition-new(*){animation-duration:.5s}
+
+/* The copyright line at the foot of every page, and in the corner of the front page. */
+.rights{padding:0 var(--side,max(16px,5vw)) 28px;font-size:13px;line-height:1.4;color:var(--soft,var(--m-text))}
+.map>.rights{position:fixed;left:0;bottom:0;padding:0 16px 12px;font-size:11px;pointer-events:none}

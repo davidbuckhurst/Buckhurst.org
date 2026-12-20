@@ -75,6 +75,6 @@
 {% unless forloop.last %}<a class="next" href="{{ days[forloop.index].url | relative_url }}"><small>Next</small>{{ days[forloop.index].title }}</a>{% endunless %}{% endif %}{% endfor %}
 </nav>
 {% endif %}{% unless page.cover %}<script src="{{ '/new-zealand/photos.js' | relative_url }}"></script>
-{% endunless %}<script src="{{ '/assets/back.js' | relative_url }}"></script>
+{% endunless %}{% include rights.html year="2007-01-01" by="Nicola and David" %}<script src="{{ '/assets/back.js' | relative_url }}"></script>
 </body>
 </html>

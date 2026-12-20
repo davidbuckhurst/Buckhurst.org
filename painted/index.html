@@ -16,7 +16,8 @@
     touch-action: none;
     box-shadow: 0 0 40px rgba(255, 79, 154, .25);
   }
-  a { margin-top: 8px; padding: 12px; font-size: 9px; color: #8a77b0; text-decoration: none; }
+  footer { display: flex; align-items: center; margin-top: 8px; font-size: 7px; white-space: nowrap; }
+  a { padding: 12px; font-size: 9px; color: #8a77b0; text-decoration: none; }
   a:hover, a:focus-visible { color: #ff4f9a; }
   #error { display: none; max-width: 90vw; white-space: pre-wrap; color: #ffb3c6; background: #2a0f1a; border: 2px solid #ff4f9a;
            padding: 16px; font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; }
@@ -25,7 +26,7 @@
 </head>
 <body>
 <canvas id="game"></canvas>
-<a href="/games/painted/">Leave the game</a>
+<footer><a href="/games/painted/">Leave the game</a><span>© 2026 David Buckhurst</span></footer>
 <pre id="error"></pre>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
 <script src="engine.js"></script>

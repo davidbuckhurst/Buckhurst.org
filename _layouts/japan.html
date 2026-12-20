@@ -66,6 +66,6 @@
 {% for p in posts %}{% if p.url == page.url %}{% unless forloop.first %}{% assign i = forloop.index0 | minus: 1 %}<a href="{{ posts[i].url | relative_url }}"><small>Previous</small>{{ posts[i].title }}</a>{% endunless %}
 {% unless forloop.last %}<a class="next" href="{{ posts[forloop.index].url | relative_url }}"><small>Next</small>{{ posts[forloop.index].title }}</a>{% endunless %}{% endif %}{% endfor %}
 </nav>
-{% endif %}<script src="{{ '/assets/back.js' | relative_url }}"></script>
+{% endif %}{% include rights.html year="2009-01-01" by="Nicola and David" %}<script src="{{ '/assets/back.js' | relative_url }}"></script>
 </body>
 </html>

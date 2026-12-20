@@ -1,0 +1,7 @@
+---
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% for p in site.pages %}{% assign end = p.url | slice: -1 %}{% if end == '/' %}<url><loc>{{ p.url | absolute_url }}</loc></url>
+{% endif %}{% endfor %}{% for c in site.collections %}{% if c.output %}{% for d in c.docs %}<url><loc>{{ d.url | absolute_url }}</loc></url>
+{% endfor %}{% endif %}{% endfor %}</urlset>
