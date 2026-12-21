@@ -1,4 +1,5 @@
 ---
+icon: brush
 title: "Painted: A Van Gogh Adventure"
 menu: Painted
 order: 4

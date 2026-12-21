@@ -1,4 +1,5 @@
 ---
+icon: pointer
 title: PACEngine
 order: 2
 summary: A tiny 90s-style point and click adventure engine.

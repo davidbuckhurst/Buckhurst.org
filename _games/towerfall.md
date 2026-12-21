@@ -1,8 +1,9 @@
 ---
+icon: bow
 title: Towerfall championship
 short: Towerfall
 order: 1
-summary: A championship page for our Towerfall nights.
+summary: Link to the Towerfall championship stats.
 visit: https://towerfall.buckhurst.org/
 link: https://towerfall.buckhurst.org/
 exit: spin

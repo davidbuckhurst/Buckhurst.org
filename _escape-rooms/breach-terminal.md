@@ -1,4 +1,5 @@
 ---
+icon: terminal
 title: Breach Terminal
 order: 3
 summary: A computer terminal for an escape room game.

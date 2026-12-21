@@ -1,8 +1,9 @@
 ---
+icon: controller
 title: "Northwich: The Adventure Game"
 menu: Northwich
 order: 3
-summary: A point and click adventure set in a town that is sinking into its own salt mines.
+summary: A point and click adventure built in PACEngine.
 image: /assets/images/northwich.png
 alt: Northwich high street at night in pixel art, from the game.
 disc_size: auto 130%

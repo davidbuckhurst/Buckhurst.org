@@ -1,5 +1,8 @@
-- {id: games, title: Games, url: /games/}
-- {id: escape-rooms, title: Escape Rooms, url: /escape-rooms/}
-- {id: astro, title: Astro, url: /astro/}
-- {id: travel, title: Travel, url: /travel/}
-- {id: about, title: About, url: /about/}
+# The sections of the site, in the order they go round the front page.
+# "icon" names a symbol in icons.yml; "image" is a photo for the circle;
+# "summary" is shown beside the circle when it is pointed at.
+- {id: games, title: Games, url: /games/, icon: controller, image: /assets/images/northwich.png, summary: "Games I have built. Plus the PACE Adventure Game engine."}
+- {id: escape-rooms, title: Escape Rooms, url: /escape-rooms/, icon: padlock, summary: "Props and puzzles built for escape rooms."}
+- {id: astro, title: Astro, url: /astro/, icon: telescope, image: /assets/images/andromeda.jpg, summary: "My Astrophotography shots."}
+- {id: travel, title: Travel, url: /travel/, icon: globe, image: /assets/images/travel.jpg, summary: "Travel diaries and maps."}
+- {id: about, title: About, url: /about/, icon: person, summary: "About me."}

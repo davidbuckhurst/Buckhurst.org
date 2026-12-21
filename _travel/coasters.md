@@ -1,6 +1,8 @@
 ---
+icon: coaster
 title: Coasters
 order: 4
-summary: The roller coaster parks we've been to, on one map.
+image: /assets/images/coasters.jpg
+summary: Keeping track of the best theme parks, and greatest rollercoasters.
 permalink: /coasters/
 ---

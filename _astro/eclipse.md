@@ -1,8 +1,9 @@
 ---
+icon: eclipse
 title: Eclipse, August 2026
 short: Eclipse
 order: 1
-summary: The solar eclipse of 12 August 2026, in twelve frames.
+summary: The solar eclipse of 12 August 2026.
 image: /assets/images/eclipse.jpg
 full: /assets/images/eclipse-full.jpg
 full_size: [2490, 1900]

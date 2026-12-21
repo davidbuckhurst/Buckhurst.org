@@ -1,7 +1,8 @@
 ---
+icon: galaxy
 title: Andromeda
 order: 2
-summary: The Andromeda galaxy, our nearest large neighbour.
+summary: Stacked image of the Andromeda galaxy, captured on a particularly clear night.
 image: /assets/images/andromeda.jpg
 full: /assets/images/andromeda-full.jpg
 full_size: [2160, 3832]

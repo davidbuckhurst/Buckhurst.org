@@ -1,4 +1,5 @@
 ---
+icon: numbers
 title: Numberbonds
 order: 5
 summary: A simple game that helps primary school children practise their number bonds.

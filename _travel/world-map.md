@@ -1,6 +1,8 @@
 ---
+icon: map
 title: World Map
 order: 1
-summary: Everywhere we've written about, on one map.
+image: /assets/images/world-map.jpg
+summary: Places I've been.
 permalink: /world-map/
 ---

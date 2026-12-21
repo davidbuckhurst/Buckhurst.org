@@ -3,7 +3,7 @@
 // their neighbours show as small dots.
 {
   const nav = document.getElementById('map');
-  const nodes = [...nav.querySelectorAll('a')].map(el => ({ el, near: [], label: el.textContent, off: [0, 0], speed: [0, 0], swell: 0 }));
+  const nodes = [...nav.querySelectorAll('a')].map(el => ({ el, near: [], label: el.querySelector('span').textContent, off: [0, 0], speed: [0, 0], swell: 0 }));
   const byEl = new Map(nodes.map(n => [n.el, n]));
   for (const n of nodes) {
     const up = n.el.parentElement.parentElement.closest('li');
@@ -32,13 +32,15 @@
     n.kind = kind;
     n.to = [x, y, r];
     n.seen = true;
-    // Once a section is open, the home circle shrinks to a small labelled node.
-    const back = n === root && kind === 'bud';
+    // Once a section is open, the circle it hangs from shrinks to a small labelled node.
+    const back = n === open.parent && kind === 'bud';
     el.className = (n === root ? 'home ' : '') + kind + (back ? ' back' : '');
+    // A small circle shows no name, so it carries its name for screen readers.
     if (back) el.setAttribute('aria-label', 'Back to ' + n.label);
+    else if (kind === 'dot') el.setAttribute('aria-label', n.label);
     else el.removeAttribute('aria-label');
-    const reachable = kind === 'centre' || kind === 'bud';
-    el.tabIndex = kind === 'bud' ? 0 : -1;   // the middle circle is only a label
+    const reachable = kind === 'centre' || kind === 'bud' || kind === 'dot';
+    el.tabIndex = kind === 'bud' || kind === 'dot' ? 0 : -1;   // the middle circle is only a label
     if (reachable) el.removeAttribute('aria-hidden');
     else el.setAttribute('aria-hidden', 'true');
   };
@@ -62,12 +64,14 @@
       if (open !== root && count > 4 && i) turn = 1.5 + (i - 1) * (2 * Math.PI - 2.25) / (count - 2);
       const t = -Math.PI * 0.72 + turn;
       const dx = Math.cos(t) * rx, dy = Math.sin(t) * ry, a = Math.atan2(dy, dx);
-      const size = n === root ? small : rest, out = reach - r + size;
-      put(n, cx + dx, cy + dy, size, 'bud', null, n === root ? 0 : r - rest);
+      const up = n === open.parent, size = up ? small : rest, out = reach - r + size;
+      put(n, cx + dx, cy + dy, size, 'bud', null, up ? 0 : r - rest);
       const dots = n.near.filter(m => m !== open);
       dots.forEach((m, j) => {
-        const b = a + (j - (dots.length - 1) / 2) * (n === root ? 0.6 : 0.34);
-        put(m, cx + dx + Math.cos(b) * out, cy + dy + Math.sin(b) * out, n === root ? dr * 0.75 : dr, 'dot', n);
+        const b = a + (j - (dots.length - 1) / 2) * (up ? 0.6 : 0.34);
+        // A small circle grows by half when pointed at.
+        const size = up ? dr * 0.75 : dr;
+        put(m, cx + dx + Math.cos(b) * out, cy + dy + Math.sin(b) * out, size, 'dot', n, size * 0.5);
       });
     });
     // Anything further away waits, hidden, inside the circle it buds from.
@@ -101,11 +105,46 @@
       s.setProperty('--x', x - r + 'px');
       s.setProperty('--y', y - r + 'px');
     }
+    tell();
     for (const n of nodes) if (n.line) {
       const [x1, y1] = n.parent.on, [x2, y2] = n.on;
       const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
       n.line.setAttribute('points', `${x1},${y1} ${mx + (x1 - mx) * bend},${my + (y2 - my) * bend} ${x2},${y2}`);
     }
+  };
+
+  // On a big screen, pointing at a circle says a little more about it on a card beside it.
+  const info = document.createElement('div');
+  info.className = 'info';
+  info.setAttribute('aria-hidden', 'true');
+  nav.append(info);
+  const roomy = matchMedia('(hover: hover) and (min-width: 760px)');
+  let told = null;
+  const tell = () => {
+    // A small circle shows no name, so pointing at it names it, just its name and no card.
+    const n = roomy.matches ? nodes.find(n => (n.kind === 'dot' || n.el.dataset.note) && !leaving && !nav.classList.contains('moving')
+      && (n.kind === 'dot' ? n.el.matches(':hover,:focus-visible') : n.kind === 'bud' && n.swell > 0.05 && pointedAt(n))) : null;
+    if (n !== told) {
+      told = n;
+      info.classList.toggle('on', !!n);
+      if (!n) return;
+      const { meta, note } = n.el.dataset, small = n.kind === 'dot';
+      info.classList.toggle('bare', small);
+      info.replaceChildren();
+      if (small) return info.append(n.label);
+      const add = (tag, text) => { if (text) info.append(Object.assign(document.createElement(tag), { textContent: text })); };
+      add('b', n.label);
+      add('small', meta);
+      add('p', note);
+    }
+    if (!n) return;
+    const w = nav.clientWidth, h = nav.clientHeight, [x, y] = n.on, r = n.now[2], gap = 16;
+    const iw = info.offsetWidth, ih = info.offsetHeight;
+    let right = x >= w / 2;
+    if (right && x + r + gap + iw > w - 8) right = false;
+    else if (!right && x - r - gap - iw < 8) right = true;
+    const left = right ? x + r + gap : x - r - gap - iw;
+    info.style.transform = `translate(${Math.round(Math.max(8, Math.min(w - iw - 8, left)))}px,${Math.round(Math.max(8, Math.min(h - ih - 8, y - ih / 2)))}px)`;
   };
 
   // Take the circles as they look now, grown or not, as the place to move on from.
@@ -174,11 +213,14 @@
   };
 
   // Lay the circles out afresh, turning there if `way` is given, then call `done`.
+  // Anything still growing out of an inner page's menu is finished off first.
+  let unfolding = null;
   const draw = (way, done) => {
     run++;
+    unfolding?.();
     settle();
     layout();
-    // Have the photos ready for opening their pages.
+    // Have the photos ready for pointing at.
     for (const n of open.near) if (n.el.dataset.photo) new Image().src = n.el.dataset.photo;
     if (!way || still.matches) {
       paint(1);
@@ -224,21 +266,6 @@
     if (chain) sheet = { div, chain };
   };
 
-  // The photo in a circle grows behind the others until its page covers it.
-  const grow = n => {
-    if (!n.el.dataset.photo) return;
-    const w = nav.clientWidth, h = nav.clientHeight, R = Math.min(w, h) * 0.46, [x, y] = n.on, r = Math.max(n.now[2], 1);
-    const photo = document.createElement('div');
-    photo.className = 'glow';
-    photo.style.cssText = n.el.style.cssText + `;width:${2 * R}px;height:${2 * R}px;left:${w / 2 - R}px;top:${h / 2 - R}px`;
-    document.body.append(photo);
-    photo.animate([
-      { transform: `translate(${x - w / 2}px,${y - h / 2}px) scale(${r / R})`, opacity: 0 },
-      { opacity: 1, offset: 0.3 },
-      { transform: 'none', opacity: 1 },
-    ], { duration: 1100, easing: 'cubic-bezier(.4,0,.3,1)', fill: 'forwards' });
-  };
-
   // The circles swing round to become the menu at the top of the page.
   const form = done => {
     const { div, chain } = sheet, look = getComputedStyle(chain), spots = {};
@@ -248,11 +275,11 @@
     }
     chain.style.opacity = 0;
     settle();
-    const spot = n => spots[n === root ? 'home' : n.el.id];
+    // Anything the menu doesn't show goes into the circle it belongs to.
+    const spot = n => spots[n === root ? 'home' : n.el.id] || [...spot(n.parent).slice(0, 2), 0];
     for (const n of nodes) {
       n.from = n.at;
-      // Anything the menu doesn't show goes into the circle it belongs to.
-      n.to = spot(n) || [...spot(n.parent).slice(0, 2), 0];
+      n.to = spot(n);
     }
     nav.classList.add('moving', 'unfold', 'forming');
     for (const [ours, theirs] of [['--bg', '--m-bg'], ['--shade', '--m-home'], ['--line', '--m-ring'], ['--faint', '--m-line']]) {
@@ -275,7 +302,6 @@
   const enter = async (n, page = bring(n.el.href).catch(() => {})) => {
     leaving = true;
     nav.classList.add('over');
-    grow(n);
     // Give a slow page a moment longer; failing that, just open it.
     await Promise.race([page, pause(2000)]);
     if (!leaving) return;
@@ -321,8 +347,8 @@
       return;
     }
 
-    const dotOf = n => page.dots[n === root ? 'home' : n.el.id];
-    for (const n of nodes) n.from = dotOf(n) || [...dotOf(n.parent).slice(0, 2), 0];
+    const dotOf = n => page.dots[n === root ? 'home' : n.el.id] || [...dotOf(n.parent).slice(0, 2), 0];
+    for (const n of nodes) n.from = dotOf(n);
 
     const old = document.createElement('div');
     old.className = page.look + ' sheet under';
@@ -343,10 +369,15 @@
     }
     nav.classList.add('unfold');
     const step = p => { bend = 1 - smooth(p); paint(smooth(p), 0); fade(p); };
-    step(0);
-    animate(leaf ? 750 : 1000, step, () => {
+    unfolding = () => {
+      unfolding = null;
+      bend = 0;
       nav.classList.remove('unfold');
       old.remove();
+    };
+    step(0);
+    animate(leaf ? 750 : 1000, step, () => {
+      unfolding?.();
       if (leaf) enter(leaf, ready);
     });
   };
@@ -433,6 +464,22 @@
     if (!n || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     if (leaving) return e.preventDefault();
     if (n === open) return e.preventDefault();
+    // A small circle on the end of another, such as Japan beside Travel, goes
+    // there the long way round: Travel opens first, then Japan, as if clicked.
+    if (n.kind === 'dot' && n.near.length < 2 && n.parent !== open && !still.matches) {
+      e.preventDefault();
+      const via = n.parent, ready = 'spin' in n.el.dataset ? null : bring(n.el.href).catch(() => {});
+      history.pushState(null, '', '#' + via.el.id);
+      leaving = true;
+      open = via;
+      draw(1, async () => {
+        await pause(150);
+        leaving = false;
+        if (ready) enter(n, ready);
+        else n.el.click();   // spin.js takes it from here
+      });
+      return;
+    }
     if ('spin' in n.el.dataset) return;   // spin.js takes these out of the site
     e.preventDefault();
     if (n === root || n.near.length > 1) {
@@ -450,7 +497,7 @@
   addEventListener('pageshow', e => {
     if (!e.persisted) return;
     leaving = false;
-    for (const el of document.querySelectorAll('.sheet,.glow')) el.remove();
+    for (const el of document.querySelectorAll('.sheet')) el.remove();
     sheet = null;
     bend = 0;
     loose = 1;
