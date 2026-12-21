@@ -37,11 +37,11 @@
   visited: true
   rides:
     - {name: Hyperion, type: coaster, inversions: 0, maker: Intamin}
-    - {name: Abyssus, type: coaster}
+    - {name: Abyssus, type: coaster, maker: Vekoma}
     - {name: Boomerang, type: coaster}
-    - {name: Ekipa Light Explorers, type: coaster}
-    - {name: Choco Chip Creek, type: coaster}
-    - {name: Frida, type: coaster}
+    - {name: Ekipa Light Explorers, type: coaster, maker: Vekoma}
+    - {name: Choco Chip Creek, type: coaster, maker: Vekoma}
+    - {name: Frida, type: coaster, maker: Vekoma}
     - {name: Mayan, type: coaster}
     - {name: RMF Dragon, type: coaster}
     - {name: Energus, type: coaster}
