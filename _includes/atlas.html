@@ -1,0 +1,22 @@
+{%- comment -%} The map shared by the World Map and Coasters pages. With coasters=true it shows the
+roller coaster parks; otherwise the brown dots and the red places with their cards. {%- endcomment -%}
+<div class="atlas">
+<div class="globe">
+{% include world-map.svg %}
+<div class="pins">
+<i class="around" hidden></i>
+{% if include.coasters %}{% for b in site.data.parks %}{% assign been = false %}{% if b.visited and b.visited != empty %}{% assign been = true %}{% endif %}<span class="pin park up{% unless been %} wish{% endunless %}" data-id="{{ b.name | slugify }}" data-park aria-label="{{ b.name }}" tabindex="0" data-lat="{{ b.lat }}" data-lon="{{ b.lon }}"><span>{{ b.name }}</span></span>
+{% endfor %}{% else %}{% for b in site.data.world_been %}<span class="pin been up" role="img" aria-label="{{ b.name }}" tabindex="0" data-lat="{{ b.lat }}" data-lon="{{ b.lon }}"><span>{{ b.name }}</span></span>
+{% endfor %}{% for r in site.data.world_map %}{% unless r.split %}<a class="pin region {{ r.side }}" data-id="{{ r.id }}" href="{{ r.links[0].to | relative_url }}" style="left:{{ r.x }}%;top:{{ r.y }}%"><span>{{ r.name }}</span></a>
+{% endunless %}{% for p in r.places %}<a class="pin{% if r.split %} region{% endif %} {{ p.side }}" data-id="{{ p.id }}" data-in="{{ r.id }}" data-lat="{{ p.lat }}" data-lon="{{ p.lon }}" href="{{ p.links[0].to | relative_url }}" {% if r.split %}data-alone style="left:{{ p.x }}%;top:{{ p.y }}%"{% else %}hidden{% endif %}><span>{{ p.name }}</span></a>
+{% endfor %}{% endfor %}{% endif %}</div>
+{% if include.coasters %}<p class="key"><span class="been-key">Been</span><span class="wish-key">Not yet</span></p>
+{% endif %}<button class="out" type="button" hidden><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M13 13l5 5M5 8.5h7"/><circle cx="8.5" cy="8.5" r="6.5"/></svg>Zoom out</button>
+</div>
+{% if include.coasters %}<div class="cards" aria-live="polite">
+{% for b in site.data.parks %}{% include park-card.html p=b %}{% endfor %}</div>
+{% else %}<div class="cards" aria-live="polite">
+{% for r in site.data.world_map %}{% unless r.split %}{% include world-map-card.html p=r %}{% endunless %}{% for p in r.places %}{% include world-map-card.html p=p %}{% endfor %}{% endfor %}</div>
+{% endif %}<noscript><style>.card[hidden]{display:block!important}</style></noscript>
+</div>
+<script src="{{ '/assets/world-map.js' | relative_url }}"></script>

@@ -1,0 +1,104 @@
+# Theme parks, shown as badges on the Coasters map (Travel > Coasters), and the rides
+# at each.
+#
+# A park has a name, a latitude and longitude in degrees, and a list of rides. It
+# can also say when it was visited: "visited: true", a date ("visited: 2019-07-14",
+# or just a year), or a list of them ("visited: [2016, 2023-08-02]"). A park that
+# has been visited is blue on the map; one without "visited", or with
+# "visited: false", is red: not been yet.
+# Every ride has a name and a type, from _data/ride_types.yml. A coaster is a kind
+# of ride with some details of its own, all optional:
+#   height: metres, speed: km/h, inversions: a number, maker: who built it.
+#
+# For example:
+#   rides:
+#     - {name: Silver Star, type: coaster, height: 73, speed: 130, inversions: 0, maker: B&M}
+#     - {name: Atlantica SuperSplash, type: water ride}
+
+- name: Europa-Park
+  lat: 48.27
+  lon: 7.72
+  visited: true
+  rides:
+    - {name: Voltron Nevera, type: coaster, inversions: 7, maker: Mack Rides}
+    - {name: Blue Fire, type: coaster, inversions: 4, maker: Mack Rides}
+    - {name: WODAN, type: coaster, inversions: 0, maker: Great Coasters International}
+    - {name: Silver Star, type: coaster, inversions: 0, maker: Bolliger & Mabillard}
+
+- name: Legendia
+  lat: 50.27
+  lon: 18.99
+  visited: true
+  rides: []
+
+- name: Energylandia
+  lat: 50
+  lon: 19.41
+  visited: true
+  rides:
+    - {name: Hyperion, type: coaster, inversions: 0, maker: Intamin}
+    - {name: Abyssus, type: coaster}
+    - {name: Boomerang, type: coaster}
+    - {name: Ekipa Light Explorers, type: coaster}
+    - {name: Choco Chip Creek, type: coaster}
+    - {name: Frida, type: coaster}
+    - {name: Mayan, type: coaster}
+    - {name: RMF Dragon, type: coaster}
+    - {name: Energus, type: coaster}
+    - {name: Speed, type: coaster}
+    - {name: Zadra, type: coaster}
+
+- name: Plopsaland Belgium
+  lat: 51.08
+  lon: 2.6
+  visited: true
+  rides:
+    - {name: Ride to Happiness, type: coaster, inversions: 5, maker: Mack Rides}
+    - {name: Anubis, type: coaster}
+
+- name: Alton Towers
+  lat: 52.99
+  lon: -1.89
+  visited: true
+  rides:
+    - {name: Oblivion, type: coaster, inversions: 0, maker: Bolliger & Mabillard}
+    - {name: Nemesis, type: coaster, inversions: 4, maker: Bolliger & Mabillard}
+    - {name: The Smiler, type: coaster, inversions: 14, maker: Gerstlauer}
+    - {name: Galactica, type: coaster}
+    - {name: Hex, type: dark ride}
+    - {name: Rita, type: coaster}
+    - {name: Spinball Whizzer, type: coaster}
+    - {name: Thirteen, type: coaster}
+    - {name: Wicker Man, type: coaster}
+
+- name: Tokyo DisneySea
+  lat: 35.63
+  lon: 139.88
+  visited: true
+  rides:
+    - {name: Indiana Jones Adventure, type: dark ride}
+    - {name: Journey to the Center of the Earth, type: dark ride}
+    - {name: "20,000 Leagues Under the Sea", type: dark ride}
+    - {name: Raging Spirits, type: coaster}
+
+- name: Walt Disney World
+  lat: 28.37
+  lon: -81.55
+  visited: true
+  rides: []
+
+- name: Phantasialand
+  lat: 50.8
+  lon: 6.88
+  rides: []
+
+- name: Flamingo Land
+  lat: 54.21
+  lon: -0.81
+  visited: true
+  rides:
+    - {name: Hero, type: coaster}
+    - {name: Kumali, type: coaster}
+    - {name: Mumbo Jumbo, type: coaster}
+    - {name: Sik, type: coaster}
+    - {name: Velocity, type: coaster}

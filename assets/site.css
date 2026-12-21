@@ -147,7 +147,7 @@ dl{margin:0;font-size:clamp(22px,3.5vw,40px);font-weight:200}dt{font-size:17px;f
 .globe .sea{font:italic 38px "IM Fell English",Georgia,serif;letter-spacing:.08em;fill:#37696b}.globe .sub{font-size:30px}
 .near{display:none}.close .near{display:inline}.close .far{display:none}.near .sea{font-size:16px}
 .globe .far text{font-size:calc(44px*var(--lettering,1))}.globe .far .sea{font-size:calc(38px*var(--lettering,1))}.globe .far .sub{font-size:calc(30px*var(--lettering,1))}
-.pins{z-index:1}
+.pins{z-index:1;pointer-events:none}.pins:has(.named,:focus-visible){z-index:3}.pin{pointer-events:auto}
 .around{position:absolute;border:2.5px dotted #4a2f14;border-radius:50%;background:#4a2f140d;pointer-events:none}.around[hidden]{display:none}
 .pin{--r:7px;position:absolute;left:0;top:0;width:0;height:0;color:var(--ink);font:18px/1 "IM Fell English",Georgia,serif;white-space:nowrap;text-decoration:none;outline:0}
 .pin[hidden],.card[hidden],.out[hidden]{display:none}
@@ -166,10 +166,7 @@ dl{margin:0;font-size:clamp(22px,3.5vw,40px);font-weight:200}dt{font-size:17px;f
 .pin.down span{transform:translate(-50%,calc(var(--r) + 1px))}
 .pin[data-id]{z-index:1}
 .pin.park{--r:13px;font-size:18px}
-.park::before{border:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-7 -8.5 38 38'%3E%3Cpath d='M1 18C10 18 17.5 14 17.5 7.5A5.5 5.5 0 0 0 6.5 7.5C6.5 14 14 18 23 18' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/100% #6a35a8;box-shadow:0 0 0 2px #fff,0 1px 5px 1px #3b281466}.park:is(.named,:focus-visible)::before{inset:calc(-1*var(--r) - 3px)}
-.coasters{position:absolute;z-index:2;left:16px;bottom:16px;display:flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 14px;border:0;border-radius:99px;background:#fff;color:#6a35a8;font:500 15px/1 Outfit,system-ui,sans-serif;box-shadow:0 1px 5px #3b281466;cursor:pointer}
-.coasters svg{position:static;width:24px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
-.coasters[aria-pressed=true]{background:#6a35a8;color:#fff}.coasters:hover{box-shadow:0 0 0 2px #fff,0 0 0 4px #6a35a8}
+.park::before{border:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3.5 30 30'%3E%3Cpath d='M3 22V10.5h-.5L5 5l2.5 5.5H7V14h2.5V7.5H9L12 1.5l3 6h-.5V14H17v-3.5h-.5L19 5l2.5 5.5H21V22h-7v-3a2 2 0 0 0-4 0v3z' fill='%23fff'/%3E%3C/svg%3E") center/100% #6a35a8;box-shadow:0 0 0 2px #fff,0 1px 5px 1px #3b281466}.park:is(.named,:focus-visible)::before{inset:calc(-1*var(--r) - 3px)}
 .out{position:absolute;z-index:2;display:flex;align-items:center;gap:9px;height:48px;padding:0 20px 0 16px;border:2px solid #fff;border-radius:99px;background:#4a2f14;color:#fff;font:500 16px/1 Outfit,system-ui,sans-serif;white-space:nowrap;box-shadow:0 2px 10px #3b281480;cursor:pointer;transition:opacity .25s}
 .out svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}.out:hover{background:#6b4520}.moving .out{opacity:0;pointer-events:none;transition:none}
 .cards{position:absolute;z-index:2;left:16px;top:16px;width:300px}
@@ -187,4 +184,46 @@ dl{margin:0;font-size:clamp(22px,3.5vw,40px);font-weight:200}dt{font-size:17px;f
 .globe text{display:none}
 }
 @media(max-width:360px){.pin.region{--r:8px;font-size:15px}}
-@media(max-width:360px){.out{height:40px;padding:0 12px 0 10px;gap:6px;font-size:14px}.coasters{font-size:14px}}
+@media(max-width:360px){.out{height:40px;padding:0 12px 0 10px;gap:6px;font-size:14px}}
+
+/* The Coasters map: a vintage theme park poster, kept simple: white land with a
+   fine navy coast, a pale sea with faint sun rays, and red castle badges as the
+   one colour. */
+.poster{--red:#d8362a;--navy:#1d2b3a;--teal:#2f6f70}
+.poster .globe{background:#e4eeed repeating-conic-gradient(from 0deg at 50% 115%,#1d2b3a08 0 4deg,#0000 4deg 8deg)}
+.poster .globe::before{display:none}
+.poster .land{fill:#fff;stroke:var(--navy);stroke-width:1.2}
+.poster .shore{display:none}
+.poster .globe .peaks{stroke:var(--navy);stroke-width:1.3}
+.poster .globe .waves{stroke:var(--navy);opacity:.25}
+.poster .globe :is(.far circle,.far g path){stroke:var(--navy)}
+.poster .globe .far .rose{fill:#fff}.poster .globe .far .ink{fill:var(--navy)}
+.poster .globe text{font-family:"Bebas Neue",Impact,sans-serif;letter-spacing:.12em;fill:var(--navy)}
+.poster .globe .sea{font-family:"Bebas Neue",Impact,sans-serif;font-style:normal;letter-spacing:.2em;fill:var(--navy);opacity:.45}
+.poster .pin.park{--r:9px}
+.poster{--blue:#2a62b8}
+.poster .park::before{background-color:var(--blue);box-shadow:0 0 0 1.5px #fff,0 1px 3px #1d2b3a59}
+.poster .park.wish::before{background-color:var(--red)}
+.poster .park[aria-current]::before{box-shadow:0 0 0 2px #fff,0 0 0 4.5px var(--navy)}
+/* The key to the two colours, at the bottom left. */
+.key{position:absolute;z-index:2;left:16px;bottom:16px;display:flex;gap:14px;margin:0;padding:7px 12px;background:#ffffffe6;border-radius:4px;font:500 13px/1 Outfit,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);box-shadow:0 1px 4px #1d2b3a33}
+.key span{display:flex;align-items:center;gap:6px}.key span::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--blue)}.key .wish-key::before{background:var(--red)}
+.poster .pin span{padding:5px 9px 3px;background:var(--navy);color:#fff;font:20px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.06em;text-shadow:none;border-radius:3px}
+.poster .pin.up span{transform:translate(-50%,calc(-100% - var(--r) - 6px))}
+.poster .around{border:2px dashed var(--navy);background:#1d2b3a0a}
+.poster .out{background:var(--navy);border-color:#fff;color:#fff;font:21px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.08em;box-shadow:0 2px 8px #1d2b3a59}.poster .out:hover{background:#34475b}
+.poster .card{padding:16px 18px 14px;border:2px solid var(--navy);border-radius:6px;box-shadow:0 4px 14px #1d2b3a33}
+.poster .card h2{font:34px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.04em;color:var(--navy)}
+.poster .card .when{margin-top:4px;font:500 14px/1.3 Outfit,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+/* A long list of rides scrolls inside its card rather than running off the map. */
+.poster .cards{bottom:60px;pointer-events:none}.poster .card{box-sizing:border-box;max-height:100%;overflow-y:auto;overscroll-behavior:contain;pointer-events:auto}
+.rides{list-style:none;margin:10px 0 0;padding:0}
+.rides li{display:grid;grid-template-columns:28px 1fr;column-gap:10px;align-items:center;padding:8px 0;border-top:2px dotted #1d2b3a40}
+.rides .kind{grid-row:span 2;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rides b{font:24px/1.05 "Bebas Neue",Impact,sans-serif;letter-spacing:.04em;font-weight:400;color:var(--navy)}
+.rides small{margin-top:2px;font-size:14px;line-height:1.35;color:#4b5560}
+.rides li:not(:has(small)) .kind{grid-row:auto}
+.park-card .rides{margin-top:12px}
+@media(max-width:940px){.poster .pin span{font-size:17px}.poster .pin.park{--r:7px}.poster .area .pin.park{--r:9px}.poster .card{padding:14px 16px 10px;box-shadow:none;max-height:none;overflow:visible}}
+@media(max-width:360px){.poster .out{font-size:19px}}
+.poster .card .not-yet{color:var(--red)}

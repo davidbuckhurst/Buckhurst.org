@@ -1,0 +1,16 @@
+{%- comment -%} A park's card on the Coasters map: its rides, roller coasters first, each with a
+symbol for its kind of ride (from _data/ride_types.yml) and who made it. {%- endcomment -%}
+{%- assign p = include.p -%}
+{%- assign coasters = p.rides | where: "type", "coaster" -%}
+{%- assign others = p.rides | where_exp: "r", "r.type != 'coaster'" -%}
+{%- assign rides = coasters | concat: others -%}
+<article class="card park-card" data-card="{{ p.name | slugify }}" hidden>
+<h2 tabindex="-1">{{ p.name | escape }}</h2>
+{%- assign v = p.visited -%}
+{% if v == nil or v == false or v == empty %}<p class="when not-yet">Not been yet</p>
+{% elsif v != true %}<p class="when">Visited {% if v.first %}{{ v | join: ", " }}{% else %}{{ v }}{% endif %}</p>
+{% endif %}{% if rides.size == 0 %}<p class="when">No rides added yet</p>
+{% else %}<ul class="rides">
+{% for r in rides %}{% assign kind = site.data.ride_types | where: "type", r.type | first %}{% unless kind %}{% assign kind = site.data.ride_types | first %}{% endunless %}<li><svg class="kind" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="{{ kind.icon }}"/></svg><span class="sr">{{ kind.name }}: </span><b>{{ r.name | escape }}</b>{% if r.maker %}<small>{{ r.maker | escape }}</small>{% endif %}</li>
+{% endfor %}</ul>
+{% endif %}</article>

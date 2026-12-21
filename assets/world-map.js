@@ -1,9 +1,9 @@
-// The World Map. The whole world shows a circle for each region; opening one
+// The World Map, and the Coasters map, whose parks each have a card of rides. The whole world shows a circle for each region; opening one
 // zooms in to its places, and each place has a card. The address keeps track
 // (#japan, #kyoto), so the Back button and links work.
 {
   const atlas = document.querySelector('.atlas'), globe = atlas.querySelector('.globe');
-  const svg = globe.querySelector('svg'), out = atlas.querySelector('.out'), coasters = atlas.querySelector('.coasters');
+  const svg = globe.querySelector('svg'), out = atlas.querySelector('.out');
   const pins = [...globe.querySelectorAll('.pin')], cards = [...atlas.querySelectorAll('.card')];
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -21,6 +21,8 @@
   atlas.classList.add('ready');
 
   const find = id => pins.find(p => p.dataset.id === id);
+  // Whether the place cards lie over the map (on wider screens). The Coasters map has none.
+  const cardsBeside = () => { const c = atlas.querySelector('.cards'); return !!c && getComputedStyle(c).position === 'absolute'; };
   const placesIn = id => pins.filter(p => p.dataset.in === id);
 
   // Dots that sit close together, four or more, make an area to zoom in to.
@@ -39,7 +41,7 @@
   const address = area => 'around-' + area[0].textContent.trim().toLowerCase().replace(/[^a-z]+/g, '-');
 
   // What is in view: the middle, and how many units wide.
-  let view, area = null, region = null, place = null;
+  let view, area = null, region = null, place = null, park = null;
   const size = () => [globe.clientWidth, globe.clientHeight];
   const show = () => {
     const [w, h] = size(), k = w / view[2];
@@ -72,14 +74,16 @@
   const fit = () => {
     const [w, h] = size();
     // On a short, wide screen the whole world loses some of the Arctic.
-    if (!region && !area) return [W / 2, Math.max(H / 2, H - h / w * W / 2), W];
-    const at = (area || placesIn(region)).map(p => p.at), xs = at.map(a => a[0]), ys = at.map(a => a[1]);
-    const left = getComputedStyle(atlas.querySelector('.cards')).position === 'absolute' ? 330 : 0;
+    if (!region && !area && !park) return [W / 2, Math.max(H / 2, H - h / w * W / 2), W];
+    const at = (area || (park ? [park] : placesIn(region))).map(p => p.at), xs = at.map(a => a[0]), ys = at.map(a => a[1]);
+    const left = cardsBeside() ? 330 : 0;
     const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-    // An area has no card, but needs room for the buttons along the bottom.
-    if (area) {
-      const k = Math.min((w - 110) / (x1 - x0), (h - 120) / (y1 - y0), w / 450);
-      return [(x0 + x1) / 2, (y0 + y1) / 2 + 18 / k, w / k];
+    // An area, or a park, has room for the button, and for the park's card where that lies over the map.
+    if (area || park) {
+      const side = park && cardsBeside() ? 330 : 0;
+      // A park on its own shows the country round it.
+      const k = Math.min((w - side - 110) / (x1 - x0), (h - 120) / (y1 - y0), w / (area ? 450 : 1100));
+      return [(x0 + x1) / 2 - side / 2 / k, (y0 + y1) / 2 + 18 / k, w / k];
     }
     const k = Math.min((w - left - (left ? 130 : 110)) / (x1 - x0), (h - 110) / (y1 - y0));
     return [(x0 + x1) / 2 - left / 2 / k, (y0 + y1) / 2, w / k];
@@ -111,7 +115,7 @@
     return [...mid, Math.max(...on.map(q => Math.hypot(q[0] - mid[0], q[1] - mid[1]))) + area[0].r + 10];
   };
   const areaAt = e => {
-    if (region || area) return null;
+    if (region || area || park) return null;
     const b = globe.getBoundingClientRect();
     return areas.find(a => {
       if (a[0].hidden) return false;
@@ -140,13 +144,14 @@
   // Put the way back out beside the places in view: to their right if it fits, or
   // in the nearest clear spot to that.
   const beside = () => {
-    if (!region && !area) return;
+    if (!region && !area && !park) return;
     const [w, h] = size(), bw = out.offsetWidth, bh = out.offsetHeight, gap = 16;
-    const on = (area || placesIn(region)).map(p => p.xy), xs = on.map(q => q[0]), ys = on.map(q => q[1]);
+    const on = (area || (park ? [park] : placesIn(region))).map(p => p.xy), xs = on.map(q => q[0]), ys = on.map(q => q[1]);
     const ideal = [Math.max(...xs) + 32, (Math.min(...ys) + Math.max(...ys) - bh) / 2];
     const clear = pins.filter(p => !p.hidden && !p.style.visibility).map(p => [p.xy[0] - p.r, p.xy[1] - p.r, p.xy[0] + p.r, p.xy[1] + p.r]);
-    clear.push([0, coasters.offsetTop, coasters.offsetLeft + coasters.offsetWidth, h]);
-    if (region && getComputedStyle(atlas.querySelector('.cards')).position === 'absolute') clear.push([0, 0, 316, h]);
+    const key = atlas.querySelector('.key');
+    if (key) clear.push([key.offsetLeft, key.offsetTop, key.offsetLeft + key.offsetWidth, key.offsetTop + key.offsetHeight]);
+    if ((region || park) && cardsBeside()) clear.push([0, 0, 316, h]);
     let best = [w - bw - gap, h - bh - gap], least = Infinity;
     const spots = [ideal];
     for (let x = gap; x <= w - bw - gap; x += 6) for (let y = gap; y <= h - bh - gap; y += 6) spots.push([x, y]);
@@ -194,19 +199,14 @@
     setTimeout(arrive, 1100);   // in case the browser pauses animation
   };
 
-  // The parks take the place of the brown dots, so that neither crowds the other.
-  const parks = on => {
-    coasters.setAttribute('aria-pressed', on);
-    for (const p of pins) if (!p.dataset.id) p.hidden = p.matches('.park') !== on;
-  };
-
   // Show what the address asks for.
   const read = () => {
-    const to = location.hash.slice(1), pin = to && find(to), was = region, old = area;
-    area = areas.find(a => address(a) === to) || null;
-    if (area && area[0].hidden) parks(area[0].matches('.park'));
-    place = pin && pin.dataset.in ? pin : null;
-    region = pin ? pin.dataset.in || pin.dataset.id : null;
+    const to = location.hash.slice(1), pin = to && find(to), was = region, old = area, oldPark = park;
+    park = pin && 'park' in pin.dataset ? pin : null;
+    // A park opened from inside an area keeps the area in view.
+    area = areas.find(a => address(a) === to) || (park && old && old.includes(park) ? old : null);
+    place = pin && (pin.dataset.in || park) ? pin : null;
+    region = pin && !park ? pin.dataset.in || pin.dataset.id : null;
     for (const p of pins) {
       if (!p.dataset.id) continue;
       p.hidden = region ? p.dataset.in !== region : !!p.dataset.in && !('alone' in p.dataset);
@@ -215,8 +215,8 @@
       else p.removeAttribute('aria-current');
     }
     for (const c of cards) c.hidden = !pin || c.dataset.card !== pin.dataset.id;
-    out.hidden = !region && !area;
-    if (!view || was !== region || old !== area) move(fit());
+    out.hidden = !region && !area && !park;
+    if (!view || was !== region || old !== area || oldPark !== park) move(fit());
   };
   const go = (id, replace) => {
     history[replace ? 'replaceState' : 'pushState'](null, '', id ? '#' + id : location.pathname);
@@ -229,27 +229,22 @@
       go('');
       return document.activeElement.blur();
     }
-    if (e.target.closest('.coasters')) {
-      parks(coasters.getAttribute('aria-pressed') !== 'true');
-      name(null);
-      outline(null);
-      show();
-      return beside();
-    }
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     if (e.target.closest('a')) e.preventDefault();
     // A click from the keyboard has no position. Fingers need more room than a mouse.
     const pin = e.detail ? nearest(e, e.pointerType === 'mouse' ? 10 : 20) : e.target.closest('.pin');
-    if (pin && pin.dataset.id) return go(pin.dataset.id, !!region);
-    const into = region || area ? null : areas.find(a => a.includes(pin)) || (e.detail ? areaAt(e) : null);
+    if (pin && pin.dataset.id && !('park' in pin.dataset)) return go(pin.dataset.id, !!region);
+    // A park in a crowded area zooms in to the area first.
+    const into = region || area || park ? null : areas.find(a => a.includes(pin)) || (e.detail ? areaAt(e) : null);
     if (into) go(address(into));
+    else if (pin && pin.dataset.id) go(pin.dataset.id, !!park);
     else name(pin || null);
   });
   // These act as buttons, so the space bar should work too.
   globe.addEventListener('keydown', e => {
-    if ((e.key === ' ' || e.key === 'Enter' && !e.target.dataset.id) && e.target.closest('.pin')) { e.preventDefault(); e.target.click(); }
+    if ((e.key === ' ' || e.key === 'Enter' && e.target.tagName !== 'A') && e.target.closest('.pin')) { e.preventDefault(); e.target.click(); }
   });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && (region || area)) go(''); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && (region || area || park)) go(''); });
   addEventListener('popstate', read);
   read();
   let was = size().join();
