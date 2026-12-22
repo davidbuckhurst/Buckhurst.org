@@ -123,6 +123,11 @@ main:has(.upright){max-width:none}
 .upright .details{grid-row:4;position:sticky;top:16px;align-self:start;flex-direction:column;flex-wrap:nowrap;margin:0}
 .details label:not(:last-child)::after{content:"";position:absolute;left:9.5px;top:50%;width:1px;height:100%;background:var(--faint)}
 }
+/* On a large screen the photo starts at the very top, behind the menu, which is 137px tall. */
+@media(min-width:1100px){
+.upright .photo{margin-top:calc(-137px - clamp(28px,4vw,48px))}
+body:has(.upright) header{position:relative;z-index:6;pointer-events:none}body:has(.upright) header nav{pointer-events:auto}
+}
 @media(min-width:501px) and (max-width:700px){.upright{column-gap:24px}.upright .lead{font-size:18px}.upright .prose{font-size:16px}.upright .full{max-width:54vw!important}}
 .more{display:inline-block;padding:12px 0;text-underline-offset:.25em}
 dl{margin:0;font-size:clamp(22px,3.5vw,40px);font-weight:200}dt{font-size:17px;font-weight:300}dd{margin:0 0 24px;overflow-wrap:anywhere}
