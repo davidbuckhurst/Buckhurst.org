@@ -148,7 +148,7 @@ dl{margin:0;font-size:clamp(22px,3.5vw,40px);font-weight:200}dt{font-size:17px;f
    place and a card to the left, or below on a small screen. */
 .atlas-page{--bg:#fff;--ink:#2a2622;--line:#6f6a64;--faint:#a5a09a;--shade:#dcd8d2;--m-text:#55504a;--m-on:#14110e;--m-ring:var(--line);--m-line:var(--faint);--m-bg:var(--bg);--m-home:var(--shade);--red:#b3231a;--pale:#fff;color-scheme:light;color:var(--ink)}
 .atlas-page,.atlas-page.sheet.under{background:var(--bg)}
-.atlas-page a,.atlas-page .rights{font-weight:400}
+.atlas-page a:not(:where(.chain a)),.atlas-page .rights{font-weight:400}
 .atlas-page main{max-width:none;padding:18px 0 24px}
 .atlas{position:relative}
 .globe{position:relative;aspect-ratio:3600/1920;width:100%;max-height:max(560px,calc(100vh - 150px));overflow:hidden;background:#dcebea}

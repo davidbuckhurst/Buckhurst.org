@@ -2,8 +2,10 @@
    The whole site hangs from the circle above it, and the section
    you are in has its own pages hanging below it.
    Each look sets its own --m- colours, and --m-top if its header has no padding.
+   It has the same lettering and the same place on every page, whatever the page's
+   own font and margins (--side), so that it stays put from one page to the next.
    back.js reads the circles' places from here. */
-.chain{--pad:clamp(2px,calc((100vw - 253px)/10),26px);position:relative;display:flex;width:max-content;margin-left:calc(-1*var(--pad));padding:calc(var(--m-top,0px) + 26px) 0 42px;font-size:13px}
+.chain{--pad:clamp(2px,calc((100vw - 253px)/10),26px);position:relative;display:flex;width:max-content;--edge:max(16px,5vw);margin-left:calc(var(--edge) - var(--side,var(--edge)) - var(--pad));padding:calc(var(--m-top,0px) + 26px) 0 42px;font:300 13px/1.2 Outfit,system-ui,sans-serif}
 .chain a{position:relative;flex:none;padding:30px var(--pad) 8px;line-height:1.2;text-align:center;white-space:nowrap;text-decoration:none;color:var(--m-text)}
 .chain a::before{content:"";position:absolute;z-index:1;left:calc(50% - 7px);top:9px;width:14px;height:14px;border-radius:50%;background:var(--m-bg);box-shadow:inset 0 0 0 1px var(--m-ring)}
 .chain a::after{content:"";position:absolute;left:0;right:0;top:16px;height:1px;background:var(--m-line)}
@@ -25,6 +27,9 @@
 .games .twigs{left:calc(var(--pad) - var(--gap));transform:none}
 .games .twigs::before{left:calc(var(--gap) + 19px)}
 .games .twigs a:first-child::after{left:calc(var(--gap) + 19px)}
+/* Travel is near the other edge, so on a phone its pages slide left to fit, still hanging from it. */
+.travel .twigs{--slide:clamp(0px,calc((560px - 100vw)*.16),36px);transform:translateX(calc(-50% - var(--slide)))}
+.travel .twigs::before{left:calc(50% + var(--slide))}
 /* The ring around the page you are on. */
 .twigs a[aria-current]::before{box-shadow:inset 0 0 0 1px var(--m-ring)}
 .twigs i{position:absolute;z-index:2;left:calc(50% - 5px);top:6px;width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--m-on);view-transition-name:ring}
