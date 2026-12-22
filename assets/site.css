@@ -248,3 +248,57 @@ dl{margin:0;font-size:clamp(22px,3.5vw,40px);font-weight:200}dt{font-size:17px;f
 @media(max-width:940px){.poster .pin span{font-size:17px}.poster .pin.park{--r:7px}.poster .area .pin.park{--r:9px}.poster .card{padding:14px 16px 10px;box-shadow:none;max-height:none;overflow:visible}}
 @media(max-width:360px){.poster .out{font-size:19px}}
 .poster .card .not-yet{color:var(--red)}
+
+/* The Starmap: the sky across the whole page, with a ring for each photo. An open one
+   has its ring at the left, its text below and the whole photo to the right, or
+   under the text on a small screen. The sky is grey; only the photos have colour. */
+.starmap main{max-width:none;padding:8px 0 24px}
+/* The sky starts a little way up behind the menu: --up. */
+.starmap header{position:relative;z-index:6;pointer-events:none}.starmap header nav{pointer-events:auto}
+.chart{--up:20px;--high:clamp(100vw/2.15,100vh - 150px + var(--up),100vw/1.6);--edge:max(16px,5vw);position:relative;margin-top:calc(-1*var(--up))}
+.lens{position:relative;height:var(--high);overflow:hidden;overflow:clip;isolation:isolate}
+.lens svg{--u:.25;--s:1;display:block;width:100%;height:100%;mask:linear-gradient(transparent,#000 48px calc(100% - 48px),transparent)}
+#sky path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.milky{pointer-events:none;opacity:var(--milk,1);transition:opacity .8s}.close{--milk:0}
+#sky .figures path{stroke:#565656;stroke-width:1;transition:stroke .2s}
+#sky .figures g:not(.named) .dipper{stroke:#b4b4b4;stroke-width:1.5}
+#sky .ecliptic path{stroke:#5a5a5a;stroke-width:1;stroke-dasharray:1 5}
+#sky text{font-size:calc(14px*var(--u));text-anchor:middle;fill:var(--ink);stroke:var(--bg);stroke-width:calc(4px*var(--u));stroke-linejoin:round;paint-order:stroke;opacity:0;pointer-events:none;transition:opacity .2s}
+#sky .named text{opacity:1}#sky .named path{stroke:var(--ink)}
+#sky .dots{pointer-events:none}#sky .dots path{stroke:#fff}
+#sky .dots .m0{stroke-width:calc(5.4px*var(--s))}#sky .dots .m1{stroke-width:calc(4.4px*var(--s))}#sky .dots .m2{stroke-width:calc(3.4px*var(--s))}
+#sky .dots .m3{stroke-width:calc(2.5px*var(--s));stroke-opacity:.85}#sky .dots .m4{stroke-width:calc(1.8px*var(--s));stroke-opacity:.6}
+.finds{position:absolute;inset:0;pointer-events:none}
+.find{--r:20px;position:absolute;left:calc(mod(262 - var(--ra),360)/360*100%);top:calc((128.9 - 57.2958*log(tan((45 + var(--dec)/2)*1deg)))/167.5*100%);width:0;height:0;text-decoration:none;white-space:nowrap;outline:0;transition:opacity .4s}
+.ready .find{left:0;top:0}
+.find i{position:absolute;inset:calc(-1*var(--r));border-radius:50%;background-color:#000;background-repeat:no-repeat;box-shadow:0 0 0 2px var(--ink),0 0 0 5px var(--bg);pointer-events:auto;transition:box-shadow .2s,inset 1.2s}
+.find:is(:hover,:focus-visible) i{box-shadow:0 0 0 4px var(--ink),0 0 0 7px var(--bg)}
+.find[aria-current]{--r:64px}.close .find:not([aria-current]){opacity:0}.close .find:not([aria-current]) i{pointer-events:none}
+.find span{position:absolute;z-index:1;left:0;top:calc(var(--r) + 8px);transform:translateX(calc(-50% + var(--shift,0px)));padding:3px 10px;border-radius:99px;background:#161616d9;font-size:15px;line-height:1.3;opacity:0;pointer-events:none;transition:opacity .2s}
+.find:is(:hover,:focus-visible){z-index:2}.find:is(:hover,:focus-visible):not([aria-current]) span{opacity:1}
+.wide{position:absolute;z-index:4;left:calc(var(--edge) + 148px);top:calc(var(--up) + 74px);height:44px;padding:0 20px;border:0;border-radius:99px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;transition:opacity .25s}
+.wide:hover{box-shadow:inset 0 0 0 2px var(--ink)}.wide[hidden]{display:none}.moving .wide{opacity:0;pointer-events:none}
+.notes{transition:opacity .5s}.moving .notes{opacity:0;transition:none}
+.notes h2{margin:0;font-size:32px;font-weight:200;line-height:1.1}.notes p{margin:10px 0 0}.notes p a{display:inline-block;margin-top:6px;padding:0 20px;border-radius:99px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font-size:15px;line-height:44px;text-decoration:none}.notes p a:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.notes .number{margin-top:6px;color:var(--line);font-size:15px;line-height:1.4}
+.big a{display:block}.big img{display:block;width:100%;height:auto;max-width:none;max-height:none;margin:0;background-size:cover}
+@media(max-width:940px){
+.notes{min-height:150px;margin:20px var(--edge) 0}.big{margin-top:20px}
+.find[aria-current]{--r:48px}.wide{left:calc(var(--edge) + 112px);top:calc(50% - 22px)}
+}
+@media(min-width:941px){
+.chart{--up:60px}
+.notes{position:absolute;z-index:5;left:calc(var(--edge) - 12px);top:calc(var(--up) + 172px);width:284px;padding:12px;background:#161616d9}.notes:not(:has(article:not([hidden]))){display:none}
+.big{position:absolute;left:324px;top:-140px;display:grid;place-items:start center;width:calc(100vw - 2*var(--edge) - 312px);height:calc(var(--high) - var(--up) - 48px)}
+.big a{width:min(100%,(var(--high) - var(--up) - 48px)*var(--shape))}
+}
+@media(max-width:560px){.find{--r:14px}.find[aria-current]{--r:48px}#sky text{font-size:calc(12px*var(--u))}}
+/* An upright screen: the sky fills it and is swiped across, with every photo named. */
+@media(max-width:940px) and (orientation:portrait){
+.ready:not(.close) .lens{height:max(500px,100svh - 205px);touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.ready:not(.close) .notes{min-height:0;margin:0}
+.ready:not(.close) .find{--r:22px}.ready:not(.close) .find span{top:calc(var(--r) + 4px);padding:1px 6px;background:none;text-shadow:0 0 4px var(--bg),0 0 4px var(--bg);font-size:14px;opacity:1}
+}
+.whole{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000}
+.whole button{display:grid;place-items:center;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-out}
+.whole img{width:min(100vw,100dvh*var(--shape));height:auto;max-width:none;max-height:none;margin:0;background-size:cover}

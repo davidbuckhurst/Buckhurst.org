@@ -1,7 +1,7 @@
 ---
 icon: galaxy
 title: Andromeda
-order: 2
+order: 3
 summary: Stacked image of the Andromeda galaxy, captured on a particularly clear night.
 image: /assets/images/andromeda.jpg
 full: /assets/images/andromeda-full.jpg

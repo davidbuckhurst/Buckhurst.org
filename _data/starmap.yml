@@ -1,0 +1,84 @@
+# The photos on the Starmap. "summary" is the text shown when one is opened, and
+# "catalogue" and "distance" the small lines under its title.
+# "ra" and "dec" are where the photo is in the sky, in degrees. "size" and "pos"
+# choose what shows in its ring. See "Starmap" in the README.
+- id: andromeda
+  title: Andromeda
+  page: /astro/andromeda/   # this one has a page of its own
+  catalogue: "M31, NGC 224"
+  distance: "2.5 million light-years away"
+  summary: "Stacked image of the Andromeda galaxy, captured on a particularly clear night."
+  image: /assets/images/andromeda.jpg
+  full: /assets/images/andromeda-full.jpg
+  alt: The Andromeda galaxy tilted across a field of stars, with a small companion galaxy below it.
+  shape: [2160, 3832]
+  sky: {ra: 10.69, dec: 41.28, size: 115%, pos: 50% 50%}
+- id: pinwheel
+  title: Pinwheel Galaxy
+  catalogue: "M101, NGC 5457"
+  distance: "21 million light-years away"
+  summary: "Spiral galaxy seen face on."
+  image: /assets/images/starmap/pinwheel.jpg
+  full: /assets/images/starmap/pinwheel-full.jpg
+  shape: [2800, 1317]
+  alt: A small pale spiral galaxy in the middle of a field of stars.
+  sky: {ra: 210.83, dec: 54.365, size: 520%, pos: 50% 52%}
+- id: north-america
+  title: North America Nebula
+  catalogue: "NGC 7000, Caldwell 20"
+  distance: "2,600 light-years away"
+  summary: "A cloud of glowing hydrogen in Cygnus. Named as its shape resembles North America."
+  image: /assets/images/starmap/north-america.jpg
+  full: /assets/images/starmap/north-america-full.jpg
+  shape: [2800, 1571]
+  alt: A broad dim red cloud with a dark bay cut into it, behind hundreds of stars.
+  sky: {ra: 314.7, dec: 44.33, size: cover, pos: 62% 50%}
+- id: pacman
+  title: Pacman Nebula
+  catalogue: "NGC 281, Sh2-184"
+  distance: "9,200 light-years away"
+  summary: "A nebula in Cassiopeia resembling Pacman."
+  image: /assets/images/starmap/pacman.jpg
+  full: /assets/images/starmap/pacman-full.jpg
+  shape: [2800, 1388]
+  alt: A bright red round cloud with a dark notch in one side, surrounded by stars.
+  sky: {ra: 13.15, dec: 56.53, size: 600%, pos: 45% 48%}
+- id: heart
+  title: Heart Nebula
+  catalogue: "IC 1805, Sh2-190"
+  distance: "7,500 light-years away"
+  summary: "A great loop of glowing gas in Cassiopeia lit by the young stars at its centre."
+  image: /assets/images/starmap/heart.jpg
+  full: /assets/images/starmap/heart-full.jpg
+  shape: [2800, 1747]
+  alt: A ragged red loop of gas around a cluster of bright stars.
+  sky: {ra: 38.06, dec: 61.47, size: 260%, pos: 52% 55%}
+- id: orion
+  title: Orion Nebula
+  catalogue: "M42, NGC 1976"
+  distance: "1,300 light-years away"
+  summary: "Only 1,300 light-years away, the closest stellar nursery."
+  image: /assets/images/starmap/orion.jpg
+  full: /assets/images/starmap/orion-full.jpg
+  shape: [2800, 1480]
+  alt: A small glowing pink cloud with a bright middle, in a dark sky.
+  sky: {ra: 83.89, dec: -5.33, size: 650%, pos: 51% 57%}
+- id: cigar
+  title: Cigar Galaxy
+  catalogue: "M82, NGC 3034"
+  distance: "12 million light-years away"
+  summary: "A galaxy seen almost edge on, about 12 million light-years away. Its neighbour M81 can be seen at the top."
+  image: /assets/images/starmap/cigar.jpg
+  full: /assets/images/starmap/cigar-full.jpg
+  shape: [2800, 1307]
+  alt: A thin bright sliver of a galaxy, with the edge of a larger one at the top of the frame.
+  sky: {ra: 149.39, dec: 70.01, size: 600%, pos: 31% 36%}
+- id: jupiter
+  title: Jupiter
+  distance: "640 million km away that night"
+  summary: "Jupiter and its moons. Position as of 27 January 2026."
+  image: /assets/images/starmap/jupiter.jpg
+  full: /assets/images/starmap/jupiter-full.jpg
+  shape: [1280, 720]
+  alt: Jupiter as a bright greenish disc, with its moons in a line either side.
+  sky: {ra: 108.96, dec: 22.59, size: 300%, pos: 50% 50%}

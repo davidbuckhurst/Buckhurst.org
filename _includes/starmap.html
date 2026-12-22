@@ -1,0 +1,21 @@
+{%- comment -%} The Starmap: a ring for each photo in _data/starmap.yml. {%- endcomment -%}
+<div class="chart">
+<div class="lens">
+{% include starmap.svg %}
+<div class="finds">
+{% for p in site.data.starmap %}{% assign s = p.sky %}{% assign to = p.page | default: p.full %}<a class="find" data-id="{{ p.id }}" href="{{ to | relative_url }}" data-ra="{{ s.ra }}" data-dec="{{ s.dec }}" style="--ra:{{ s.ra }};--dec:{{ s.dec }}"><i style="background-image:url('{{ p.image | relative_url }}');background-size:{{ s.size | default: 'cover' }};background-position:{{ s.pos | default: 'center' }}"></i><span>{{ p.title }}</span></a>
+{% endfor %}</div>
+<button class="wide" type="button" hidden>Zoom out</button>
+</div>
+<div class="notes" aria-live="polite">
+{% for p in site.data.starmap %}<article data-card="{{ p.id }}" hidden>
+<h2>{{ p.title }}</h2>
+{% if p.catalogue or p.distance %}<p class="number">{{ p.catalogue }}{% if p.catalogue and p.distance %}<br>{% endif %}{{ p.distance }}</p>
+{% endif %}<p>{{ p.summary }}</p>
+{% if p.page %}<p><a href="{{ p.page | relative_url }}">Learn more about {{ p.title }}</a></p>
+{% endif %}<div class="big"><a href="{{ p.full | relative_url }}" data-full data-size="{{ p.shape | join: ' ' }}" data-alt="{{ p.alt | escape }}" title="Fill the screen" style="--shape:{{ p.shape[0] | times: 1.0 | divided_by: p.shape[1] }}"><img loading="lazy" src="{{ p.full | relative_url }}" alt="{{ p.alt | escape }}" width="{{ p.shape[0] }}" height="{{ p.shape[1] }}" style="background-image:url('{{ p.image | relative_url }}')"></a></div>
+</article>
+{% endfor %}</div>
+<dialog class="whole" aria-label="Photo"><button type="button" aria-label="Close"><img alt=""></button></dialog>
+</div>
+<script src="{{ '/assets/starmap.js' | relative_url }}"></script>
