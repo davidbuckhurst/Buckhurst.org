@@ -1,0 +1,22 @@
+---
+layout: page
+---
+{%- comment -%} A fractal to zoom in to. "equation" names one in assets/fractal-worker.js. {%- endcomment -%}
+<h1 class="sr">{{ page.title }}</h1>
+<div class="fractal" data-worker="{{ '/assets/fractal-worker.js' | relative_url }}" data-equation="{{ page.equation }}" data-x="{{ page.start.x }}" data-y="{{ page.start.y }}" data-wide="{{ page.start.wide }}" data-tall="{{ page.start.tall }}">
+<div class="stage"><canvas tabindex="0" role="img" aria-label="{{ page.title | escape }} fractal. Arrow keys move, plus and minus zoom, 0 starts again."></canvas></div>
+<div class="dials">
+<div class="zooms"><button type="button" data-zoom="out" aria-label="Zoom out" disabled>−</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="all" disabled>Start again</button></div>
+<label>Resolution <select>
+<option value="360">360p</option>
+<option value="720">720p</option>
+<option value="1080" selected>1080p</option>
+<option value="1440">1440p</option>
+<option value="2160">4K</option>
+</select></label>
+<p class="reading"></p>
+<p class="hint"><span>Click or scroll to zoom in, and drag to move.</span><span>Tap or pinch to zoom in, and drag to move.</span></p>
+</div>
+<noscript><style>.stage,.dials{display:none!important}</style><p>The fractal is worked out in your browser, which needs JavaScript.</p></noscript>
+</div>
+<script src="{{ '/assets/fractal.js' | relative_url }}"></script>
