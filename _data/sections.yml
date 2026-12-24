@@ -2,7 +2,6 @@
 # "icon" names a symbol in icons.yml; "image" is a photo for the circle;
 # "summary" is shown beside the circle when it is pointed at.
 - {id: games, title: Games, url: /games/, icon: controller, image: /assets/images/northwich.png, summary: "Games I have built. Plus the PACE Adventure Game engine."}
-- {id: escape-rooms, title: Escape Rooms, url: /escape-rooms/, icon: padlock, summary: "Props and puzzles built for escape rooms."}
 - {id: astro, title: Astro, url: /astro/, icon: telescope, image: /assets/images/andromeda.jpg, summary: "My Astrophotography shots."}
 - {id: fractals, title: Fractals, url: /fractals/, icon: mandelbrot, image: /assets/images/mandelbrot.jpg, summary: "Fractals to zoom in to, drawn as you go."}
 - {id: travel, title: Travel, url: /travel/, icon: globe, image: /assets/images/travel.jpg, summary: "Travel diaries and maps."}
