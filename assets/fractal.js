@@ -1,6 +1,6 @@
-// A fractal to zoom in to. Moving shows the last picture, stretched to fit, until the
-// new one has been worked out: first a rough one for any gaps, then the real one, piece
-// by piece from the middle. The address keeps the place (#x,y,zoom), to link to.
+// A fractal to zoom in to. Moving shows the last picture, stretched to fit. Then the new
+// one is worked out in large blocks, and again in blocks half the size, and so on down to
+// single dots, each time from the middle. The address keeps the place (#x,y,zoom), to link to.
 {
   const box = document.querySelector('.fractal'), stage = box.querySelector('.stage');
   const canvas = box.querySelector('canvas'), pen = canvas.getContext('2d');
@@ -13,7 +13,6 @@
   // From here in, neighbouring dots get too close for the browser's ordinary numbers to tell apart,
   // so a fractal that goes deeper than 1e12 is worked out in another way (see fractal-worker.js).
   const DEEP = DEEPEST > 1e12 ? 1e6 : Infinity;
-  const ROUGH = 8;
 
   // Places are kept as whole numbers, standing for themselves divided by 2 to the power BITS.
   // That is about 330 decimal places, enough for a zoom of 1e300.
@@ -45,28 +44,33 @@
 
   // The last picture, and the place it shows.
   const last = document.createElement('canvas'), lastPen = last.getContext('2d');
-  let lastView = null, fresh = false;   // whether the page's picture has more in it than that
+  let lastView = null, lastDone = false;   // whether it was finished
+  let fresh = false;   // whether the page's picture has more in it than that
   const keep = () => {
     if (!fresh) return;
     last.width = canvas.width;
     last.height = canvas.height;
     lastPen.drawImage(canvas, 0, 0);
     lastView = view;
+    lastDone = !left;
     fresh = false;
   };
-  const stretch = () => {
-    pen.clearRect(0, 0, canvas.width, canvas.height);
+  const drawLast = () => {
     if (!lastView) return;
     const k = scale(view, canvas.width, canvas.height), was = scale(lastView, last.width, last.height);
     const wide = last.width * (k / was), high = last.height * (k / was);
     if (Math.max(wide, high) > 1e6 || Math.min(wide, high) < 1) return;
     pen.drawImage(last, canvas.width / 2 + plain(lastView.x - view.x) * k - wide / 2, canvas.height / 2 - plain(lastView.y - view.y) * k - high / 2, wide, high);
   };
+  const stretch = () => {
+    pen.clearRect(0, 0, canvas.width, canvas.height);
+    drawLast();
+  };
 
-  // The workers, and the pieces of the current picture still to be handed out.
-  let job = 0, queue = [], left = 0, total = 0, broken = false;
-  const rough = document.createElement('canvas'), roughPen = rough.getContext('2d');
-  let roughLeft = 0;
+  // The workers, the size of the blocks being drawn (1 for single dots), the pieces of that
+  // pass still to be handed out and to come back, and the dots to go in all the passes.
+  let job = 0, size = 1, queue = [], due = 0, left = 0, total = 0, broken = false;
+  const tile = document.createElement('canvas'), tilePen = tile.getContext('2d');
   // Deep in: the point worked out exactly, and where it goes once a worker has found out.
   let route = null;
   const fits = (r, bits, limit, half) => r && r.bits >= bits && r.limit >= limit && Math.hypot(plain(view.x - r.x), plain(view.y - r.y)) + half <= r.reach;
@@ -103,7 +107,7 @@
       const piece = queue.shift();
       worker.busy = true;
       worker.postMessage({
-        job, piece, equation, deep, limit: most(), step: step * (piece.rough ? ROUGH : 1),
+        job, piece, equation, deep, limit: most(), step: step * size,
         x: plain(deep ? view.x - route.x : view.x), y: plain(deep ? view.y - route.y : view.y),
         ...deep && worker.has !== route && { paths: route.paths, reach: route.reach },
       });
@@ -112,39 +116,55 @@
   };
   const paint = ({ piece, dots }) => {
     const picture = new ImageData(new Uint8ClampedArray(dots), piece.wide, piece.high);
-    if (piece.rough) {
-      roughPen.putImageData(picture, piece.left + rough.width / 2, piece.top + rough.height / 2);
-      if (--roughLeft) return;
-      // Behind whatever is there already.
-      pen.globalCompositeOperation = 'destination-over';
-      pen.drawImage(rough, (canvas.width - rough.width * ROUGH) / 2, (canvas.height - rough.height * ROUGH) / 2, rough.width * ROUGH, rough.height * ROUGH);
-      pen.globalCompositeOperation = 'source-over';
-    } else {
-      pen.putImageData(picture, piece.left + canvas.width / 2, piece.top + canvas.height / 2);
-      left--;
-    }
+    const x = piece.left * size + canvas.width / 2, y = piece.top * size + canvas.height / 2;
+    if (size > 1) {
+      const wide = piece.wide * size, high = piece.high * size;
+      tile.width = piece.wide;
+      tile.height = piece.high;
+      tilePen.putImageData(picture, 0, 0);
+      pen.save();
+      pen.beginPath();
+      pen.rect(x, y, wide, high);
+      pen.clip();
+      pen.imageSmoothingEnabled = false;
+      pen.drawImage(tile, x, y, wide, high);
+      pen.imageSmoothingEnabled = true;
+      // After a drag, what was already sharp stays, and only the new edges start in blocks.
+      if (lastDone && lastView.zoom === view.zoom && last.width === canvas.width && last.height === canvas.height) drawLast();
+      pen.restore();
+    } else pen.putImageData(picture, x, y);
+    left -= piece.wide * piece.high;
     fresh = true;
+    // The next pass waits for all of this one, so that a late block can't cover a finer one.
+    if (!--due && size > 1) {
+      size /= 2;
+      pass();
+    }
     tell();
   };
-  const cut = (wide, high, rough) => {
-    const pieces = [], PIECE = view.zoom > DEEP ? 64 : 128;   // smaller where they take longer
+  // How many blocks there are across and down. Even numbers, so that the middle falls between two.
+  const blocks = size => [canvas.width, canvas.height].map(n => Math.ceil(n / size / 2) * 2);
+  const pass = () => {
+    const [wide, high] = blocks(size);
+    const PIECE = size > 1 ? 32 : view.zoom > DEEP ? 64 : 128;   // smaller where they take longer
     for (let y = 0; y < high; y += PIECE) for (let x = 0; x < wide; x += PIECE) {
-      pieces.push({ rough, left: x - wide / 2, top: y - high / 2, wide: Math.min(PIECE, wide - x), high: Math.min(PIECE, high - y) });
+      queue.push({ left: x - wide / 2, top: y - high / 2, wide: Math.min(PIECE, wide - x), high: Math.min(PIECE, high - y) });
     }
     const far = p => Math.hypot(p.left + p.wide / 2, p.top + p.high / 2);
-    return pieces.sort((a, b) => far(a) - far(b));
+    queue.sort((a, b) => far(a) - far(b));
+    due = queue.length;
   };
   const render = () => {
     clearTimeout(waiting);
     if (!canvas.width) return;   // not on the page yet: fit will draw it
     job++;
-    // Even numbers, so that the middle falls between two dots.
-    rough.width = Math.ceil(canvas.width / ROUGH / 2) * 2;
-    rough.height = Math.ceil(canvas.height / ROUGH / 2) * 2;
-    const first = cut(rough.width, rough.height, true), rest = cut(canvas.width, canvas.height, false);
-    roughLeft = first.length;
-    left = total = rest.length;
-    queue = [...first, ...rest];
+    // Between 12 and 24 blocks along the shorter side to begin with.
+    size = Math.max(1, 2 ** Math.floor(Math.log2(Math.min(canvas.width, canvas.height) / 12)));
+    total = 0;
+    for (let s = size; s >= 1; s /= 2) total += blocks(s)[0] * blocks(s)[1];
+    left = total;
+    queue = [];
+    pass();
     if (view.zoom > DEEP) plan();
     feed();
     tell();
