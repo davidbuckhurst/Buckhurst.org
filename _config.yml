@@ -1,5 +1,5 @@
 title: David Buckhurst
-description: Games, escape rooms and photographs of the sky by David Buckhurst.
+description: Games, escape rooms, fractals and photographs of the sky by David Buckhurst.
 url: https://www.buckhurst.org
 
 # Details shown on the About page. Anything left blank is not shown.
@@ -12,6 +12,7 @@ collections:
   games: {output: true, permalink: "/games/:name/"}
   escape-rooms: {output: true, permalink: "/escape-rooms/:name/"}
   astro: {output: true, permalink: "/astro/:name/"}
+  fractals: {output: true, permalink: "/fractals/:name/"}
   travel: {output: false}   # each one only points at pages kept elsewhere
 
 defaults:
@@ -21,5 +22,7 @@ defaults:
     values: {layout: item, section: escape-rooms}
   - scope: {type: astro}
     values: {layout: item, section: astro}
+  - scope: {type: fractals}
+    values: {layout: fractal, section: fractals, look: fractal-page}
 
 exclude: [README.md]
