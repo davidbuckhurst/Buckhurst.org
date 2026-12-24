@@ -308,19 +308,31 @@ dl{margin:0;font-size:clamp(22px,3.5vw,40px);font-weight:200}dt{font-size:17px;f
 .whole button{display:grid;place-items:center;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-out}
 .whole img{width:min(100vw,100dvh*var(--shape));height:auto;max-width:none;max-height:none;margin:0;background-size:cover}
 
-/* A fractal to zoom in to, across the whole page, with its controls underneath. */
-.fractal-page main{max-width:none;padding:8px 0 16px}
-.stage{height:max(320px,100svh - 285px);background:#000;overflow:hidden}
+/* A fractal to zoom in to. It fills the screen, behind the menu at the top and its controls at the bottom.
+   Both ends of the picture are shaded so that they can be read over any of its colours. */
+.fractal-page{--m-text:#f0f0f0;--m-on:#fff;--m-ring:#dcdcdc;--m-line:#dcdcdc;--line:#dcdcdc;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+.fractal-page :is(header,main,.rights){position:relative;pointer-events:none;text-shadow:0 0 2px #000,0 0 5px #000,0 0 12px #000}
+.fractal-page :is(header,.rights){z-index:1}
+.fractal-page :is(header nav,.dials :is(button,select,label)){pointer-events:auto}
+.fractal-page main{position:static;flex:1;display:flex;flex-direction:column;justify-content:flex-end;max-width:none;padding:0 0 12px}
+.fractal-page .rights{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.stage{position:fixed;inset:0;background:#000;overflow:hidden;pointer-events:auto}
+.stage::before,.stage::after{content:"";position:absolute;left:0;right:0;pointer-events:none}
+.stage::before{top:0;height:230px;background:linear-gradient(#0a0a0ab3,#0a0a0a80 55%,#0a0a0a00)}
+.stage::after{bottom:0;height:170px;background:linear-gradient(#0a0a0a00,#0a0a0a80 45%,#0a0a0ab3)}
 .stage canvas{display:block;width:100%;height:100%;cursor:zoom-in;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .stage.held canvas{cursor:grabbing}.stage canvas:focus-visible{outline-offset:-4px}
-.dials{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:16px max(16px,5vw) 0;font-size:15px}
-.dials p{margin:0;color:var(--m-text)}.reading{font-variant-numeric:tabular-nums}.hint{margin-left:auto!important}
+.dials{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:0 max(16px,5vw);font-size:15px}
+.dials p{margin:0;color:var(--m-text)}.reading{font-variant-numeric:tabular-nums}
+/* Level with the copyright line, where there is room beside it. */
+@media(min-width:701px){.dials .hint{position:absolute;right:max(16px,5vw);top:100%;margin-top:10px;font-size:13px}}
 .zooms{display:flex;gap:8px}
 .dials :is(button,select){min-width:44px;height:44px;padding:0 18px;border:0;border-radius:99px;background-color:var(--bg);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:inherit;cursor:pointer}
 .dials button:not([data-zoom=all]){padding:0;font-size:22px}
 .dials :is(button,select):hover:not(:disabled){box-shadow:inset 0 0 0 2px var(--ink)}
-.dials button:disabled{opacity:.4;cursor:default}
+.dials button:disabled{color:#8f8f8f;box-shadow:inset 0 0 0 1px #6a6a6a;cursor:default}
 .dials select{margin-left:8px}
 .hint span+span{display:none}
 @media(hover:none){.hint span{display:none}.hint span+span{display:inline}}
-@media(max-width:700px){.stage{height:max(320px,100svh - 345px)}.dials{gap:10px 14px}.zooms,.hint{width:100%;margin:0!important}}
+@media(max-height:480px){.hint{display:none}.stage::before{height:170px}.stage::after{height:130px}}
+@media(max-width:700px){.stage::after{height:290px}.dials{gap:10px 14px}.zooms,.hint{width:100%}}

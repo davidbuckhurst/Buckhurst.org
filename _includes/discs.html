@@ -1,5 +1,5 @@
 <ul class="discs">
-{% assign items = site[page.section] | sort: 'order' %}
+{% assign from = include.from | default: page.section %}{% assign items = site[from] | sort: 'order' %}
 {% for p in items %}
 <li><a href="{% if p.visit %}{{ p.visit }}{% else %}{{ p.url | relative_url }}{% endif %}"{% if p.visit %} data-spin="{{ p.exit }}"{% endif %}{% if p.image %} class="photo" style="background-image:url('{{ p.image | relative_url }}');background-size:{{ p.disc_size | default: 'cover' }};background-position:{{ p.disc_pos | default: 'center' }}"{% endif %}><span>{{ p.title }}</span></a><p>{{ p.summary }}</p></li>
 {% endfor %}

@@ -1,6 +1,6 @@
-// A fractal to zoom in to. Moving shows the last picture, stretched to fit, until the
-// new one has been worked out: first a rough one for any gaps, then the real one, piece
-// by piece from the middle. The address keeps the place (#x,y,zoom), to link to.
+// A fractal to zoom in to. Moving shows the last picture, stretched to fit. Then the new
+// one is worked out in large blocks, and again in blocks half the size, and so on down to
+// single dots, each time from the middle. The address keeps the place (#x,y,zoom), to link to.
 {
   const box = document.querySelector('.fractal'), stage = box.querySelector('.stage');
   const canvas = box.querySelector('canvas'), pen = canvas.getContext('2d');
@@ -9,113 +9,181 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
   const { equation } = box.dataset;
-  const [startX, startY, startWide, startTall] = ['x', 'y', 'wide', 'tall'].map(d => +box.dataset[d]);
-  const DEEPEST = 1e12;   // much further and neighbouring dots are too close for the browser's numbers to tell apart
-  const PIECE = 128, ROUGH = 8;
+  const [startX, startY, startWide, startTall, DEEPEST] = ['x', 'y', 'wide', 'tall', 'deepest'].map(d => +box.dataset[d]);
+  // From here in, neighbouring dots get too close for the browser's ordinary numbers to tell apart,
+  // so a fractal that goes deeper than 1e12 is worked out in another way (see fractal-worker.js).
+  const DEEP = DEEPEST > 1e12 ? 1e6 : Infinity;
+
+  // Places are kept as whole numbers, standing for themselves divided by 2 to the power BITS.
+  // That is about 330 decimal places, enough for a zoom of 1e300.
+  const BITS = 1100;
+  const exact = n => {
+    if (!n) return 0n;
+    const up = 52 - Math.floor(Math.log2(Math.abs(n))), half = up >> 1;
+    return BigInt(Math.round(n * 2 ** half * 2 ** (up - half))) << BigInt(BITS) >> BigInt(up);
+  };
+  const plain = b => b > -(1n << 1000n) && b < 1n << 1000n ? Number(b) * 2 ** -550 * 2 ** -550 : Number(b >> 200n) * 2 ** -450 * 2 ** -450;
+  const written = (b, places) => {
+    const all = (((b < 0n ? -b : b) * 10n ** BigInt(places) >> BigInt(BITS - 1)) + 1n >> 1n).toString().padStart(places + 1, '0');
+    const whole = all.slice(0, all.length - places), rest = all.slice(all.length - places).replace(/0+$/, '');
+    return (b < 0n && /[1-9]/.test(all) ? '-' : '') + whole + (rest && '.' + rest);
+  };
+  const parsed = text => {
+    const [, minus, whole, rest = ''] = /^(-?)(\d{1,3})(?:\.(\d{1,400}))?$/.exec(text) || [];
+    if (!whole) return text && isFinite(text) && Math.abs(text) < 1e3 ? exact(+text) : null;
+    const b = (BigInt(whole + rest) << BigInt(BITS)) / 10n ** BigInt(rest.length);
+    return minus ? -b : b;
+  };
 
   // The place on show: its middle, and how many times larger than the whole fractal.
-  const start = { x: startX, y: startY, zoom: 1 };
+  const start = { x: exact(startX), y: exact(startY), zoom: 1 };
   let view = start;
   // How many dots of a picture there are to 1 in the fractal's own numbers.
   const scale = (v, wide, high) => Math.min(wide / startWide, high / startTall) * v.zoom;
-  const clamp = (n, low, high) => Math.max(low, Math.min(high, n));
+  const clamp = (n, low, high) => n < low ? low : n > high ? high : n;
 
   // The last picture, and the place it shows.
   const last = document.createElement('canvas'), lastPen = last.getContext('2d');
-  let lastView = null, fresh = false;   // whether the page's picture has more in it than that
+  let lastView = null, lastDone = false;   // whether it was finished
+  let fresh = false;   // whether the page's picture has more in it than that
   const keep = () => {
     if (!fresh) return;
     last.width = canvas.width;
     last.height = canvas.height;
     lastPen.drawImage(canvas, 0, 0);
     lastView = view;
+    lastDone = !left;
     fresh = false;
+  };
+  const drawLast = () => {
+    if (!lastView) return;
+    const k = scale(view, canvas.width, canvas.height), was = scale(lastView, last.width, last.height);
+    const wide = last.width * (k / was), high = last.height * (k / was);
+    if (Math.max(wide, high) > 1e6 || Math.min(wide, high) < 1) return;
+    pen.drawImage(last, canvas.width / 2 + plain(lastView.x - view.x) * k - wide / 2, canvas.height / 2 - plain(lastView.y - view.y) * k - high / 2, wide, high);
   };
   const stretch = () => {
     pen.clearRect(0, 0, canvas.width, canvas.height);
-    if (!lastView) return;
-    const k = scale(view, canvas.width, canvas.height), was = scale(lastView, last.width, last.height);
-    const wide = last.width * k / was, high = last.height * k / was;
-    if (Math.max(wide, high) > 1e6 || Math.min(wide, high) < 1) return;
-    pen.drawImage(last, canvas.width / 2 + (lastView.x - view.x) * k - wide / 2, canvas.height / 2 - (lastView.y - view.y) * k - high / 2, wide, high);
+    drawLast();
   };
 
-  // The workers, and the pieces of the current picture still to be handed out.
-  let job = 0, queue = [], left = 0, total = 0, broken = false;
-  const rough = document.createElement('canvas'), roughPen = rough.getContext('2d');
-  let roughLeft = 0;
+  // The workers, the size of the blocks being drawn (1 for single dots), the pieces of that
+  // pass still to be handed out and to come back, and the dots to go in all the passes.
+  let job = 0, size = 1, queue = [], due = 0, left = 0, total = 0, broken = false;
+  const tile = document.createElement('canvas'), tilePen = tile.getContext('2d');
+  // Deep in: the point worked out exactly, and where it goes once a worker has found out.
+  let route = null;
+  const fits = (r, bits, limit, half) => r && r.bits >= bits && r.limit >= limit && Math.hypot(plain(view.x - r.x), plain(view.y - r.y)) + half <= r.reach;
+  const plan = () => {
+    const k = scale(view, canvas.width, canvas.height), half = Math.hypot(canvas.width, canvas.height) / k;
+    const bits = Math.ceil(Math.log2(k)) + 64, limit = most(), spare = BigInt(BITS - bits);
+    if (!fits(route, bits, limit, half)) route = { x: view.x >> spare << spare, y: view.y >> spare << spare, spare, bits, limit, reach: half * 3 };
+  };
+  // Closer in, points near the edge take longer to escape.
+  const most = () => Math.round(300 + 40 * Math.log2(view.zoom) ** 1.25);
   const workers = Array.from({ length: clamp((navigator.hardwareConcurrency || 4) - 1, 1, 16) }, () => {
     const worker = new Worker(box.dataset.worker);
     worker.onmessage = ({ data }) => {
       worker.busy = false;
-      if (data.job === job) paint(data);
+      if (data.paths) worker.finding.paths = data.paths;
+      else if (data.job === job) paint(data);
       feed();
     };
     worker.onerror = () => { broken = true; tell(); };
     return worker;
   });
   const feed = () => {
+    const deep = view.zoom > DEEP, step = 1 / scale(view, canvas.width, canvas.height);
     for (const worker of workers) {
       if (worker.busy || !queue.length) continue;
-      const piece = queue.shift(), size = piece.rough ? ROUGH : 1;
+      if (deep && !route.paths) {
+        if (route.asked) return;
+        const { x, y, spare, bits, limit } = route;
+        route.asked = worker.busy = true;
+        worker.finding = route;
+        worker.postMessage({ equation, exact: { x: x >> spare, y: y >> spare, bits, limit } });
+        return;
+      }
+      const piece = queue.shift();
       worker.busy = true;
       worker.postMessage({
-        job, piece, equation, x: view.x, y: view.y,
-        step: size / scale(view, canvas.width, canvas.height),
-        // Closer in, points near the edge take longer to escape.
-        limit: Math.round(300 + 40 * Math.log2(view.zoom) ** 1.25),
+        job, piece, equation, deep, limit: most(), step: step * size,
+        x: plain(deep ? view.x - route.x : view.x), y: plain(deep ? view.y - route.y : view.y),
+        ...deep && worker.has !== route && { paths: route.paths, reach: route.reach },
       });
+      if (deep) worker.has = route;
     }
   };
   const paint = ({ piece, dots }) => {
     const picture = new ImageData(new Uint8ClampedArray(dots), piece.wide, piece.high);
-    if (piece.rough) {
-      roughPen.putImageData(picture, piece.left + rough.width / 2, piece.top + rough.height / 2);
-      if (--roughLeft) return;
-      // Behind whatever is there already.
-      pen.globalCompositeOperation = 'destination-over';
-      pen.drawImage(rough, (canvas.width - rough.width * ROUGH) / 2, (canvas.height - rough.height * ROUGH) / 2, rough.width * ROUGH, rough.height * ROUGH);
-      pen.globalCompositeOperation = 'source-over';
-    } else {
-      pen.putImageData(picture, piece.left + canvas.width / 2, piece.top + canvas.height / 2);
-      left--;
-    }
+    const x = piece.left * size + canvas.width / 2, y = piece.top * size + canvas.height / 2;
+    if (size > 1) {
+      const wide = piece.wide * size, high = piece.high * size;
+      tile.width = piece.wide;
+      tile.height = piece.high;
+      tilePen.putImageData(picture, 0, 0);
+      pen.save();
+      pen.beginPath();
+      pen.rect(x, y, wide, high);
+      pen.clip();
+      pen.imageSmoothingEnabled = false;
+      pen.drawImage(tile, x, y, wide, high);
+      pen.imageSmoothingEnabled = true;
+      // After a drag, what was already sharp stays, and only the new edges start in blocks.
+      if (lastDone && lastView.zoom === view.zoom && last.width === canvas.width && last.height === canvas.height) drawLast();
+      pen.restore();
+    } else pen.putImageData(picture, x, y);
+    left -= piece.wide * piece.high;
     fresh = true;
+    // The next pass waits for all of this one, so that a late block can't cover a finer one.
+    if (!--due && size > 1) {
+      size /= 2;
+      pass();
+    }
     tell();
   };
-  const cut = (wide, high, rough) => {
-    const pieces = [];
+  // How many blocks there are across and down. Even numbers, so that the middle falls between two.
+  const blocks = size => [canvas.width, canvas.height].map(n => Math.ceil(n / size / 2) * 2);
+  const pass = () => {
+    const [wide, high] = blocks(size);
+    const PIECE = size > 1 ? 32 : view.zoom > DEEP ? 64 : 128;   // smaller where they take longer
     for (let y = 0; y < high; y += PIECE) for (let x = 0; x < wide; x += PIECE) {
-      pieces.push({ rough, left: x - wide / 2, top: y - high / 2, wide: Math.min(PIECE, wide - x), high: Math.min(PIECE, high - y) });
+      queue.push({ left: x - wide / 2, top: y - high / 2, wide: Math.min(PIECE, wide - x), high: Math.min(PIECE, high - y) });
     }
     const far = p => Math.hypot(p.left + p.wide / 2, p.top + p.high / 2);
-    return pieces.sort((a, b) => far(a) - far(b));
+    queue.sort((a, b) => far(a) - far(b));
+    due = queue.length;
   };
   const render = () => {
     clearTimeout(waiting);
+    if (!canvas.width) return;   // not on the page yet: fit will draw it
     job++;
-    // Even numbers, so that the middle falls between two dots.
-    rough.width = Math.ceil(canvas.width / ROUGH / 2) * 2;
-    rough.height = Math.ceil(canvas.height / ROUGH / 2) * 2;
-    const first = cut(rough.width, rough.height, true), rest = cut(canvas.width, canvas.height, false);
-    roughLeft = first.length;
-    left = total = rest.length;
-    queue = [...first, ...rest];
+    // Between 24 and 48 blocks along the shorter side to begin with.
+    size = Math.max(1, 2 ** Math.floor(Math.log2(Math.min(canvas.width, canvas.height) / 24)));
+    total = 0;
+    for (let s = size; s >= 1; s /= 2) total += blocks(s)[0] * blocks(s)[1];
+    left = total;
+    queue = [];
+    pass();
+    if (view.zoom > DEEP) plan();
     feed();
     tell();
     // As many decimal places as this zoom needs.
-    const places = clamp(Math.ceil(Math.log10(scale(view, canvas.width, canvas.height))) + 1, 0, 17);
-    const at = view.zoom === 1 && view.x === startX && view.y === startY ? '' : `#${+view.x.toFixed(places)},${+view.y.toFixed(places)},${+view.zoom.toPrecision(4)}`;
+    const places = clamp(Math.ceil(Math.log10(scale(view, canvas.width, canvas.height))) + 1, 0, 320);
+    const at = view.zoom === 1 && view.x === start.x && view.y === start.y ? '' : `#${written(view.x, places)},${written(view.y, places)},${+view.zoom.toPrecision(4)}`;
     if (at !== location.hash) history.replaceState(null, '', at || location.pathname);
   };
 
   const tell = () => {
-    const zoom = view.zoom < 1e6 ? (+view.zoom.toPrecision(3)).toLocaleString('en-GB') : view.zoom.toLocaleString('en-GB', { notation: 'compact', compactDisplay: 'long', maximumSignificantDigits: 3 });
+    const [digits, power] = view.zoom.toExponential(2).split('e+');
+    const zoom = view.zoom < 1e6 ? (+view.zoom.toPrecision(3)).toLocaleString('en-GB')
+      : view.zoom < 9.995e14 ? view.zoom.toLocaleString('en-GB', { notation: 'compact', compactDisplay: 'long', maximumSignificantDigits: 3 })
+      : `${+digits} × 10${[...power].map(d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('')}`;
     const done = left ? `, ${Math.floor(100 * (1 - left / total))}% drawn` : '';
     reading.textContent = broken ? 'Sorry, the fractal could not be drawn.' : `${canvas.width} × ${canvas.height}, zoom ${zoom}×${done}`;
     into.disabled = view.zoom >= DEEPEST;
     out.disabled = view.zoom <= 1;
-    all.disabled = view.zoom === 1 && view.x === startX && view.y === startY;
+    all.disabled = view.zoom === 1 && view.x === start.x && view.y === start.y;
   };
 
   // Go somewhere: at once if `now`, or once the moving stops.
@@ -126,8 +194,8 @@
     queue = [];
     left = 0;
     view = {
-      x: clamp(to.x, startX - startWide, startX + startWide),
-      y: clamp(to.y, startY - startTall, startY + startTall),
+      x: clamp(to.x, exact(startX - startWide), exact(startX + startWide)),
+      y: clamp(to.y, exact(startY - startTall), exact(startY + startTall)),
       zoom: clamp(to.zoom, 1, DEEPEST),
     };
     frame ||= requestAnimationFrame(() => { frame = 0; if (!fresh) stretch(); });
@@ -146,7 +214,7 @@
   const zoomAt = (from, times, x, y) => {
     const zoom = clamp(from.zoom * times, 1, DEEPEST);
     const was = scale(from, stage.clientWidth, stage.clientHeight), k = scale({ zoom }, stage.clientWidth, stage.clientHeight);
-    return { x: from.x + x / was - x / k, y: from.y - y / was + y / k, zoom };
+    return { x: from.x + exact(x / was - x / k), y: from.y - exact(y / was - y / k), zoom };
   };
   let run = 0;
   const glide = (times, x = 0, y = 0) => {
@@ -164,7 +232,7 @@
   };
   const slide = (from, x, y) => {
     const k = scale(from, stage.clientWidth, stage.clientHeight);
-    return { x: from.x - x / k, y: from.y + y / k, zoom: from.zoom };
+    return { x: from.x - exact(x / k), y: from.y + exact(y / k), zoom: from.zoom };
   };
   const again = () => { run++; show(start, true); };
 
@@ -246,8 +314,9 @@
 
   // The place in the address, if there is one.
   const read = () => {
-    const [x, y, zoom] = location.hash.slice(1).split(',').map(Number);
-    return zoom > 0 && isFinite(x) && isFinite(y) && isFinite(zoom) ? { x, y, zoom } : start;
+    const [x, y, zoom] = location.hash.slice(1).split(',');
+    const to = { x: parsed(x), y: parsed(y ?? ''), zoom: clamp(+zoom, 1, DEEPEST) };
+    return to.x !== null && to.y !== null && to.zoom > 0 ? to : start;
   };
   addEventListener('hashchange', () => { run++; show(read(), true); });
   view = read();

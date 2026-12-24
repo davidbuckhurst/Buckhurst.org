@@ -19,7 +19,7 @@ defaults:
   - scope: {type: games}
     values: {layout: item, section: games}
   - scope: {type: escape-rooms}
-    values: {layout: item, section: escape-rooms}
+    values: {layout: item, section: games}   # the list of them is a page in Games
   - scope: {type: astro}
     values: {layout: item, section: astro}
   - scope: {type: fractals}
