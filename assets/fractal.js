@@ -158,8 +158,8 @@
     clearTimeout(waiting);
     if (!canvas.width) return;   // not on the page yet: fit will draw it
     job++;
-    // Between 12 and 24 blocks along the shorter side to begin with.
-    size = Math.max(1, 2 ** Math.floor(Math.log2(Math.min(canvas.width, canvas.height) / 12)));
+    // Between 24 and 48 blocks along the shorter side to begin with.
+    size = Math.max(1, 2 ** Math.floor(Math.log2(Math.min(canvas.width, canvas.height) / 24)));
     total = 0;
     for (let s = size; s >= 1; s /= 2) total += blocks(s)[0] * blocks(s)[1];
     left = total;
