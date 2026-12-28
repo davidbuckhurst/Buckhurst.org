@@ -271,22 +271,23 @@
     - {title: Treason’s Harbour, author: Patrick O’Brian, cover: treasons-harbour.webp, drawn: true}
 - id: postmodern
   title: Postmodern
+  books:
+    - {title: The Magus, author: John Fowles, year: 1965, cover: the-magus.webp, drawn: true}
+    - {title: Generation X, author: Douglas Coupland, year: 1991, cover: generation-x.webp, drawn: true}
+    - {title: Catch-22, author: Joseph Heller, year: 1961, cover: catch-22.webp, drawn: true}
   more:
     - {title: American Psycho, author: Bret Easton Ellis, cover: american-psycho.webp, drawn: true}
-    - {title: Catch-22, author: Joseph Heller, cover: catch-22.webp, drawn: true}
     - {title: Cat’s Cradle, author: Kurt Vonnegut, cover: cats-cradle.webp, drawn: true}
     - {title: Cobralingus, author: Jeff Noon, cover: cobralingus.webp, drawn: true}
     - {title: The Crying of Lot 49, author: Thomas Pynchon, cover: the-crying-of-lot-49.webp, drawn: true}
     - {title: The Dice Man, author: Luke Rhinehart, cover: the-dice-man.webp, drawn: true}
     - {title: Fight Club, author: Chuck Palahniuk, cover: fight-club.webp, drawn: true}
     - {title: The French Lieutenant’s Woman, author: John Fowles, cover: the-french-lieutenants-woman.webp, drawn: true}
-    - {title: Generation X, author: Douglas Coupland, cover: generation-x.webp, drawn: true}
     - {title: Glamorama, author: Bret Easton Ellis, cover: glamorama.webp, drawn: true}
     - {title: In the Lake of the Woods, author: Tim O’Brien, cover: in-the-lake-of-the-woods.webp, drawn: true}
     - {title: Lanark, author: Alasdair Gray, cover: lanark.webp, drawn: true}
     - {title: The Life and Opinions of Tristram Shandy, author: Laurence Sterne, cover: the-life-and-opinions-of-tristram-shandy.webp, drawn: true}
     - {title: A Maggot, author: John Fowles, cover: a-maggot.webp, drawn: true}
-    - {title: The Magus, author: John Fowles, cover: the-magus.webp, drawn: true}
     - {title: Money, author: Martin Amis, cover: money.webp, drawn: true}
     - {title: Time’s Arrow, author: Martin Amis, cover: times-arrow.webp, drawn: true}
     - {title: Underworld, author: Don DeLillo, cover: underworld.webp, drawn: true}
