@@ -346,7 +346,11 @@
 
   // The choices go by the screen's own pixels: a dot for each one, or for a block of them, or
   // four to each, which smooths the edges. Even numbers, so that the middle falls between two.
-  const MOST = 16.7e6;   // as large a picture as phones and tablets can hold
+  // As large a picture as phones and tablets can hold, and as large as computers draw to quickly:
+  // Chrome on a Mac nearly stops somewhere between 33 and 42 million.
+  // An iPad says that it is a Mac, but no Mac has a touch screen.
+  const handheld = matchMedia('(pointer: coarse)').matches || /^Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1;
+  const MOST = handheld ? 16.7e6 : 34e6;
   const dots = times => {
     const k = devicePixelRatio * times;
     return { k, wide: Math.ceil(Math.round(stage.clientWidth * k) / 2) * 2, high: Math.ceil(Math.round(stage.clientHeight * k) / 2) * 2 };
