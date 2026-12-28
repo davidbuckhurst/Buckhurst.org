@@ -196,14 +196,14 @@
   title: Post-Apocalyptic Fiction
   books:
     - {title: Riddley Walker, author: Russell Hoban, year: 1980, cover: riddley-walker.webp, drawn: true}
+    - {title: A Canticle for Leibowitz, author: Walter M. Miller Jr., year: 1959, cover: a-canticle-for-leibowitz.webp, drawn: true}
+    - {title: The Road, author: Cormac McCarthy, year: 2006, cover: the-road.webp, drawn: true}
   more:
-    - {title: A Canticle for Leibowitz, author: Walter M. Miller Jr., cover: a-canticle-for-leibowitz.webp, drawn: true}
     - {title: The Day of the Triffids, author: John Wyndham, cover: the-day-of-the-triffids.webp, drawn: true}
     - {title: Earth Abides, author: George R. Stewart, cover: earth-abides.webp, drawn: true}
     - {title: Fugue for a Darkening Island, author: Christopher Priest, cover: fugue-for-a-darkening-island.webp, drawn: true}
     - {title: Left Behind, author: Tim LaHaye and Jerry B. Jenkins, cover: left-behind.webp, drawn: true}
     - {title: Metronome, author: Tom Watson, cover: metronome.webp, drawn: true}
-    - {title: The Road, author: Cormac McCarthy, cover: the-road.webp, drawn: true}
     - {title: Station Eleven, author: Emily St. John Mandel, cover: station-eleven.webp, drawn: true}
 - id: post-apocalyptic-feminism
   title: Post-Apocalyptic Feminism
