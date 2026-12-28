@@ -1,4 +1,5 @@
-# The Books page: each theme, with its books in order, best first.
+# The Books page: each theme, with its top books in order, best first. The rest
+# go in "more", by title from A to Z, leaving out "The", "A" or "An".
 # "id" is the theme's address, as in /books/#horror. "cover" is a picture in
 # assets/images/books. "drawn" marks a cover made for this site, not the book's own.
 - id: sci-fi
@@ -7,38 +8,179 @@
     - {title: The Forever War, author: Joe Haldeman, year: 1974, cover: the-forever-war.jpg, drawn: true}
     - {title: The Stars My Destination, author: Alfred Bester, year: 1956, cover: the-stars-my-destination.jpg, drawn: true}
     - {title: Dune, author: Frank Herbert, year: 1965, cover: dune.jpg, drawn: true}
+  more:
+    - {title: The Adjacent, author: Christopher Priest}
+    - {title: Axiomatic, author: Greg Egan}
+    - {title: Babel-17, author: Samuel R. Delany}
+    - {title: Beyond the Blue Event Horizon, author: Frederik Pohl}
+    - {title: Brave New World, author: Aldous Huxley}
+    - {title: Burning Chrome, author: William Gibson}
+    - {title: Cat’s Cradle, author: Kurt Vonnegut}
+    - {title: Channel SK1N, author: Jeff Noon}
+    - {title: Childhood’s End, author: Arthur C. Clarke}
+    - {title: The Circle, author: Dave Eggers}
+    - {title: Count Zero, author: William Gibson}
+    - {title: Counter-Clock World, author: Philip K. Dick}
+    - {title: Dark Matter, author: Blake Crouch}
+    - {title: Diaspora, author: Greg Egan}
+    - {title: Distress, author: Greg Egan}
+    - {title: The Dream Archipelago, author: Christopher Priest}
+    - {title: The Evidence, author: Christopher Priest}
+    - {title: Falling Out of Cars, author: Jeff Noon}
+    - {title: The Ferryman, author: Justin Cronin}
+    - {title: Flowers for Algernon, author: Daniel Keyes}
+    - {title: Fremder, author: Russell Hoban}
+    - {title: Gateway, author: Frederik Pohl}
+    - {title: The Gradual, author: Christopher Priest}
+    - {title: Heechee Rendezvous, author: Frederik Pohl}
+    - {title: Heretics of Dune, author: Frank Herbert}
+    - {title: Indoctrinaire, author: Christopher Priest}
+    - {title: The Islanders, author: Christopher Priest}
+    - {title: The Lathe of Heaven, author: Ursula K. Le Guin}
+    - {title: The Man in the High Castle, author: Philip K. Dick}
+    - {title: Mickey7, author: Edward Ashton}
+    - {title: Mona Lisa Overdrive, author: William Gibson}
+    - {title: The Moon Is a Harsh Mistress, author: Robert A. Heinlein}
+    - {title: Needle in the Groove, author: Jeff Noon}
+    - {title: Nineteen Eighty-Four, author: George Orwell}
+    - {title: Permutation City, author: Greg Egan}
+    - {title: Pixel Juice, author: Jeff Noon}
+    - {title: Prey, author: Michael Crichton}
+    - {title: Project Hail Mary, author: Andy Weir}
+    - {title: Quarantine, author: Greg Egan}
+    - {title: Ready Player One, author: Ernest Cline}
+    - {title: Real-Time World +2, author: Christopher Priest}
+    - {title: Rendezvous with Rama, author: Arthur C. Clarke}
+    - {title: Roadside Picnic, author: Arkady and Boris Strugatsky}
+    - {title: Schild’s Ladder, author: Greg Egan}
+    - {title: The Separation, author: Christopher Priest}
+    - {title: The Shrinking Man, author: Richard Matheson}
+    - {title: The Sirens of Titan, author: Kurt Vonnegut}
+    - {title: Snow Crash, author: Neal Stephenson}
+    - {title: Solaris, author: Stanisław Lem}
+    - {title: Stand on Zanzibar, author: John Brunner}
+    - {title: Stranger in a Strange Land, author: Robert A. Heinlein}
+    - {title: Teranesia, author: Greg Egan}
+    - {title: Transition, author: Iain Banks}
+    - {title: Ubik, author: Philip K. Dick}
+    - {title: VALIS, author: Philip K. Dick}
+    - {title: Veniss Underground, author: Jeff VanderMeer}
+    - {title: The War of the Worlds, author: H. G. Wells}
+    - {title: The Windup Girl, author: Paolo Bacigalupi}
 - id: horror
   title: Horror
   books:
     - {title: I Am Legend, author: Richard Matheson, year: 1954, cover: i-am-legend.jpg, drawn: true}
     - {title: Bird Box, author: Josh Malerman, year: 2014, cover: bird-box.jpg, drawn: true}
+  more:
+    - {title: Battle Royale, author: Koushun Takami}
+    - {title: Cabal, author: Clive Barker}
+    - {title: The Cabin at the End of the World, author: Paul Tremblay}
+    - {title: The Call of Cthulhu, author: H. P. Lovecraft}
+    - {title: Diary, author: Chuck Palahniuk}
+    - {title: Earthbound, author: Richard Matheson}
+    - {title: Haunted, author: Chuck Palahniuk}
+    - {title: Hell House, author: Richard Matheson}
+    - {title: The Last House on Needless Street, author: Catriona Ward}
+    - {title: Lullaby, author: Chuck Palahniuk}
+    - {title: Lunar Park, author: Bret Easton Ellis}
+    - {title: Ring, author: Koji Suzuki}
+    - {title: The Ruins, author: Scott Smith}
+    - {title: The Rust Maidens, author: Gwendolyn Kiste}
+    - {title: The Salt Grows Heavy, author: Cassandra Khaw}
+    - {title: Something Wicked This Way Comes, author: Ray Bradbury}
+    - {title: A Stir of Echoes, author: Richard Matheson}
+    - {title: Tender Is the Flesh, author: Agustina Bazterrica}
 - id: fantasy
   title: Fantasy
   books:
     - {title: The Lord of the Rings, author: J. R. R. Tolkien, year: 1954, cover: the-lord-of-the-rings.jpg, drawn: true}
     - {title: American Gods, author: Neil Gaiman, year: 2001, cover: american-gods.jpg, drawn: true}
+  more:
+    - {title: The Amber Spyglass, author: Philip Pullman}
+    - {title: Anansi Boys, author: Neil Gaiman}
+    - {title: Artemis Fowl, author: Eoin Colfer}
+    - {title: The Big Over Easy, author: Jasper Fforde}
+    - {title: City of Saints and Madmen, author: Jeff VanderMeer}
+    - {title: The Collectors, author: Philip Pullman}
+    - {title: The Eyre Affair, author: Jasper Fforde}
+    - {title: Finch, author: Jeff VanderMeer}
+    - {title: The Fourth Bear, author: Jasper Fforde}
+    - {title: Fragile Things, author: Neil Gaiman}
+    - {title: "Guards! Guards!", author: Terry Pratchett}
+    - {title: Harry Potter and the Deathly Hallows, author: J. K. Rowling}
+    - {title: Harry Potter and the Half-Blood Prince, author: J. K. Rowling}
+    - {title: Harry Potter and the Order of the Phoenix, author: J. K. Rowling}
+    - {title: La Belle Sauvage, author: Philip Pullman}
+    - {title: Lost in a Good Book, author: Jasper Fforde}
+    - {title: Lyra’s Oxford, author: Philip Pullman}
+    - {title: Northern Lights, author: Philip Pullman}
+    - {title: Once Upon a Time in the North, author: Philip Pullman}
+    - {title: "Shriek: An Afterword", author: Jeff VanderMeer}
+    - {title: Small Gods, author: Terry Pratchett}
+    - {title: Smoke and Mirrors, author: Neil Gaiman}
+    - {title: Something Rotten, author: Jasper Fforde}
+    - {title: The Song of Achilles, author: Madeline Miller}
+    - {title: The Subtle Knife, author: Philip Pullman}
+    - {title: Twilight, author: Stephenie Meyer}
+    - {title: The Well of Lost Plots, author: Jasper Fforde}
 - id: magical-realism
   title: Magical Realism
   books:
     - {title: Jonathan Strange & Mr Norrell, author: Susanna Clarke, year: 2004, cover: jonathan-strange-and-mr-norrell.jpg, drawn: true}
     - {title: Piranesi, author: Susanna Clarke, year: 2020, cover: piranesi.jpg, drawn: true}
     - {title: The Wind-Up Bird Chronicle, author: Haruki Murakami, year: 1994, cover: the-wind-up-bird-chronicle.jpg, drawn: true}
-    - {title: Perdido Street Station, author: China Miéville, year: 2000, cover: perdido-street-station.jpg, drawn: true}
+  more:
+    - {title: After the Quake, author: Haruki Murakami}
+    - {title: The Alchemist, author: Paulo Coelho}
+    - {title: Dance Dance Dance, author: Haruki Murakami}
+    - {title: Hard-Boiled Wonderland and the End of the World, author: Haruki Murakami}
+    - {title: Kleinzeit, author: Russell Hoban}
+    - {title: Lanark, author: Alasdair Gray}
+    - {title: The Medusa Frequency, author: Russell Hoban}
+    - {title: Midnight’s Children, author: Salman Rushdie}
+    - {title: Mr. Penumbra’s 24-Hour Bookstore, author: Robin Sloan}
+    - {title: Perdido Street Station, author: China Miéville}
+    - {title: Pilgermann, author: Russell Hoban}
+    - {title: The Satanic Verses, author: Salman Rushdie}
+    - {title: "Unlikely Stories, Mostly", author: Alasdair Gray}
 - id: western
   title: Western
   books:
     - {title: Riders of the Purple Sage, author: Zane Grey, year: 1912, cover: riders-of-the-purple-sage.jpg, drawn: true}
     - {title: Lonesome Dove, author: Larry McMurtry, year: 1985, cover: lonesome-dove.jpg, drawn: true}
     - {title: All the Pretty Horses, author: Cormac McCarthy, year: 1992, cover: all-the-pretty-horses.jpg, drawn: true}
+  more:
+    - {title: Blood Meridian, author: Cormac McCarthy}
+    - {title: Cities of the Plain, author: Cormac McCarthy}
+    - {title: The Crossing, author: Cormac McCarthy}
+    - {title: No Country for Old Men, author: Cormac McCarthy}
 - id: existential-horror
   title: Existential Horror
   books:
     - {title: A Short Stay in Hell, author: Steven L. Peck, year: 2009, cover: a-short-stay-in-hell.jpg, drawn: true}
     - {title: Blindsight, author: Peter Watts, year: 2006, cover: blindsight.jpg, drawn: true}
+  more:
+    - {title: Acceptance, author: Jeff VanderMeer}
+    - {title: Annihilation, author: Jeff VanderMeer}
+    - {title: Ascension, author: Nicholas Binge}
+    - {title: Authority, author: Jeff VanderMeer}
+    - {title: The Book of Skulls, author: Robert Silverberg}
+    - {title: The Divine Farce, author: Michael S. A. Graziano}
 - id: post-apocalyptic-fiction
   title: Post-Apocalyptic Fiction
   books:
     - {title: Riddley Walker, author: Russell Hoban, year: 1980, cover: riddley-walker.jpg, drawn: true}
+  more:
+    - {title: A Canticle for Leibowitz, author: Walter M. Miller Jr.}
+    - {title: The Day of the Triffids, author: John Wyndham}
+    - {title: Earth Abides, author: George R. Stewart}
+    - {title: Fugue for a Darkening Island, author: Christopher Priest}
+    - {title: Girlfriend in a Coma, author: Douglas Coupland}
+    - {title: Left Behind, author: Tim LaHaye and Jerry B. Jenkins}
+    - {title: Metronome, author: Tom Watson}
+    - {title: The Road, author: Cormac McCarthy}
+    - {title: Station Eleven, author: Emily St. John Mandel}
 - id: post-apocalyptic-feminism
   title: Post-Apocalyptic Feminism
   books:
@@ -50,9 +192,32 @@
     - {title: Look to Windward, author: Iain M. Banks, year: 2000, cover: look-to-windward.jpg, drawn: true}
     - {title: Hyperion, author: Dan Simmons, year: 1989, cover: hyperion.jpg, drawn: true}
     - {title: Children of Time, author: Adrian Tchaikovsky, year: 2015, cover: children-of-time.jpg, drawn: true}
+  more:
+    - {title: Against a Dark Background, author: Iain M. Banks}
+    - {title: The Algebraist, author: Iain M. Banks}
+    - {title: The Centauri Device, author: M. John Harrison}
+    - {title: Children of Ruin, author: Adrian Tchaikovsky}
+    - {title: The Fall of Hyperion, author: Dan Simmons}
+    - {title: A Fire Upon the Deep, author: Vernor Vinge}
+    - {title: The Hydrogen Sonata, author: Iain M. Banks}
+    - {title: Inversions, author: Iain M. Banks}
+    - {title: Matter, author: Iain M. Banks}
+    - {title: The Mote in God’s Eye, author: Larry Niven and Jerry Pournelle}
+    - {title: The Naked God, author: Peter F. Hamilton}
+    - {title: The Neutronium Alchemist, author: Peter F. Hamilton}
+    - {title: The Reality Dysfunction, author: Peter F. Hamilton}
+    - {title: Ringworld, author: Larry Niven}
+    - {title: Slow Gods, author: Claire North}
+    - {title: Startide Rising, author: David Brin}
+    - {title: Surface Detail, author: Iain M. Banks}
+    - {title: The Uplift War, author: David Brin}
 - id: time-travel
   title: Time Travel
   books:
     - {title: Replay, author: Ken Grimwood, year: 1986, cover: replay.jpg, drawn: true}
     - {title: The First Fifteen Lives of Harry August, author: Claire North, year: 2014, cover: the-first-fifteen-lives-of-harry-august.jpg, drawn: true}
     - {title: How to Live Safely in a Science Fictional Universe, author: Charles Yu, year: 2010, cover: how-to-live-safely-in-a-science-fictional-universe.jpg, drawn: true}
+  more:
+    - {title: Rant, author: Chuck Palahniuk}
+    - {title: This Is How You Lose the Time War, author: Amal El-Mohtar and Max Gladstone}
+    - {title: The Time Machine, author: H. G. Wells}
