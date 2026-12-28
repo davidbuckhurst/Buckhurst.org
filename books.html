@@ -14,11 +14,11 @@ permalink: /books/
 <div>
 {% for t in site.data.books %}<section class="shelf" id="{{ t.id }}"{% unless forloop.first %} hidden{% endunless %}>
 <h2 tabindex="-1">{{ t.title }}</h2>
-<ol>
+{% if t.books %}<ol>
 {% for b in t.books %}<li><img src="{{ '/assets/images/books/' | append: b.cover | relative_url }}" alt="{% if b.drawn %}Illustration for{% else %}Cover of{% endif %} {{ b.title | escape }}" width="600" height="900"{% unless forloop.parentloop.first %} loading="lazy"{% endunless %}><h3>{{ b.title | escape }}</h3><p>{{ b.author }}, {{ b.year }}</p></li>
 {% endfor %}</ol>
-{% if t.more %}<h3 class="also">Also read</h3>
-<ul>
+{% endif %}{% if t.more %}{% if t.books %}<h3 class="also">Also read</h3>
+{% endif %}<ul>
 {% for b in t.more %}<li>{{ b.title | escape }} <span>{{ b.author }}</span></li>
 {% endfor %}</ul>
 {% endif %}</section>

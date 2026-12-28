@@ -1,5 +1,6 @@
 # The Books page: each theme, with its top books in order, best first. The rest
 # go in "more", by title from A to Z, leaving out "The", "A" or "An".
+# A theme with no top books yet just has "more". A book can be in several themes.
 # "id" is the theme's address, as in /books/#horror. "cover" is a picture in
 # assets/images/books. "drawn" marks a cover made for this site, not the book's own.
 - id: sci-fi
@@ -221,3 +222,81 @@
     - {title: Rant, author: Chuck Palahniuk}
     - {title: This Is How You Lose the Time War, author: Amal El-Mohtar and Max Gladstone}
     - {title: The Time Machine, author: H. G. Wells}
+- id: spy-fiction
+  title: Spy Fiction
+  more:
+    - {title: Call for the Dead, author: John le Carré}
+    - {title: Casino Royale, author: Ian Fleming}
+    - {title: Diamonds Are Forever, author: Ian Fleming}
+    - {title: Dr. No, author: Ian Fleming}
+    - {title: For Your Eyes Only, author: Ian Fleming}
+    - {title: "From Russia, with Love", author: Ian Fleming}
+    - {title: A Gentleman’s Game, author: Greg Rucka}
+    - {title: Goldfinger, author: Ian Fleming}
+    - {title: Live and Let Die, author: Ian Fleming}
+    - {title: The Looking Glass War, author: John le Carré}
+    - {title: Moonraker, author: Ian Fleming}
+    - {title: A Murder of Quality, author: John le Carré}
+    - {title: Private Wars, author: Greg Rucka}
+    - {title: The Quiet American, author: Graham Greene}
+    - {title: A Small Town in Germany, author: John le Carré}
+    - {title: The Spy Who Came in from the Cold, author: John le Carré}
+    - {title: Tinker Tailor Soldier Spy, author: John le Carré}
+- id: postmodern
+  title: Postmodern
+  more:
+    - {title: American Psycho, author: Bret Easton Ellis}
+    - {title: Catch-22, author: Joseph Heller}
+    - {title: Cat’s Cradle, author: Kurt Vonnegut}
+    - {title: Cobralingus, author: Jeff Noon}
+    - {title: The Crying of Lot 49, author: Thomas Pynchon}
+    - {title: The Dice Man, author: Luke Rhinehart}
+    - {title: Fight Club, author: Chuck Palahniuk}
+    - {title: The French Lieutenant’s Woman, author: John Fowles}
+    - {title: Generation X, author: Douglas Coupland}
+    - {title: Glamorama, author: Bret Easton Ellis}
+    - {title: In the Lake of the Woods, author: Tim O’Brien}
+    - {title: Lanark, author: Alasdair Gray}
+    - {title: The Life and Opinions of Tristram Shandy, author: Laurence Sterne}
+    - {title: Lunar Park, author: Bret Easton Ellis}
+    - {title: A Maggot, author: John Fowles}
+    - {title: The Magus, author: John Fowles}
+    - {title: Midnight’s Children, author: Salman Rushdie}
+    - {title: Money, author: Martin Amis}
+    - {title: The Satanic Verses, author: Salman Rushdie}
+    - {title: Time’s Arrow, author: Martin Amis}
+    - {title: Underworld, author: Don DeLillo}
+    - {title: "Unlikely Stories, Mostly", author: Alasdair Gray}
+- id: metaphysical-apocalypse
+  title: Metaphysical Apocalypse
+  more:
+    - {title: Acceptance, author: Jeff VanderMeer}
+    - {title: Annihilation, author: Jeff VanderMeer}
+    - {title: Authority, author: Jeff VanderMeer}
+    - {title: The Cabin at the End of the World, author: Paul Tremblay}
+    - {title: Childhood’s End, author: Arthur C. Clarke}
+    - {title: Distress, author: Greg Egan}
+    - {title: Falling Out of Cars, author: Jeff Noon}
+    - {title: Girlfriend in a Coma, author: Douglas Coupland}
+    - {title: Hard-Boiled Wonderland and the End of the World, author: Haruki Murakami}
+    - {title: The Lathe of Heaven, author: Ursula K. Le Guin}
+    - {title: Permutation City, author: Greg Egan}
+    - {title: Quarantine, author: Greg Egan}
+    - {title: Schild’s Ladder, author: Greg Egan}
+    - {title: Ubik, author: Philip K. Dick}
+- id: naval-fiction
+  title: Naval Fiction
+  more:
+    - {title: Desolation Island, author: Patrick O’Brian}
+    - {title: The Far Side of the World, author: Patrick O’Brian}
+    - {title: The Fortune of War, author: Patrick O’Brian}
+    - {title: HMS Surprise, author: Patrick O’Brian}
+    - {title: The Ionian Mission, author: Patrick O’Brian}
+    - {title: The Letter of Marque, author: Patrick O’Brian}
+    - {title: Master and Commander, author: Patrick O’Brian}
+    - {title: The Mauritius Command, author: Patrick O’Brian}
+    - {title: Mutiny on the Bounty, author: John Boyne}
+    - {title: Post Captain, author: Patrick O’Brian}
+    - {title: The Reverse of the Medal, author: Patrick O’Brian}
+    - {title: The Surgeon’s Mate, author: Patrick O’Brian}
+    - {title: Treason’s Harbour, author: Patrick O’Brian}
