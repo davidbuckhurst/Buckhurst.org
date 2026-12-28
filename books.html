@@ -6,6 +6,7 @@ summary: The best books David Buckhurst has read, by theme.
 permalink: /books/
 ---
 <h1>Books</h1>
+<p class="lead">Every year I pick a theme or genre to help focus my reading selection. This year (2027) is “The Great American Novel”.</p>
 <div class="shelves">
 <nav class="themes" aria-label="Themes">
 {% for t in site.data.books %}<a href="#{{ t.id }}"{% if forloop.first %} aria-current="true"{% endif %}>{{ t.title }}</a>
