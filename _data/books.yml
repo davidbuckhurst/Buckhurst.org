@@ -234,6 +234,10 @@
     - {title: No Country for Old Men, author: Cormac McCarthy, cover: no-country-for-old-men.webp, drawn: true}
 - id: spy-fiction
   title: Spy Fiction
+  books:
+    - {title: Tinker Tailor Soldier Spy, author: John le Carré, year: 1974, cover: tinker-tailor-soldier-spy.webp, drawn: true}
+    - {title: Goldfinger, author: Ian Fleming, year: 1959, cover: goldfinger.webp, drawn: true}
+    - {title: The Quiet American, author: Graham Greene, year: 1955, cover: the-quiet-american.webp, drawn: true}
   more:
     - {title: Call for the Dead, author: John le Carré, cover: call-for-the-dead.webp, drawn: true}
     - {title: Casino Royale, author: Ian Fleming, cover: casino-royale.webp, drawn: true}
@@ -242,16 +246,13 @@
     - {title: For Your Eyes Only, author: Ian Fleming, cover: for-your-eyes-only.webp, drawn: true}
     - {title: "From Russia, with Love", author: Ian Fleming, cover: from-russia-with-love.webp, drawn: true}
     - {title: A Gentleman’s Game, author: Greg Rucka, cover: a-gentlemans-game.webp, drawn: true}
-    - {title: Goldfinger, author: Ian Fleming, cover: goldfinger.webp, drawn: true}
     - {title: Live and Let Die, author: Ian Fleming, cover: live-and-let-die.webp, drawn: true}
     - {title: The Looking Glass War, author: John le Carré, cover: the-looking-glass-war.webp, drawn: true}
     - {title: Moonraker, author: Ian Fleming, cover: moonraker.webp, drawn: true}
     - {title: A Murder of Quality, author: John le Carré, cover: a-murder-of-quality.webp, drawn: true}
     - {title: Private Wars, author: Greg Rucka, cover: private-wars.webp, drawn: true}
-    - {title: The Quiet American, author: Graham Greene, cover: the-quiet-american.webp, drawn: true}
     - {title: A Small Town in Germany, author: John le Carré, cover: a-small-town-in-germany.webp, drawn: true}
     - {title: The Spy Who Came in from the Cold, author: John le Carré, cover: the-spy-who-came-in-from-the-cold.webp, drawn: true}
-    - {title: Tinker Tailor Soldier Spy, author: John le Carré, cover: tinker-tailor-soldier-spy.webp, drawn: true}
 - id: naval-fiction
   title: Naval Fiction
   more:
