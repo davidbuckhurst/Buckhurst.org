@@ -1,0 +1,23 @@
+---
+layout: page
+title: Books
+section: books
+summary: The best books David Buckhurst has read, by theme.
+permalink: /books/
+---
+<h1>Books</h1>
+<div class="shelves">
+<nav class="themes" aria-label="Themes">
+{% for t in site.data.books %}<a href="#{{ t.id }}"{% if forloop.first %} aria-current="true"{% endif %}>{{ t.title }}</a>
+{% endfor %}</nav>
+<div>
+{% for t in site.data.books %}<section class="shelf" id="{{ t.id }}"{% unless forloop.first %} hidden{% endunless %}>
+<h2 tabindex="-1">{{ t.title }}</h2>
+<ol>
+{% for b in t.books %}<li><img src="{{ '/assets/images/books/' | append: b.cover | relative_url }}" alt="{% if b.drawn %}Illustration for{% else %}Cover of{% endif %} {{ b.title | escape }}" width="600" height="900"{% unless forloop.parentloop.first %} loading="lazy"{% endunless %}><h3>{{ b.title | escape }}</h3><p>{{ b.author }}, {{ b.year }}</p></li>
+{% endfor %}</ol>
+</section>
+{% endfor %}</div>
+</div>
+<noscript><style>.shelf[hidden]{display:block}.themes a::before{background:var(--bg)!important}</style></noscript>
+<script src="{{ '/assets/books.js' | relative_url }}"></script>

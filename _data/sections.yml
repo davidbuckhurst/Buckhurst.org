@@ -5,4 +5,5 @@
 - {id: astro, title: Astro, url: /astro/, icon: telescope, image: /assets/images/andromeda.jpg, summary: "My Astrophotography shots."}
 - {id: fractals, title: Fractals, url: /fractals/, icon: mandelbrot, image: /assets/images/mandelbrot.jpg, summary: "Fractals to zoom in to, drawn as you go."}
 - {id: travel, title: Travel, url: /travel/, icon: globe, image: /assets/images/travel.jpg, summary: "Travel diaries and maps."}
+- {id: books, title: Books, url: /books/, icon: book, image: /assets/images/books.jpg, summary: "The best books I have read, by theme."}
 - {id: about, title: About, url: /about/, icon: person, summary: "About me."}

@@ -1,0 +1,50 @@
+# The Books page: each theme, with its books in order, best first.
+# "id" is the theme's address, as in /books/#horror. "cover" is a picture in
+# assets/images/books. "drawn" marks a cover made for this site, not the book's own.
+- id: sci-fi
+  title: Sci-Fi
+  books:
+    - {title: The Forever War, author: Joe Haldeman, year: 1974, cover: the-forever-war.jpg, drawn: true}
+    - {title: The Stars My Destination, author: Alfred Bester, year: 1956, cover: the-stars-my-destination.jpg, drawn: true}
+    - {title: Dune, author: Frank Herbert, year: 1965, cover: dune.jpg, drawn: true}
+- id: horror
+  title: Horror
+  books:
+    - {title: I Am Legend, author: Richard Matheson, year: 1954, cover: i-am-legend.jpg, drawn: true}
+    - {title: Bird Box, author: Josh Malerman, year: 2014, cover: bird-box.jpg, drawn: true}
+- id: fantasy
+  title: Fantasy
+  books:
+    - {title: The Lord of the Rings, author: J. R. R. Tolkien, year: 1954, cover: the-lord-of-the-rings.jpg, drawn: true}
+    - {title: American Gods, author: Neil Gaiman, year: 2001, cover: american-gods.jpg, drawn: true}
+- id: magical-realism
+  title: Magical Realism
+  books:
+    - {title: Jonathan Strange & Mr Norrell, author: Susanna Clarke, year: 2004, cover: jonathan-strange-and-mr-norrell.jpg, drawn: true}
+    - {title: Piranesi, author: Susanna Clarke, year: 2020, cover: piranesi.jpg, drawn: true}
+- id: western
+  title: Western
+  books:
+    - {title: Riders of the Purple Sage, author: Zane Grey, year: 1912, cover: riders-of-the-purple-sage.jpg, drawn: true}
+    - {title: Lonesome Dove, author: Larry McMurtry, year: 1985, cover: lonesome-dove.jpg, drawn: true}
+    - {title: All the Pretty Horses, author: Cormac McCarthy, year: 1992, cover: all-the-pretty-horses.jpg, drawn: true}
+- id: existential-horror
+  title: Existential Horror
+  books:
+    - {title: A Short Stay in Hell, author: Steven L. Peck, year: 2009, cover: a-short-stay-in-hell.jpg, drawn: true}
+    - {title: Blindsight, author: Peter Watts, year: 2006, cover: blindsight.jpg, drawn: true}
+- id: post-apocalyptic-fiction
+  title: Post-Apocalyptic Fiction
+  books:
+    - {title: Riddley Walker, author: Russell Hoban, year: 1980, cover: riddley-walker.jpg, drawn: true}
+- id: post-apocalyptic-feminism
+  title: Post-Apocalyptic Feminism
+  books:
+    - {title: I Who Have Never Known Men, author: Jacqueline Harpman, year: 1995, cover: i-who-have-never-known-men.jpg, drawn: true}
+    - {title: The Wall, author: Marlen Haushofer, year: 1963, cover: the-wall.jpg, drawn: true}
+- id: space-opera
+  title: Space Opera
+  books:
+    - {title: Look to Windward, author: Iain M. Banks, year: 2000, cover: look-to-windward.jpg, drawn: true}
+    - {title: Hyperion, author: Dan Simmons, year: 1989, cover: hyperion.jpg, drawn: true}
+    - {title: Children of Time, author: Adrian Tchaikovsky, year: 2015, cover: children-of-time.jpg, drawn: true}
