@@ -137,9 +137,9 @@
   books:
     - {title: A Short Stay in Hell, author: Steven L. Peck, year: 2009, cover: a-short-stay-in-hell.webp, drawn: true}
     - {title: Blindsight, author: Peter Watts, year: 2006, cover: blindsight.webp, drawn: true}
+    - {title: Annihilation, author: Jeff VanderMeer, year: 2014, cover: annihilation.webp, drawn: true}
   more:
     - {title: Acceptance, author: Jeff VanderMeer, cover: acceptance.webp, drawn: true}
-    - {title: Annihilation, author: Jeff VanderMeer, cover: annihilation.webp, drawn: true}
     - {title: Ascension, author: Nicholas Binge, cover: ascension.webp, drawn: true}
     - {title: Authority, author: Jeff VanderMeer, cover: authority.webp, drawn: true}
     - {title: The Book of Skulls, author: Robert Silverberg, cover: the-book-of-skulls.webp, drawn: true}
