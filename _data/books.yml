@@ -22,6 +22,8 @@
   books:
     - {title: Jonathan Strange & Mr Norrell, author: Susanna Clarke, year: 2004, cover: jonathan-strange-and-mr-norrell.jpg, drawn: true}
     - {title: Piranesi, author: Susanna Clarke, year: 2020, cover: piranesi.jpg, drawn: true}
+    - {title: The Wind-Up Bird Chronicle, author: Haruki Murakami, year: 1994, cover: the-wind-up-bird-chronicle.jpg, drawn: true}
+    - {title: Perdido Street Station, author: China Miéville, year: 2000, cover: perdido-street-station.jpg, drawn: true}
 - id: western
   title: Western
   books:
@@ -48,3 +50,9 @@
     - {title: Look to Windward, author: Iain M. Banks, year: 2000, cover: look-to-windward.jpg, drawn: true}
     - {title: Hyperion, author: Dan Simmons, year: 1989, cover: hyperion.jpg, drawn: true}
     - {title: Children of Time, author: Adrian Tchaikovsky, year: 2015, cover: children-of-time.jpg, drawn: true}
+- id: time-travel
+  title: Time Travel
+  books:
+    - {title: Replay, author: Ken Grimwood, year: 1986, cover: replay.jpg, drawn: true}
+    - {title: The First Fifteen Lives of Harry August, author: Claire North, year: 2014, cover: the-first-fifteen-lives-of-harry-august.jpg, drawn: true}
+    - {title: How to Live Safely in a Science Fictional Universe, author: Charles Yu, year: 2010, cover: how-to-live-safely-in-a-science-fictional-universe.jpg, drawn: true}
