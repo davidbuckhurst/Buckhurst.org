@@ -299,17 +299,38 @@
     e.preventDefault();
   });
 
-  // The resolution is the shorter side of the picture. The longer one follows the space on the page.
+  // The choices go by the screen's own pixels: a dot for each one, or for a block of them, or
+  // four to each, which smooths the edges. Even numbers, so that the middle falls between two.
+  const MOST = 16.7e6;   // as large a picture as phones and tablets can hold
+  const dots = times => {
+    const k = devicePixelRatio * times;
+    return { k, wide: Math.ceil(Math.round(stage.clientWidth * k) / 2) * 2, high: Math.ceil(Math.round(stage.clientHeight * k) / 2) * 2 };
+  };
+  const label = () => {
+    for (const option of choice.options) {
+      const { wide, high } = dots(option.value), count = wide * high;
+      const text = `${option.dataset.name}: ${count.toLocaleString('en-GB', { notation: 'compact', compactDisplay: 'long', maximumSignificantDigits: 2 })}`;
+      if (option.text !== text) option.text = text;
+      option.hidden = option.disabled = option.value > 1 && count > MOST;
+      if (option.disabled && option.selected) choice.value = 1;
+    }
+  };
   const fit = () => {
-    const w = stage.clientWidth, h = stage.clientHeight;
-    if (!w || !h) return;
-    const k = choice.value / Math.min(w, h), wide = Math.round(w * k / 2) * 2, high = Math.round(h * k / 2) * 2;
+    if (!stage.clientWidth || !stage.clientHeight) return;
+    label();
+    const { k, wide, high } = dots(choice.value);
+    // Each dot exactly over its pixels, even where rounding up made the picture a little too large.
+    canvas.style.width = `${wide / k}px`;
+    canvas.style.height = `${high / k}px`;
     if (wide === canvas.width && high === canvas.height) return;
     keep();
     canvas.width = wide;
     canvas.height = high;
     show(view, true);
   };
+  // Moving to another screen can change its pixels without changing the size of the window.
+  const watch = () => matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener('change', () => { fit(); watch(); }, { once: true });
+  watch();
   choice.addEventListener('change', fit);
 
   // The place in the address, if there is one.

@@ -7,12 +7,12 @@ layout: page
 <div class="stage"><canvas tabindex="0" role="img" aria-label="{{ page.title | escape }} fractal. Arrow keys move, plus and minus zoom, 0 starts again."></canvas></div>
 <div class="dials">
 <div class="zooms"><button type="button" data-zoom="out" aria-label="Zoom out" disabled>−</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="all" disabled>Start again</button></div>
-<label>Resolution <select>
-<option value="360">360p</option>
-<option value="720">720p</option>
-<option value="1080" selected>1080p</option>
-<option value="1440">1440p</option>
-<option value="2160">4K</option>
+<label>Pixels <select>
+{%- comment -%} "value" is how many dots to draw for each of the screen's own, across and down. fractal.js adds how many that makes. {%- endcomment -%}
+<option value="0.25" data-name="Low">Low</option>
+<option value="0.5" data-name="Medium">Medium</option>
+<option value="1" data-name="Full" selected>Full</option>
+<option value="2" data-name="Extra">Extra</option>
 </select></label>
 <p class="reading"></p>
 <p class="hint"><span>Click or scroll to zoom in, and drag to move.</span><span>Tap or pinch to zoom in, and drag to move.</span></p>
