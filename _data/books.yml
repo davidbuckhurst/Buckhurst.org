@@ -214,14 +214,15 @@
     - {title: The Wall, author: Marlen Haushofer, year: 1963, cover: the-wall.webp, drawn: true}
 - id: metaphysical-apocalypse
   title: Metaphysical Apocalypse
+  books:
+    - {title: Quarantine, author: Greg Egan, year: 1992, cover: quarantine.webp, drawn: true}
+    - {title: The Lathe of Heaven, author: Ursula K. Le Guin, year: 1971, cover: the-lathe-of-heaven.webp, drawn: true}
+    - {title: Hard-Boiled Wonderland and the End of the World, author: Haruki Murakami, year: 1985, cover: hard-boiled-wonderland-and-the-end-of-the-world.webp, drawn: true}
   more:
     - {title: Distress, author: Greg Egan, cover: distress.webp, drawn: true}
     - {title: Falling Out of Cars, author: Jeff Noon, cover: falling-out-of-cars.webp, drawn: true}
     - {title: Girlfriend in a Coma, author: Douglas Coupland, cover: girlfriend-in-a-coma.webp, drawn: true}
-    - {title: Hard-Boiled Wonderland and the End of the World, author: Haruki Murakami, cover: hard-boiled-wonderland-and-the-end-of-the-world.webp, drawn: true}
-    - {title: The Lathe of Heaven, author: Ursula K. Le Guin, cover: the-lathe-of-heaven.webp, drawn: true}
     - {title: Permutation City, author: Greg Egan, cover: permutation-city.webp, drawn: true}
-    - {title: Quarantine, author: Greg Egan, cover: quarantine.webp, drawn: true}
     - {title: Schild’s Ladder, author: Greg Egan, cover: schilds-ladder.webp, drawn: true}
 - id: western
   title: Western
