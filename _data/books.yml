@@ -24,13 +24,16 @@
     - {title: Prey, author: Michael Crichton, cover: prey.webp, drawn: true}
     - {title: The Shrinking Man, author: Richard Matheson, cover: the-shrinking-man.webp, drawn: true}
     - {title: The Sirens of Titan, author: Kurt Vonnegut, cover: the-sirens-of-titan.webp, drawn: true}
-    - {title: Stand on Zanzibar, author: John Brunner, cover: stand-on-zanzibar.webp, drawn: true}
     - {title: Stranger in a Strange Land, author: Robert A. Heinlein, cover: stranger-in-a-strange-land.webp, drawn: true}
     - {title: Teranesia, author: Greg Egan, cover: teranesia.webp, drawn: true}
     - {title: Transition, author: Iain Banks, cover: transition.webp, drawn: true}
     - {title: Veniss Underground, author: Jeff VanderMeer, cover: veniss-underground.webp, drawn: true}
 - id: cyberpunk
   title: Cyberpunk
+  books:
+    - {title: Neuromancer, author: William Gibson, year: 1984, cover: neuromancer.webp, drawn: true}
+    - {title: Stand on Zanzibar, author: John Brunner, year: 1968, cover: stand-on-zanzibar.webp, drawn: true}
+    - {title: The Windup Girl, author: Paolo Bacigalupi, year: 2009, cover: the-windup-girl.webp, drawn: true}
   more:
     - {title: Burning Chrome, author: William Gibson, cover: burning-chrome.webp, drawn: true}
     - {title: Channel SK1N, author: Jeff Noon, cover: channel-sk1n.webp, drawn: true}
@@ -40,7 +43,6 @@
     - {title: Pixel Juice, author: Jeff Noon, cover: pixel-juice.webp, drawn: true}
     - {title: Ready Player One, author: Ernest Cline, cover: ready-player-one.webp, drawn: true}
     - {title: Snow Crash, author: Neal Stephenson, cover: snow-crash.webp, drawn: true}
-    - {title: The Windup Girl, author: Paolo Bacigalupi, cover: the-windup-girl.webp, drawn: true}
 - id: first-contact
   title: First Contact
   books:
