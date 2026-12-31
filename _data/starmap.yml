@@ -63,6 +63,16 @@
   shape: [2800, 1480]
   alt: A small glowing pink cloud with a bright middle, in a dark sky.
   sky: {ra: 83.89, dec: -5.33, size: 650%, pos: 51% 57%}
+- id: pleiades
+  title: Pleiades
+  catalogue: "M45, Melotte 22"
+  distance: "440 light-years away"
+  summary: "The Seven Sisters, a cluster of young blue stars in Taurus. The haze is dust catching their light."
+  image: /assets/images/starmap/pleiades.jpg
+  full: /assets/images/starmap/pleiades-full.jpg
+  shape: [2800, 1578]
+  alt: A cluster of bright blue-white stars wrapped in soft blue haze, in a field of fainter stars.
+  sky: {ra: 56.75, dec: 24.12, size: 220%, pos: 54% 24%}
 - id: cigar
   title: Cigar Galaxy
   catalogue: "M82, NGC 3034"
