@@ -1,2 +1,2 @@
 {% assign k = b.cover | remove: '.webp' %}{% assign a = site.data.books_about[k] %}{% if a %}{% unless first %},
-{% endunless %}{% assign first = false %}{{ b.cover | jsonify }}: {"title": {{ b.title | jsonify }}, "author": {{ b.author | jsonify }}, "year": {{ b.year | jsonify }}, "theme": {{ t.title | jsonify }}, "id": {{ t.id | jsonify }}, "about": {{ a | jsonify }}}{% endif %}
+{% endunless %}{% assign first = false %}{{ b.cover | jsonify }}: {"title": {{ b.title | jsonify }}, "author": {{ b.author | jsonify }}, "year": {{ b.year | jsonify }}, "theme": {{ t.title | jsonify }}, "id": {{ t.id | jsonify }}, "about": {"quote": {{ a.quote | jsonify }}, "article": {{ a.article | jsonify }}, "summary": {{ a.summary | jsonify }}}}{% endif %}

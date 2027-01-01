@@ -380,7 +380,7 @@ h1.books-top{font-size:clamp(30px,4vw,48px)}.lead.books-top{font-size:clamp(16px
 .about img{display:block;width:100%;height:auto;aspect-ratio:2/3;max-height:none;margin:0;border-radius:3px}
 .about h2{margin:0 36px 4px 0;font-size:clamp(24px,3vw,32px);font-weight:200;line-height:1.15}
 .about .by,.about .credit{margin:0;font-size:14px;line-height:1.4;color:var(--m-text)}
-.about blockquote{margin:24px 0 0;padding:0;border:0;font-size:clamp(20px,2.2vw,25px);font-weight:200;font-style:normal;line-height:1.4}
+.about blockquote{margin:24px 0 0;padding:0;border:0;font-size:clamp(20px,2.2vw,25px);font-weight:200;font-style:normal;line-height:1.4;white-space:pre-line}
 .about .summary{margin:24px 0 0;padding:20px 0 0;border-top:1px solid var(--faint)}
 .about .text{margin:0 0 10px;font-size:16px;line-height:1.55}
 .about .credit a{color:inherit}

@@ -49,7 +49,7 @@
     book.scrollIntoView({ block: 'center' });
   };
 
-  // Some books open a panel over the page, with a quote and what Wikipedia says about
+  // Most books open a panel over the page, with a quote and what Wikipedia says about
   // them. The words come in one file, asked for when they are likely to be wanted.
   const about = document.querySelector('.about'), part = s => about.querySelector(s);
   let words, cover;
@@ -67,12 +67,13 @@
     part('img').src = about.dataset.covers + name;
     part('h2').textContent = book.title;
     part('.by').textContent = book.year ? `${book.author}, ${book.year}` : book.author;
-    part('blockquote').textContent = quote ? `“${quote}”` : '';
+    // A / in a quote marks a new line of verse or a new speaker.
+    part('blockquote').textContent = quote ? `“${quote.replaceAll(' / ', '\n')}”` : '';
     part('blockquote').hidden = !quote;
     part('.summary').hidden = !summary;
     part('.text').textContent = summary || '';
-    part('.article').textContent = article ? decodeURI(article).replaceAll('_', ' ') : '';
-    part('.article').href = 'https://en.wikipedia.org/wiki/' + article;
+    part('.article').textContent = article ? decodeURIComponent(article).replaceAll('_', ' ') : '';
+    part('.article').href = 'https://en.wikipedia.org/wiki/' + encodeURIComponent(article);
     const more = part('.more');
     more.hidden = !book.id || location.hash === '#' + book.id;
     more.hash = book.id || 'all';
