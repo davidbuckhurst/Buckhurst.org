@@ -50,7 +50,6 @@ permalink: /books/
 <div>
 <section class="shelf" id="future">
 <h2 class="sr" tabindex="-1">All Future Themes</h2>
-<p class="to-read">Ideas for the years to come. A dashed outline means I haven’t read it yet.</p>
 <div class="every unread">
 {% for t in site.data.books_future %}{% for b in t.more %}{% include book-link.html %}{% endfor %}{% endfor %}</div>
 {% include shuffle.html %}</section>
