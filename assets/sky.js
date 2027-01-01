@@ -2,10 +2,9 @@
 // world, as it is now, or as it will be at ten tonight if it is daytime. Their
 // place is only guessed from their time zone; nothing is asked for or sent.
 {
-  const nav = document.getElementById('map');
+  const nav = document.getElementById('sky');
   const canvas = document.createElement('canvas');
   canvas.className = 'sky';
-  canvas.setAttribute('aria-hidden', 'true');
   nav.prepend(canvas);
 
   // Stars down to magnitude 4.7, brightest first, from d3-celestial's catalogue

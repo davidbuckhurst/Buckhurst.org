@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Kalam&family=Patrick+Hand&family=Outfit:wght@300&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ '/assets/menu.css' | relative_url }}">
+{% include fade.html %}
 <link rel="stylesheet" href="{{ '/new-zealand/new-zealand.css' | relative_url }}">
 {% include counter.html %}</head>
 {% assign days = site.pages | where: "layout", "new-zealand" | where_exp: "p", "p.posted" | sort: "posted" %}
@@ -75,6 +76,6 @@
 {% unless forloop.last %}<a class="next" href="{{ days[forloop.index].url | relative_url }}"><small>Next</small>{{ days[forloop.index].title }}</a>{% endunless %}{% endif %}{% endfor %}
 </nav>
 {% endif %}{% unless page.cover %}<script src="{{ '/new-zealand/photos.js' | relative_url }}"></script>
-{% endunless %}{% include rights.html year="2007-01-01" by="Nicola and David" %}<script src="{{ '/assets/back.js' | relative_url }}"></script>
+{% endunless %}{% include rights.html year="2007-01-01" by="Nicola and David" %}<script src="{{ '/assets/menu.js' | relative_url }}"></script>
 </body>
 </html>

@@ -23,7 +23,7 @@ David Buckhurst's homepage. GitHub Pages builds it with Jekyll from `main`: push
 - **Visitor counter:** GoatCounter, at https://buckhurst.goatcounter.com. The script is in `_includes/counter.html`; Northwich, Painted and Breach Terminal have their own copy in their `index.html`. It sets no cookies and skips local previews.
 - **Greys:** the first line of `assets/site.css`.
 
-The front page shows up to six items in each section. The section pages list everything.
+The front page is a larger version of the menu on the other pages, with each section's symbol from `_data/icons.yml`. Both come from `_data/sections.yml`.
 
 ## Previewing locally
 
