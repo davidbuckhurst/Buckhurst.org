@@ -8,7 +8,7 @@ permalink: /books/
 <h1>Books</h1>
 <p class="lead">Every year I pick a theme or genre to help focus my reading selection. This year (2027) is “The Great American Novel”.</p>
 {% assign themes = site.data.books | where_exp: "t", "t.unread != true" %}{% assign lists = site.data.books | where: "unread", true %}<div class="reading">
-<nav class="themes years" aria-label="Reading">
+<nav class="bookmarks" aria-label="Reading">
 <a href="#all" aria-current="true">Previous Years</a>
 {% for t in lists %}<a href="#{{ t.id }}">{{ t.year }}</a>
 {% endfor %}<a href="#future">Future Themes</a>

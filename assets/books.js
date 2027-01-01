@@ -5,7 +5,7 @@
   const books = document.querySelector('.reading');
   // Each choice at the top has its own group of themes, and opens the first of them.
   // A group with no themes to choose between is a single list, which its choice opens.
-  const choices = [...books.querySelectorAll('.years a')];
+  const choices = [...books.querySelectorAll('.bookmarks a')];
   const groups = [...books.querySelectorAll('.group')].map((group, i) => {
     const themes = [...group.querySelectorAll('.themes a')];
     return { group, choice: choices[i], links: themes.length ? themes : [choices[i]] };
