@@ -1691,7 +1691,7 @@ diary:
   article: Diary_(novel)
   summary: "Diary is a 2003 novel by Chuck Palahniuk. … Its protagonist is Misty Wilmot, a once-promising young artist who works as a waitress in a hotel. Her husband, a contractor, is in a coma after a suicide attempt. According to the description on the back of Diary, Misty “soon finds herself a pawn in a larger conspiracy that threatens to cost hundreds of lives.” … The audio version of Diary is narrated by actress Martha Plimpton."
 haunted:
-  quote: "Some stories, Mr.Whitter would say, you tell them and you use them up. Other stories, they use you up."
+  quote: "Some stories, Mr. Whitter would say, you tell them and you use them up. Other stories, they use you up."
   checked: https://en.wikiquote.org/wiki/Chuck_Palahniuk
   article: Haunted_(Palahniuk_novel)
   summary: "Haunted is a 2005 novel by Chuck Palahniuk. … Each of the book’s chapters contains three sections: a story chapter, which acts as a framing device for the otherwise unconnected short stories; a poem about a particular writer on the tour, its author being unspecified; and the short story written by that writer."
@@ -2296,6 +2296,297 @@ stonemouth:
 the-quarry:
   article: The_Quarry_(Banks_novel)
   summary: "The Quarry is Iain Banks’s final novel, published posthumously in late June 2013. The novel deals with an autistic youth, Kit, and his father, Guy, a misanthrope dying of cancer."
+night-train:
+  article: Night_Train_(novel)
+  summary: "Night Train (1997) is a comedic parody of American detective novels by the author Martin Amis, named after the song “Night Train”, which features twice in the novel. … This book is told from the perspective of Detective Mike Hoolihan, a female detective who is charged with the task of finding the motivation for Jennifer Rockwell’s suicide (she shot herself in the head three times, supposedly). Jennifer, a beautiful astrophysicist with a seemingly perfect life, seems to have had no reason to kill herself."
+other-people:
+  article: Other_People_(novel)
+  summary: "Other People: A Mystery Story is a novel by British writer Martin Amis, published in 1981. … Mary, an amnesiac young woman, wakes in a hospital and cannot remember who she is, what has happened to her, or even simple things such as how to blow her nose or what clouds are. She leaves the hospital and takes the name “Mary Lamb” after overhearing a nursery rhyme."
+raw-spirit:
+  article: Raw_Spirit
+  summary: "Raw Spirit: In Search of the Perfect Dram is a nonfiction book by Iain Banks, first published in 2003. … The book is about whisky, or finding the perfect dram while travelling in Scotland. Other recurring themes in the book are George W. Bush, the 2003 invasion of Iraq, and Banks’ love for motor vehicles."
+the-roads-to-sata:
+  article: The_Roads_to_Sata
+  summary: "The Roads to Sata, written in 1985 by Alan Booth, tells the story of his journey in 1977, on foot, from Cape Sōya in Hokkaidō, the northernmost point of Japan, to Sata, the southernmost point of the main islands of Japan."
+the-sheltering-sky:
+  quote: "A black star appears, a point of darkness in the night sky’s clarity. Point of darkness and gateway to repose. Reach out, pierce the fine fabric of the sheltering sky, take repose."
+  checked: https://en.wikiquote.org/wiki/Paul_Bowles
+  article: The_Sheltering_Sky
+  summary: "The Sheltering Sky is a 1949 novel of alienation and existential despair by American writer and composer Paul Bowles. … The story centers on Port Moresby and his wife Kit, a married couple originally from New York who travel to the North African desert accompanied by their friend Tunner. The journey, initially an attempt by Port and Kit to resolve their marital difficulties, is quickly fraught by the travelers’ ignorance of the dangers that surround them."
+the-boy-in-the-striped-pyjamas:
+  quote: "Of course all this happened a long time ago and nothing like that could ever happen again. Not in this day and age."
+  checked: https://www.litcharts.com/lit/the-boy-in-the-striped-pajamas/quotes
+  article: The_Boy_in_the_Striped_Pyjamas
+  summary: "The Boy in the Striped Pyjamas is a 2006 historical fiction novel by Irish novelist John Boyne. The plot concerns a German boy named Bruno whose father is the commandant of the Auschwitz concentration camp and Bruno’s friendship with a Jewish detainee named Shmuel."
+the-da-vinci-code:
+  quote: "In my experience, men go to far greater lengths to avoid what they fear than to obtain what they desire."
+  checked: https://en.wikiquote.org/wiki/The_Da_Vinci_Code
+  article: The_Da_Vinci_Code
+  summary: "The Da Vinci Code is a 2003 mystery thriller novel by Dan Brown. Brown’s second novel to include the character Robert Langdon—the first was his 2000 novel Angels & Demons—The Da Vinci Code follows symbologist Langdon and cryptologist Sophie Neveu after a murder in the Louvre Museum in Paris entangles them in a dispute between the Priory of Sion and Opus Dei over the possibility of Jesus and Mary Magdalene having had a child together."
+post-office:
+  quote: "Courage comes from the belly—all else is desperation."
+  checked: https://www.supersummary.com/post-office/important-quotes
+  article: Post_Office_(novel)
+  summary: "Post Office is the first novel written by American writer Charles Bukowski, published in 1971. … In Los Angeles, California, down-and-out barfly Henry Chinaski becomes a substitute mail carrier; he quits for a while and lives on his winnings at the race track, then becomes a mail clerk. Chinaski drifts from place to place, surviving through booze and women, with his biting sense of humor and a cynical view of the world."
+factotum:
+  quote: "When I went to the Yellow Cab Company I passed the Cancer Building and I remembered that there were worse things than looking for a job you didn’t want."
+  checked: https://en.wikiquote.org/wiki/Charles_Bukowski
+  article: Factotum_(novel)
+  summary: "Factotum (1975) is a picaresque novel by American author Charles Bukowski. … Set in the 1940s, the plot follows Henry Chinaski, Bukowski’s perpetually unemployed, alcoholic alter ego, who has been rejected from the World War II draft and makes his way from one menial job to the next (hence a factotum)."
+women:
+  article: Women_(Bukowski_novel)
+  summary: "Women is a 1978 novel written by Charles Bukowski, starring his semi-autobiographical character Henry Chinaski. … Women focuses on the many complications Chinaski faced with each new woman he encountered and had sexual relations with."
+ham-on-rye:
+  quote: "The first thing I remember is being under something."
+  checked: https://www.supersummary.com/ham-on-rye/important-quotes
+  article: Ham_on_Rye
+  summary: "Ham on Rye is a 1982 semi-autobiographical novel by American author and poet Charles Bukowski. Written in the first person, the novel follows Henry Chinaski, Bukowski’s thinly veiled alter ego, during his early years. Written in Bukowski’s characteristically straightforward prose, the novel tells of his coming-of-age in Los Angeles during the Great Depression."
+notes-of-a-dirty-old-man:
+  article: Notes_of_a_Dirty_Old_Man
+  summary: "Notes of a Dirty Old Man (1969) is a collection of underground newspaper columns written by Charles Bukowski. … Bukowski uses his own life as the basis for his series of articles, and characteristically leaves nothing out."
+the-outsider:
+  quote: "Besides, you always feel a little guilty."
+  checked: https://www.litcharts.com/lit/the-stranger/quotes
+  article: The_Stranger_(Camus_novel)
+  summary: "The Stranger also published in English as The Outsider, is a 1942 novella written by French author Albert Camus. The first of Camus’s novels to be published, the story follows Meursault, an indifferent man in French Algeria, who, weeks after his mother’s funeral, kills an unnamed Arab man in Algiers. The story is divided into two parts, presenting Meursault’s first-person narrative before and after the killing."
+the-murder-of-roger-ackroyd:
+  quote: "Mrs. Ferrars died on the night of the 16th–17th September—a Thursday. I was sent for at eight o’clock on the morning of Friday the 17th. There was nothing to be done."
+  checked: https://www.gutenberg.org/ebooks/69087
+  article: The_Murder_of_Roger_Ackroyd
+  summary: "The Murder of Roger Ackroyd is a mystery novel by the British writer Agatha Christie, her third to feature Hercule Poirot as the lead detective. … Dr James Sheppard, the story’s narrator, lives with his unmarried sister, Caroline, in the English country village of King’s Abbot. Telling the story in his own words, Dr Sheppard recounts being called to certify the death of a wealthy widow, Mrs Ferrars, who has committed suicide a year after her abusive husband’s demise."
+the-contortionists-handbook:
+  article: The_Contortionist's_Handbook
+  summary: "The Contortionist’s Handbook is the debut novel by American novelist Craig Clevenger. … John Dolan Vincent is a talented young forger with a proclivity for mathematics and drug addiction. In the face of his impending institutionalization, he continually reinvents himself to escape the legal and mental health authorities and to save himself from a life of incarceration. But running turns out to be costly."
+hey-nostradamus:
+  article: Hey_Nostradamus!
+  summary: "Hey Nostradamus! is a novel by Douglas Coupland centred on a fictional 1988 school shooting in suburban Vancouver, British Columbia and its aftermath. … The novel follows the stories of victims of a fictional school shooting in North Vancouver in 1988."
+quarantine-jim-crace:
+  article: Quarantine_(Crace_novel)
+  summary: "Quarantine is a novel by Jim Crace."
+state-of-fear:
+  article: State_of_Fear
+  summary: "State of Fear is a 2004 techno-thriller novel by Michael Crichton, his fourteenth under his own name and twenty-fourth overall, in which eco-terrorists plot mass murder to publicize the danger of global warming. … Peter Evans is a lawyer for a millionaire philanthropist, George Morton. Evans’ main duties are managing the legal affairs surrounding Morton’s contributions to an environmentalist organization, the National Environmental Resource Fund (NERF) (modeled after the Natural Resources Defense Council)."
+the-count-of-monte-cristo:
+  quote: "There is neither happiness nor misery in the world; there is only the comparison of one state with another, nothing more."
+  checked: https://www.gutenberg.org/ebooks/1184
+  article: The_Count_of_Monte_Cristo
+  summary: "The Count of Monte Cristo (Le Comte de Monte-Cristo) is an adventure novel by the French writer Alexandre Dumas. … Shortly before Napoleon’s escape from his exile on Elba in 1815, Edmond Dantès, the young first mate of the merchant ship Pharaon, honours his dying captain’s last wish: to retrieve a letter from Elba, to be conveyed to the Bonapartist Noirtier in Paris."
+the-rules-of-attraction:
+  article: The_Rules_of_Attraction
+  summary: "The Rules of Attraction is a satirical black comedy novel by Bret Easton Ellis published in 1987. The novel follows a handful of rowdy and often promiscuous, spoiled bohemian students at a liberal arts college in 1980s New Hampshire, including three who develop a love triangle. The novel is written in first person narrative, and the story is told from the points of view of various characters."
+the-informers:
+  article: The_Informers
+  summary: "The Informers is a collection of short stories, linked by the same continuity, written by American author Bret Easton Ellis."
+imperial-bedrooms:
+  article: Imperial_Bedrooms
+  summary: "Imperial Bedrooms is a novel by American author Bret Easton Ellis. … The action of the novel takes place twenty-five years after Less than Zero."
+birdsong:
+  quote: "There would be some decorum in their dying beneath the country they had fought so long to protect."
+  checked: https://en.wikiquote.org/wiki/Sebastian_Faulks
+  article: Birdsong_(novel)
+  summary: "Birdsong is a 1993 war novel and family saga by the English author Sebastian Faulks. … The plot follows two main characters living at different times: the first is Stephen Wraysford, a British soldier on the front line in Amiens during the First World War, and the second is his granddaughter, Elizabeth Benson, whose 1970s plotline follows her attempts to recover an understanding of Stephen’s experience of the war."
+the-sportswriter:
+  quote: "Sometimes we do not really become adults until we suffer a good whacking loss, and our lives in a sense catch up with us and wash over us like a wave and everything goes."
+  checked: https://en.wikiquote.org/wiki/Richard_Ford
+  article: The_Sportswriter
+  summary: "The Sportswriter is a 1986 novel by Richard Ford, and the first of five books of fiction to feature the protagonist Frank Bascombe."
+independence-day:
+  article: Independence_Day_(Ford_novel)
+  summary: "Independence Day is a 1995 novel by American writer Richard Ford and the sequel to Ford’s 1986 novel The Sportswriter. … The novel follows Frank Bascombe, a New Jersey real estate agent (and ex-sportswriter), through the titular holiday weekend as he visits his ex-wife, his troubled son, his current lover, the tenants of one of his properties and some clients of his who have been having trouble finding the perfect house."
+the-lay-of-the-land:
+  article: The_Lay_of_the_Land
+  summary: "The Lay of the Land is a 2006 novel by American author Richard Ford. … Each of these books follows a portion of the life of Frank Bascombe, a real estate agent."
+the-ebony-tower:
+  article: The_Ebony_Tower
+  summary: "The Ebony Tower (1974) by John Fowles is a collection of five novellas and short stories with interlacing themes: The Ebony Tower, Eliduc, Poor Koko, The Enigma and The Cloud. … Henry Breasley is an elderly painter whose secluded retirement is invaded by a brash young artist commissioned to write a biographical study of the great man. Breasley shares his home with two young English girls, both former art students, Diana and Anne."
+the-prophet:
+  quote: "Your children are not your children. / They are the sons and daughters of Life’s longing for itself."
+  checked: https://www.gutenberg.org/ebooks/58585
+  article: The_Prophet_(book)
+  summary: "The Prophet is a book of 26 prose poetry fables written in English by the Lebanese-American poet and writer Kahlil Gibran. … The prophet Almustafa, having lived in the city of Orphalese for 12 years, finally sees the ship that will carry him home arrive in the harbour. The people of Orphalese, seeing that the prophet is about to leave, call to Almustafa, begging him to stay, and follow him to the great square before the temple."
+the-curious-incident-of-the-dog-in-the-night-time:
+  quote: "I see everything."
+  checked: https://www.litcharts.com/lit/the-curious-incident-of-the-dog-in-the-night-time/quotes
+  article: The_Curious_Incident_of_the_Dog_in_the_Night-Time
+  summary: "The Curious Incident of the Dog in the Night-Time is a 2003 mystery novel by English writer Mark Haddon. … The novel is narrated in first-person by Christopher John Francis Boone, a 15-year-old boy who is described as “a mathematician with some behavioural difficulties” living in Swindon, Wiltshire."
+the-old-man-and-the-sea:
+  quote: "A man can be destroyed but not defeated."
+  checked: https://www.litcharts.com/lit/the-old-man-and-the-sea/quotes
+  article: The_Old_Man_and_the_Sea
+  summary: "The Old Man and the Sea is a 1952 novella by the American author Ernest Hemingway. … It tells the story of Santiago, an aging fisherman, and his long struggle to catch a giant marlin."
+the-first-forty-nine-stories:
+  article: The_Fifth_Column_and_the_First_Forty-Nine_Stories
+  summary: "The Fifth Column and the First Forty-Nine Stories is an anthology of writings by Ernest Hemingway published by Scribner’s on October 14, 1938."
+fiesta-the-sun-also-rises:
+  quote: "Robert Cohn was once middleweight boxing champion of Princeton. Do not think that I am very much impressed by that as a boxing title, but it meant a lot to Cohn."
+  checked: https://www.gutenberg.org/ebooks/67138
+  article: The_Sun_Also_Rises
+  summary: "The Sun Also Rises is the first novel by the American writer Ernest Hemingway, following his debut short story collection In Our Time (1925). … On the surface, the novel is a love story between the protagonist Jake Robert Barnes—a man whose war wound has made him unable to have sex—and the promiscuous divorcée Lady Brett Ashley."
+for-whom-the-bell-tolls:
+  quote: "If we win here we will win everywhere. The world is a fine place and worth the fighting for and I hate very much to leave it."
+  checked: https://en.wikiquote.org/wiki/Ernest_Hemingway
+  article: For_Whom_the_Bell_Tolls
+  summary: "For Whom the Bell Tolls is a novel by Ernest Hemingway published in 1940. It tells the story of Robert Jordan, a young American volunteer attached to a Republican guerrilla unit during the Spanish Civil War. As a demolitions expert, he is assigned to blow up a bridge during the Segovia Offensive."
+to-have-and-have-not:
+  article: To_Have_and_Have_Not
+  summary: "To Have and Have Not is a novel by Ernest Hemingway published in 1937 by Charles Scribner’s Sons. The book follows Harry Morgan, a fishing boat captain out of Key West, Florida. To Have and Have Not was Hemingway’s fourth novel, and second set in the United States, after The Torrents of Spring."
+the-kite-runner:
+  quote: "That was a long time ago, but it’s wrong what they say about the past, I’ve learned, about how you can bury it. Because the past claws its way out. Looking back now, I realize I have been peeking into that deserted alley for the last twenty-six years."
+  checked: https://en.wikiquote.org/wiki/Khaled_Hosseini
+  article: The_Kite_Runner
+  summary: "The Kite Runner is the debut novel of Afghan-American author Khaled Hosseini. Published in 2003 by Riverhead Books, it tells the story of Amir, a young Afghan boy from Wazir Akbar Khan, Kabul. The story is set against a backdrop of tumultuous events, beginning with the collapse of Afghanistan’s monarchy and the Afghan conflict that sparked shortly thereafter, with a particular focus on the Soviet–Afghan War and the exodus of Afghan refugees, as well as the rise of the Taliban regime."
+dubliners:
+  quote: "His soul swooned slowly as he heard the snow falling faintly through the universe and faintly falling, like the descent of their last end, upon all the living and the dead."
+  checked: https://www.gutenberg.org/ebooks/2814
+  article: Dubliners
+  summary: "Dubliners is a collection of fifteen short stories by James Joyce, written from 1904 to 1907. … The first three stories in the collection are narrated by young boy protagonists; the subsequent stories are written in the third person and deal with the lives and concerns of progressively older people, in line with Joyce’s division of the collection into “childhood, adolescence, maturity, and public life”."
+small-things-like-these:
+  quote: "All thinking does is bring you down."
+  checked: https://www.litcharts.com/lit/small-things-like-these/quotes
+  article: Small_Things_like_These
+  summary: "Small Things like These is a historical fiction novella by Claire Keegan, published on 21 October 2021 by Faber and Faber. … Bill Furlong is a coal and fuel merchant in New Ross, Ireland, in December 1985. When he was born, his mother was an unmarried teenager, ostracised by her family but permitted to continue working respectably as a maid by her kind-hearted employer, Mrs. Wilson. Now a hardworking family man, Bill prepares for the approaching Christmas with his wife and five daughters."
+the-girl-with-the-dragon-tattoo:
+  quote: "This is how it is to be a criminal, he thought. On the other side of the microphone."
+  checked: https://www.supersummary.com/the-girl-with-the-dragon-tattoo/important-quotes
+  article: The_Girl_with_the_Dragon_Tattoo
+  summary: "The Girl with the Dragon Tattoo is a psychological thriller novel by Swedish author Stieg Larsson. … Middle-aged journalist Mikael Blomkvist, who publishes the magazine Millennium in Stockholm, has lost a libel case involving damaging allegations about billionaire Swedish industrialist Hans-Erik Wennerström, and is sentenced to three months in prison. Facing jail time and professional disgrace, Blomkvist steps down from his position on the magazine’s board of directors, despite strong objections from Erika Berger, Blomkvist’s longtime friend, occasional lover, and business partner."
+to-kill-a-mockingbird:
+  quote: "It was times like these when I thought my father, who hated guns and had never been to any wars, was the bravest man who ever lived."
+  checked: https://en.wikiquote.org/wiki/Harper_Lee
+  article: To_Kill_a_Mockingbird
+  summary: "To Kill a Mockingbird is a 1960 Southern Gothic novel by American author Harper Lee. … The story, told by Jean Louise “Scout” Finch, takes place during three years (1933–1935) of the Great Depression in the fictional town of Maycomb, Alabama, the seat of Maycomb County. Scout, who is six years old at the beginning of the book, lives with her older brother Jeremy, nicknamed Jem, and their widowed father Atticus, a middle-aged lawyer."
+a-drink-before-the-war:
+  quote: "I’m a detective, but nuns could stonewall Sam Spade into an asylum."
+  checked: https://en.wikiquote.org/wiki/Dennis_Lehane
+  article: A_Drink_Before_the_War
+  summary: "A Drink Before the War is a crime novel by American writer Dennis Lehane, published in 1994. … Boston private detectives Patrick Kenzie and Angela Gennaro are hired by Massachusetts State Senate President Sterling Mulkern, State Representative Jim Vurnan, and State Senator Brian Paulson to recover stolen documents from Paulson’s former cleaning lady, Jenna Angeline. Tracking Angeline to her sister Simone’s house outside Boston, they learn that the documents are in a safe deposit box at a nearby bank."
+darkly-dreaming-dexter:
+  quote: "Another beautiful Miami day. Mutilated corpses with a chance of afternoon showers. I got dressed and went to work."
+  checked: https://en.wikiquote.org/wiki/Jeff_Lindsay_(writer)
+  article: Darkly_Dreaming_Dexter
+  summary: "Darkly Dreaming Dexter is a 2004 novel by Jeff Lindsay, the first in his crime/thriller series about American forensic analyst/serial killer Dexter Morgan. … Dexter Morgan works for the MPD as a forensic blood spatter analyst. In his spare time, he is a vigilante serial killer who targets murderers, rapists, child molesters, and other undesirables he believes the legal system has failed to stop."
+the-secret-diary-of-laura-palmer:
+  article: The_Secret_Diary_of_Laura_Palmer
+  summary: "The Secret Diary of Laura Palmer is a 1990 spin-off epistolary novel from the television series Twin Peaks by Jennifer Lynch. … The book begins on Laura’s 12th birthday in 1984, and steadily matures in writing style and vocabulary. It recounts standard teenage concerns of her first period, her first kiss, and her relationship with her parents, alongside experiences of sexual abuse, promiscuity, cocaine addiction, and her obsession with death."
+the-naked-and-the-dead:
+  quote: "The natural role of twentieth-century man is anxiety."
+  checked: https://en.wikiquote.org/wiki/Norman_Mailer
+  article: The_Naked_and_the_Dead
+  summary: "The Naked and the Dead is a novel written by Norman Mailer. … It depicts the experiences of a platoon during World War II, based partially on Mailer’s experiences as a cook with the 112th Cavalry Regiment during the Philippines Campaign in World War II."
+child-of-god:
+  quote: "It’s like a lot of things, said the smith. Do the least part of it wrong and ye’d just as well to do it all wrong."
+  checked: https://en.wikiquote.org/wiki/Cormac_McCarthy
+  article: Child_of_God
+  summary: "Child of God (1973) is the third novel by American author Cormac McCarthy. … Set in mountainous Sevier County, Tennessee, in the 1960s, Child of God tells the story of Lester Ballard, a dispossessed, violent man whom the narrator describes as “a child of God much like yourself perhaps”. Ballard is violently evicted from his home, which is sold at auction to another Sevier County resident, John Greer."
+the-orchard-keeper:
+  article: The_Orchard_Keeper
+  summary: "The Orchard Keeper is the first novel by the American novelist Cormac McCarthy. … The Orchard Keeper is set during the inter-war period in and around the hamlet of Red Branch, a small, isolated mountain community in Tennessee. The story revolves around three characters: Uncle Arthur Ownby, an isolated woodsman, who lives beside a rotting apple orchard; John Wesley Rattner, a young mountain boy; and Marion Sylder, an outlaw and bootlegger."
+outer-dark:
+  quote: "Hard people makes hard times."
+  checked: https://www.supersummary.com/outer-dark/important-quotes
+  article: Outer_Dark
+  summary: "Outer Dark is the second novel by American writer Cormac McCarthy, published in 1968. … The novel tells of a woman named Rinthy who bears her brother’s baby. The brother, Culla, leaves the nameless infant in the woods to die, but tells his sister that the newborn died of natural causes and had to be buried. Rinthy discovers this lie and sets out to find the baby for herself."
+the-sunset-limited:
+  article: The_Sunset_Limited_(play)
+  summary: "The Sunset Limited is a play by American writer Cormac McCarthy. … The play involves only two nameless characters, designated “White” (originally played by Austin Pendleton) and “Black” (originally played by Freeman Coffey), their respective skin colors. Offstage, just before the play begins, Black saves White from throwing himself in front of a train. The title, The Sunset Limited, is derived from the name of a passenger train that travels from New Orleans to Los Angeles."
+bright-lights-big-city:
+  quote: "You are not the kind of guy who would be at a place like this at this time of the morning."
+  checked: https://www.supersummary.com/bright-lights-big-city/important-quotes
+  article: Bright_Lights,_Big_City_(novel)
+  summary: "Bright Lights, Big City is a novel by American author Jay McInerney, published by Vintage Books on August 12, 1984. … The story’s protagonist is a 24-year-old writer who works as a fact-checker for a highbrow magazine for which he had once hoped to write. By night, he is a cocaine-using party-goer seeking to lose himself in the hedonism of the 1980s yuppie party scene, often going to a nightclub called Heartbreak."
+story-of-my-life:
+  article: Story_of_My_Life_(novel)
+  summary: "Story of My Life is a novel by American writer Jay McInerney, published in 1988 by Atlantic Monthly Press. … The novel is narrated in the first-person from the point of view of Alison Poole, “an ostensibly jaded, cocaine-addled, sexually voracious 20-year-old.” Alison is originally from Virginia and lives in Manhattan, where she is involved in several sexual relationships and is aspiring to become an actress. She falls in love with bond trader and Shakespeare expert Dean, but soon they betray each other."
+brightness-falls:
+  article: Brightness_Falls
+  summary: "Brightness Falls is a 1992 novel written by Jay McInerney. His fourth novel, it tells of a couple named Russell and Corrine Calloway who meet in college. Their story continues in McInerney’s 2006 novel The Good Life, which follows them into middle age. The book central characters are the fictitious editor Russell Calloway and his wife Corrine, who works as a stockbroker."
+ascent:
+  article: Ascent_(novel)
+  summary: "Ascent is a 2007 secret history novel by British writer Jed Mercurio. It follows the career of Yevgeni Yeremin, an orphan of Stalingrad, from his days as a MiG-15 pilot in the Korean War to his later years as a cosmonaut."
+norwegian-wood:
+  quote: "Only the dead stay seventeen forever."
+  checked: https://www.litcharts.com/lit/norwegian-wood/quotes
+  article: Norwegian_Wood_(novel)
+  summary: "Norwegian Wood is a 1987 novel by Japanese author Haruki Murakami. … This novel is set in late-1960s Tokyo during a period when Japanese students, like those of many other nations, were protesting against the established order."
+the-eliza-stories:
+  quote: "I should call myself many-sided, and in many respects unlike ordinary men. Take, for instance, the question of taste. Some people would hardly think it worth while to mention a little thing like taste; but I do."
+  checked: https://www.gutenberg.org/ebooks/23783
+invisible-monsters:
+  quote: "Besides, it happens fast for some people and slow for some, accidents or gravity, but we all end up mutilated."
+  checked: https://en.wikiquote.org/wiki/Invisible_Monsters
+  article: Invisible_Monsters
+  summary: "Invisible Monsters is a satirical novel by American writer Chuck Palahniuk, published in 1999. … The narrator of the story, Shannon McFarland, is a disfigured former model who goes by multiple pseudonyms, notably Daisy St. Patience and Bubba Joan—identities given to her by Brandy Alexander. The novel opens in medias res on the wedding day of Evie Cottrell, whose house is burning to the ground. Brandy, who has been shot by Evie, asks the narrator to tell her life story."
+fugitives-and-refugees:
+  article: Fugitives_and_Refugees
+  summary: "Fugitives and Refugees: A Walk in Portland, Oregon is a travelogue by novelist Chuck Palahniuk."
+non-fiction:
+  article: "Stranger_than_Fiction:_True_Stories"
+  summary: "Stranger Than Fiction: True Stories (published in the United Kingdom & Australia as Non-Fiction) is a non-fiction book by Chuck Palahniuk, published in 2004."
+snuff:
+  article: Snuff_(Palahniuk_novel)
+  summary: "Snuff is a satirical novel by Chuck Palahniuk that was released on May 20, 2008. … Snuff follows three men who are waiting to immortalize themselves into pornography history as they wait to bed Cassie Wright, a former porn queen who has fallen into harder times. Each chapter follows a different guy (Mr. 600, Mr. 72, and Mr. 137), as well as Sheila, the female wrangler who dictates who is the next to be filmed with Cassie Wright."
+the-good-man-jesus-and-the-scoundrel-christ:
+  article: The_Good_Man_Jesus_and_the_Scoundrel_Christ
+  summary: "The Good Man Jesus and the Scoundrel Christ is a novel by Philip Pullman."
+holes:
+  article: Holes_(novel)
+  summary: "Holes is a 1998 middle grade novel written by Louis Sachar and first published by Farrar, Straus and Giroux. The book centers on Stanley Yelnats IV, a young boy who is sent to Camp Green Lake, a correctional boot camp in a desert in Texas, after being wrongfully convicted of theft. The plot explores the history of the area and how the actions of several characters in the past have affected Stanley’s life in the present."
+dissolution:
+  article: Dissolution_(Sansom_novel)
+  summary: "Dissolution (2003) is a historical mystery novel by British author C. J. Sansom."
+last-exit-to-brooklyn:
+  article: Last_Exit_to_Brooklyn
+  summary: "Last Exit to Brooklyn is a 1964 novel by American author Hubert Selby Jr. The novel takes a harsh, uncompromising look at lower class Brooklyn in the 1950s written in spare, stripped-down prose. … The stories are set almost entirely in what is now considered the Sunset Park section of Brooklyn; the location is widely misreported as Red Hook, where one story is set and parts of the 1989 movie were filmed."
+the-laughing-policeman:
+  article: The_Laughing_Policeman_(novel)
+  summary: "The Laughing Policeman is a mystery novel by the Swedish writing duo Maj Sjöwall and Per Wahlöö, originally published in Sweden in 1968 as Den skrattande polisen and translated into English in 1970."
+the-bad-beginning:
+  quote: "If you are interested in stories with happy endings, you would be better off reading some other book."
+  checked: https://www.supersummary.com/the-bad-beginning/important-quotes
+  article: The_Bad_Beginning
+  summary: "Book the First: The Bad Beginning is the first novel of the children’s novel series A Series of Unfortunate Events by Lemony Snicket. The novel tells the story of three children, Violet, Klaus, and Sunny Baudelaire, who become orphans following a house fire in which their parents perished, and are sent to live with Count Olaf, who attempts to steal their inheritance."
+the-reptile-room:
+  article: The_Reptile_Room
+  summary: "Book the Second: The Reptile Room is the second book in the children’s series A Series of Unfortunate Events, written by Daniel Handler under the pseudonym Lemony Snicket. The book tells the story of the Baudelaire orphans, as they are sent to live with a distant relative named Montgomery Montgomery."
+the-wide-window:
+  article: The_Wide_Window
+  summary: "Book the Third: The Wide Window is the third novel of the children’s book series A Series of Unfortunate Events by Lemony Snicket. … Mr. Poe puts the Baudelaire orphans, Klaus Baudelaire, Sunny Baudelaire and Violet Baudelaire under the care of Aunt Josephine, who lives in a house atop a hill overlooking Lake Lachrymose, a lake so large that hurricanes have occurred in that area. Aunt Josephine is afraid of everything from cooking food (as the stove might explode) to her welcome mat."
+the-miserable-mill:
+  article: The_Miserable_Mill
+  summary: "Book the Fourth: The Miserable Mill is the fourth novel of the children’s novel series A Series of Unfortunate Events by Lemony Snicket. … Violet, Klaus and Sunny Baudelaire are traveling on a train heading for Paltryville, the location of the children’s new home, the Lucky Smells Lumbermill."
+cannery-row:
+  quote: "Cannery Row in Monterey in California is a poem, a stink, a grating noise, a quality of light, a tone, a habit, a nostalgia, a dream."
+  checked: https://en.wikiquote.org/wiki/John_Steinbeck
+  article: Cannery_Row_(novel)
+  summary: "Cannery Row is a novel by American author John Steinbeck, published in 1945. It is set during the Great Depression in Monterey, California, on a street lined with sardine canneries that is known as Cannery Row. The story revolves around the people living there: Lee Chong, the local grocer; Doc, a marine biologist; and Mack, the leader of a group of derelict people."
+the-grapes-of-wrath:
+  quote: "If you’re in trouble or hurt or need—go to poor people. They’re the only ones that’ll help—the only ones."
+  checked: https://en.wikiquote.org/wiki/The_Grapes_of_Wrath
+  article: The_Grapes_of_Wrath
+  summary: "The Grapes of Wrath is an American realist novel written by John Steinbeck and published in 1939. … Set during the Great Depression, the novel focuses on the Joads, a poor family of tenant farmers driven from their Oklahoma home by drought, economic hardship, agricultural industry changes, and bank foreclosures forcing tenant farmers out of work."
+of-mice-and-men:
+  quote: "Ain’t many guys travel around together. I don’t know why. Maybe ever’body in the whole damn world is scared of each other."
+  checked: https://en.wikiquote.org/wiki/John_Steinbeck
+  article: Of_Mice_and_Men
+  summary: "Of Mice and Men is a 1937 novella written by American author John Steinbeck. It describes the experiences of George Milton and Lennie Small, two displaced migrant ranch workers, as they move from place to place in California, searching for jobs during the Great Depression."
+the-pearl:
+  quote: "Luck, you see, brings bitter friends."
+  checked: https://en.wikiquote.org/wiki/John_Steinbeck
+  article: The_Pearl_(novella)
+  summary: "The Pearl is a piece of literature by the American author John Steinbeck. … The story follows a pearl diver, Kino, and explores man’s purpose as well as greed, defiance of societal norms, and evil."
+sweet-thursday:
+  quote: "It is a common experience that a problem difficult at night is resolved in the morning after the committee of sleep has worked on it."
+  checked: https://en.wikiquote.org/wiki/John_Steinbeck
+  article: Sweet_Thursday_(novel)
+  summary: "Sweet Thursday is a 1954 novel by John Steinbeck. … Doc returns to a failed Western Biological Laboratories and a changed Cannery Row after serving in the army during World War II. Mack and the Boys are still living in the Palace Flophouse, but Lee Chong has sold his general store to Joseph and Mary Rivas."
+fear-and-loathing-in-las-vegas:
+  quote: "Journalism is not a profession or a trade."
+  checked: https://www.litcharts.com/lit/fear-and-loathing-in-las-vegas/quotes
+  article: Fear_and_Loathing_in_Las_Vegas
+  summary: "Fear and Loathing in Las Vegas: A Savage Journey to the Heart of the American Dream is a 1971 novel in the gonzo journalism style by Hunter S. Thompson. … The story follows its protagonist, Raoul Duke, and his attorney, Doctor Gonzo, as they descend on Las Vegas to chase the American Dream through a drug-induced haze, all the while ruminating on the failure of the 1960s countercultural movement."
+look-whos-back:
+  article: Look_Who's_Back
+  summary: "Look Who’s Back is a German satirical novel about Adolf Hitler by Timur Vermes, published in 2012. … In 2011, Adolf Hitler wakes up in a vacant lot in Berlin which appears to be the location of the garden outside the bunker where his body was burnt, with no knowledge of anything that happened following his death in 1945."
 alas-babylon:
   quote: "Censorship and thought control can exist only in secrecy and darkness."
   checked: https://www.supersummary.com/alas-babylon/important-quotes
