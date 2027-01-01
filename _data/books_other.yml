@@ -25,6 +25,7 @@
 - {title: God Emperor of Dune, author: Frank Herbert, cover: god-emperor-of-dune.webp, drawn: true}
 - {title: Heretics of Dune, author: Frank Herbert, cover: heretics-of-dune.webp, drawn: true}
 - {title: Mickey7, author: Edward Ashton, cover: mickey7.webp, drawn: true}
+- {title: Animal Farm, author: George Orwell, cover: animal-farm.webp, drawn: true}
 - {title: Nineteen Eighty-Four, author: George Orwell, cover: nineteen-eighty-four.webp, drawn: true}
 - {title: The Andromeda Strain, author: Michael Crichton, cover: the-andromeda-strain.webp, drawn: true}
 - {title: The Terminal Man, author: Michael Crichton, cover: the-terminal-man.webp, drawn: true}
@@ -40,6 +41,7 @@
 - {title: Timeline, author: Michael Crichton, cover: timeline.webp, drawn: true}
 - {title: Prey, author: Michael Crichton, cover: prey.webp, drawn: true}
 - {title: The Shrinking Man, author: Richard Matheson, cover: the-shrinking-man.webp, drawn: true}
+- {title: Slaughterhouse-Five, author: Kurt Vonnegut, cover: slaughterhouse-five.webp, drawn: true}
 - {title: The Sirens of Titan, author: Kurt Vonnegut, cover: the-sirens-of-titan.webp, drawn: true}
 - {title: Teranesia, author: Greg Egan, cover: teranesia.webp, drawn: true}
 - {title: Burning Chrome, author: William Gibson, cover: burning-chrome.webp, drawn: true}
@@ -56,7 +58,27 @@
 - {title: Childhood’s End, author: Arthur C. Clarke, cover: childhoods-end.webp, drawn: true}
 - {title: Heechee Rendezvous, author: Frederik Pohl, cover: heechee-rendezvous.webp, drawn: true}
 - {title: Rendezvous with Rama, author: Arthur C. Clarke, cover: rendezvous-with-rama.webp, drawn: true}
+- {title: The Wasp Factory, author: Iain Banks, cover: the-wasp-factory.webp, drawn: true}
+- {title: Walking on Glass, author: Iain Banks, cover: walking-on-glass.webp, drawn: true}
+- {title: The Bridge, author: Iain Banks, cover: the-bridge.webp, drawn: true}
+- {title: Espedair Street, author: Iain Banks, cover: espedair-street.webp, drawn: true}
+- {title: Canal Dreams, author: Iain Banks, cover: canal-dreams.webp, drawn: true}
+- {title: The Crow Road, author: Iain Banks, cover: the-crow-road.webp, drawn: true}
+- {title: Complicity, author: Iain Banks, cover: complicity.webp, drawn: true}
+- {title: Whit, author: Iain Banks, cover: whit.webp, drawn: true}
+- {title: A Song of Stone, author: Iain Banks, cover: a-song-of-stone.webp, drawn: true}
+- {title: The Business, author: Iain Banks, cover: the-business.webp, drawn: true}
+- {title: Dead Air, author: Iain Banks, cover: dead-air.webp, drawn: true}
+- {title: The Steep Approach to Garbadale, author: Iain Banks, cover: the-steep-approach-to-garbadale.webp, drawn: true}
+- {title: Stonemouth, author: Iain Banks, cover: stonemouth.webp, drawn: true}
+- {title: The Quarry, author: Iain Banks, cover: the-quarry.webp, drawn: true}
+- {title: Consider Phlebas, author: Iain M. Banks, cover: consider-phlebas.webp, drawn: true}
+- {title: The Player of Games, author: Iain M. Banks, cover: the-player-of-games.webp, drawn: true}
+- {title: Use of Weapons, author: Iain M. Banks, cover: use-of-weapons.webp, drawn: true}
+- {title: The State of the Art, author: Iain M. Banks, cover: the-state-of-the-art.webp, drawn: true}
 - {title: Against a Dark Background, author: Iain M. Banks, cover: against-a-dark-background.webp, drawn: true}
+- {title: Feersum Endjinn, author: Iain M. Banks, cover: feersum-endjinn.webp, drawn: true}
+- {title: Excession, author: Iain M. Banks, cover: excession.webp, drawn: true}
 - {title: The Algebraist, author: Iain M. Banks, cover: the-algebraist.webp, drawn: true}
 - {title: Children of Ruin, author: Adrian Tchaikovsky, cover: children-of-ruin.webp, drawn: true}
 - {title: The Fall of Hyperion, author: Dan Simmons, cover: the-fall-of-hyperion.webp, drawn: true}
@@ -67,7 +89,10 @@
 - {title: The Neutronium Alchemist, author: Peter F. Hamilton, cover: the-neutronium-alchemist.webp, drawn: true}
 - {title: The Reality Dysfunction, author: Peter F. Hamilton, cover: the-reality-dysfunction.webp, drawn: true}
 - {title: Surface Detail, author: Iain M. Banks, cover: surface-detail.webp, drawn: true}
+- {title: Sundiver, author: David Brin, cover: sundiver.webp, drawn: true}
 - {title: The Uplift War, author: David Brin, cover: the-uplift-war.webp, drawn: true}
+- {title: Choke, author: Chuck Palahniuk, cover: choke.webp, drawn: true}
+- {title: Survivor, author: Chuck Palahniuk, cover: survivor.webp, drawn: true}
 - {title: Rant, author: Chuck Palahniuk, cover: rant.webp, drawn: true}
 - {title: Counter-Clock World, author: Philip K. Dick, cover: counter-clock-world.webp, drawn: true}
 - {title: Dark Matter, author: Blake Crouch, cover: dark-matter.webp, drawn: true}
@@ -115,6 +140,7 @@
 - {title: Moving Pictures, author: Terry Pratchett, cover: moving-pictures.webp, drawn: true}
 - {title: Reaper Man, author: Terry Pratchett, cover: reaper-man.webp, drawn: true}
 - {title: "Guards! Guards!", author: Terry Pratchett, cover: guards-guards.webp, drawn: true}
+- {title: The Hobbit, author: J. R. R. Tolkien, cover: the-hobbit.webp, drawn: true}
 - {title: Harry Potter and the Philosopher’s Stone, author: J. K. Rowling, cover: harry-potter-and-the-philosophers-stone.webp, drawn: true}
 - {title: Harry Potter and the Chamber of Secrets, author: J. K. Rowling, cover: harry-potter-and-the-chamber-of-secrets.webp, drawn: true}
 - {title: Harry Potter and the Prisoner of Azkaban, author: J. K. Rowling, cover: harry-potter-and-the-prisoner-of-azkaban.webp, drawn: true}
@@ -146,6 +172,7 @@
 - {title: Left Behind, author: Tim LaHaye and Jerry B. Jenkins, cover: left-behind.webp, drawn: true}
 - {title: Distress, author: Greg Egan, cover: distress.webp, drawn: true}
 - {title: Falling Out of Cars, author: Jeff Noon, cover: falling-out-of-cars.webp, drawn: true}
+- {title: Microserfs, author: Douglas Coupland, cover: microserfs.webp, drawn: true}
 - {title: Girlfriend in a Coma, author: Douglas Coupland, cover: girlfriend-in-a-coma.webp, drawn: true}
 - {title: Cities of the Plain, author: Cormac McCarthy, cover: cities-of-the-plain.webp, drawn: true}
 - {title: The Crossing, author: Cormac McCarthy, cover: the-crossing.webp, drawn: true}
@@ -173,11 +200,13 @@
 - {title: The Reverse of the Medal, author: Patrick O’Brian, cover: the-reverse-of-the-medal.webp, drawn: true}
 - {title: The Surgeon’s Mate, author: Patrick O’Brian, cover: the-surgeons-mate.webp, drawn: true}
 - {title: Treason’s Harbour, author: Patrick O’Brian, cover: treasons-harbour.webp, drawn: true}
+- {title: Less Than Zero, author: Bret Easton Ellis, cover: less-than-zero.webp, drawn: true}
 - {title: American Psycho, author: Bret Easton Ellis, cover: american-psycho.webp, drawn: true}
 - {title: Cat’s Cradle, author: Kurt Vonnegut, cover: cats-cradle.webp, drawn: true}
 - {title: Cobralingus, author: Jeff Noon, cover: cobralingus.webp, drawn: true}
 - {title: The Crying of Lot 49, author: Thomas Pynchon, cover: the-crying-of-lot-49.webp, drawn: true}
 - {title: The Dice Man, author: Luke Rhinehart, cover: the-dice-man.webp, drawn: true}
+- {title: The Collector, author: John Fowles, cover: the-collector.webp, drawn: true}
 - {title: The French Lieutenant’s Woman, author: John Fowles, cover: the-french-lieutenants-woman.webp, drawn: true}
 - {title: Glamorama, author: Bret Easton Ellis, cover: glamorama.webp, drawn: true}
 - {title: In the Lake of the Woods, author: Tim O’Brien, cover: in-the-lake-of-the-woods.webp, drawn: true}
