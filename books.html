@@ -14,7 +14,7 @@ permalink: /books/
 {% endfor %}</nav>
 <div>
 <section class="shelf" id="all">
-<h2 tabindex="-1">All Books</h2>
+<h2 class="sr" tabindex="-1">All Books</h2>
 <div class="every">
 {% for t in site.data.books %}{% for b in t.books %}{% include book-link.html %}{% endfor %}{% for b in t.more %}{% include book-link.html %}{% endfor %}{% endfor %}</div>
 </section>
@@ -23,7 +23,7 @@ permalink: /books/
 {% if t.books %}<ol>
 {% for b in t.books %}<li data-book="{{ b.cover }}"><img src="{{ '/assets/images/books/' | append: b.cover | relative_url }}" alt="{% if b.drawn %}Illustration for{% else %}Cover of{% endif %} {{ b.title | escape }}" width="600" height="900" loading="lazy"><h3>{{ b.title | escape }}</h3><p>{{ b.author }}, {{ b.year }}</p></li>
 {% endfor %}</ol>
-{% endif %}{% if t.more %}{% if t.books %}<h3 class="also">Also consider</h3>
+{% endif %}{% if t.more %}{% if t.books %}<h3 class="also">Other highlights</h3>
 {% endif %}<ul>
 {% for b in t.more %}<li data-book="{{ b.cover }}"><img src="{{ '/assets/images/books/' | append: b.cover | relative_url }}" alt="" width="600" height="900" loading="lazy">{{ b.title | escape }} <span>{{ b.author }}</span></li>
 {% endfor %}</ul>
