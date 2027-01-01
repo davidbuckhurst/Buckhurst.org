@@ -44,4 +44,4 @@
 /* The copyright line at the foot of every page, and in the corner of the front page. */
 .rights{padding:0 var(--side,max(16px,5vw)) 28px;font-size:13px;line-height:1.4;color:var(--soft,var(--m-text))}
 .map>.rights{position:fixed;left:0;bottom:0;padding:0 16px 12px;font-size:11px;pointer-events:none}
-@media(max-width:760px),(max-height:420px){.map>.rights{position:static;padding:20px 28px 14px}}
+@media(max-height:520px){.map>.rights{position:static;padding:20px 28px 14px}}
