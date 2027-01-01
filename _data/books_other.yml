@@ -26,6 +26,18 @@
 - {title: Heretics of Dune, author: Frank Herbert, cover: heretics-of-dune.webp, drawn: true}
 - {title: Mickey7, author: Edward Ashton, cover: mickey7.webp, drawn: true}
 - {title: Nineteen Eighty-Four, author: George Orwell, cover: nineteen-eighty-four.webp, drawn: true}
+- {title: The Andromeda Strain, author: Michael Crichton, cover: the-andromeda-strain.webp, drawn: true}
+- {title: The Terminal Man, author: Michael Crichton, cover: the-terminal-man.webp, drawn: true}
+- {title: The Great Train Robbery, author: Michael Crichton, cover: the-great-train-robbery.webp, drawn: true}
+- {title: Eaters of the Dead, author: Michael Crichton, cover: eaters-of-the-dead.webp, drawn: true}
+- {title: Congo, author: Michael Crichton, cover: congo.webp, drawn: true}
+- {title: Sphere, author: Michael Crichton, cover: sphere.webp, drawn: true}
+- {title: Jurassic Park, author: Michael Crichton, cover: jurassic-park.webp, drawn: true}
+- {title: Rising Sun, author: Michael Crichton, cover: rising-sun.webp, drawn: true}
+- {title: Disclosure, author: Michael Crichton, cover: disclosure.webp, drawn: true}
+- {title: The Lost World, author: Michael Crichton, cover: the-lost-world.webp, drawn: true}
+- {title: Airframe, author: Michael Crichton, cover: airframe.webp, drawn: true}
+- {title: Timeline, author: Michael Crichton, cover: timeline.webp, drawn: true}
 - {title: Prey, author: Michael Crichton, cover: prey.webp, drawn: true}
 - {title: The Shrinking Man, author: Richard Matheson, cover: the-shrinking-man.webp, drawn: true}
 - {title: The Sirens of Titan, author: Kurt Vonnegut, cover: the-sirens-of-titan.webp, drawn: true}
@@ -103,6 +115,10 @@
 - {title: Moving Pictures, author: Terry Pratchett, cover: moving-pictures.webp, drawn: true}
 - {title: Reaper Man, author: Terry Pratchett, cover: reaper-man.webp, drawn: true}
 - {title: "Guards! Guards!", author: Terry Pratchett, cover: guards-guards.webp, drawn: true}
+- {title: Harry Potter and the Philosopher’s Stone, author: J. K. Rowling, cover: harry-potter-and-the-philosophers-stone.webp, drawn: true}
+- {title: Harry Potter and the Chamber of Secrets, author: J. K. Rowling, cover: harry-potter-and-the-chamber-of-secrets.webp, drawn: true}
+- {title: Harry Potter and the Prisoner of Azkaban, author: J. K. Rowling, cover: harry-potter-and-the-prisoner-of-azkaban.webp, drawn: true}
+- {title: Harry Potter and the Goblet of Fire, author: J. K. Rowling, cover: harry-potter-and-the-goblet-of-fire.webp, drawn: true}
 - {title: Harry Potter and the Deathly Hallows, author: J. K. Rowling, cover: harry-potter-and-the-deathly-hallows.webp, drawn: true}
 - {title: Harry Potter and the Half-Blood Prince, author: J. K. Rowling, cover: harry-potter-and-the-half-blood-prince.webp, drawn: true}
 - {title: Harry Potter and the Order of the Phoenix, author: J. K. Rowling, cover: harry-potter-and-the-order-of-the-phoenix.webp, drawn: true}
