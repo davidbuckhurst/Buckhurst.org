@@ -1,0 +1,17 @@
+# Books that show among all the covers on the Books page but are in no theme. See books.yml.
+- {title: The Hitchhiker’s Guide to the Galaxy, author: Douglas Adams, cover: the-hitchhikers-guide-to-the-galaxy.webp, drawn: true}
+- {title: The Restaurant at the End of the Universe, author: Douglas Adams, cover: the-restaurant-at-the-end-of-the-universe.webp, drawn: true}
+- {title: "Life, the Universe and Everything", author: Douglas Adams, cover: life-the-universe-and-everything.webp, drawn: true}
+- {title: "So Long, and Thanks for All the Fish", author: Douglas Adams, cover: so-long-and-thanks-for-all-the-fish.webp, drawn: true}
+- {title: Mostly Harmless, author: Douglas Adams, cover: mostly-harmless.webp, drawn: true}
+- {title: Dirk Gently’s Holistic Detective Agency, author: Douglas Adams, cover: dirk-gentlys-holistic-detective-agency.webp, drawn: true}
+- {title: The Long Dark Tea-Time of the Soul, author: Douglas Adams, cover: the-long-dark-tea-time-of-the-soul.webp, drawn: true}
+- {title: The Meaning of Liff, author: Douglas Adams and John Lloyd, cover: the-meaning-of-liff.webp, drawn: true}
+- {title: Dracula, author: Bram Stoker, cover: dracula.webp, drawn: true}
+- {title: Interview with the Vampire, author: Anne Rice, cover: interview-with-the-vampire.webp, drawn: true}
+- {title: The Vampire Lestat, author: Anne Rice, cover: the-vampire-lestat.webp, drawn: true}
+- {title: The Queen of the Damned, author: Anne Rice, cover: the-queen-of-the-damned.webp, drawn: true}
+- {title: The Tale of the Body Thief, author: Anne Rice, cover: the-tale-of-the-body-thief.webp, drawn: true}
+- {title: Memnoch the Devil, author: Anne Rice, cover: memnoch-the-devil.webp, drawn: true}
+- {title: The Vampire Armand, author: Anne Rice, cover: the-vampire-armand.webp, drawn: true}
+- {title: Merrick, author: Anne Rice, cover: merrick.webp, drawn: true}

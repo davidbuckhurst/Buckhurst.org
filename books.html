@@ -16,7 +16,7 @@ permalink: /books/
 <section class="shelf" id="all">
 <h2 class="sr" tabindex="-1">All Books</h2>
 <div class="every">
-{% for t in site.data.books %}{% for b in t.books %}{% include book-link.html %}{% endfor %}{% for b in t.more %}{% include book-link.html %}{% endfor %}{% endfor %}</div>
+{% for t in site.data.books %}{% for b in t.books %}{% include book-link.html %}{% endfor %}{% for b in t.more %}{% include book-link.html %}{% endfor %}{% endfor %}{% assign t = nil %}{% for b in site.data.books_other %}{% include book-link.html %}{% endfor %}</div>
 </section>
 {% for t in site.data.books %}<section class="shelf" id="{{ t.id }}" hidden>
 <h2 tabindex="-1">{{ t.title }}</h2>
