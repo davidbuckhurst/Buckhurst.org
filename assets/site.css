@@ -346,6 +346,9 @@ dl{margin:0;font-size:clamp(22px,3.5vw,40px);font-weight:200}dt{font-size:17px;f
 .themes a:not(:last-child)::after{content:"";position:absolute;left:9.5px;top:50%;width:1px;height:100%;background:var(--faint)}
 .themes a:is(:hover,[aria-current]){color:var(--ink)}.themes a:hover::before{box-shadow:inset 0 0 0 2px var(--ink)}
 .themes a[aria-current]::before{background:var(--ink);box-shadow:inset 0 0 0 1px var(--ink),inset 0 0 0 5px var(--bg)}
+/* Above them, the choice between what has been read and this year's list. */
+.reading .years{display:flex;flex-wrap:wrap;gap:0 36px;margin:0 0 32px;font-size:clamp(18px,1.6vw,21px)}.years a::after{display:none}
+.shelves[hidden]{display:none}
 .shelf{margin:0 0 48px}.shelf[hidden]{display:none}
 .shelf h2{margin:0 0 20px;font-size:clamp(24px,3vw,34px);font-weight:200;line-height:1.15;outline:0}
 .shelf ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,260px));gap:32px clamp(20px,3vw,40px);counter-reset:place}
@@ -358,7 +361,6 @@ dl{margin:0;font-size:clamp(22px,3.5vw,40px);font-weight:200}dt{font-size:17px;f
 .every a,.every span{display:block;border-radius:3px;transition:transform .15s}
 .every a:hover{transform:scale(1.06)}
 .every img{margin:0}
-.every .unread{padding:4px}.every .unread img{outline-offset:2px}
 /* Coming from the front page, the covers wait for the page itself, which shuffles them. */
 .sheet .every{visibility:hidden}
 /* Books still to be read. */

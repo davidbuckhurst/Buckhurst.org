@@ -8,7 +8,7 @@
 # A theme with "unread: true" is a reading list for its "year": its books are all in
 # "more", with their own years, and have dashed outlines until they have been read.
 - id: great-american-novel
-  title: The Great American Novel
+  title: Great American Novel
   year: 2027
   unread: true
   more:
