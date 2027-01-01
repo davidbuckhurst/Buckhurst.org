@@ -337,7 +337,9 @@ dl{margin:0;font-size:clamp(22px,3.5vw,40px);font-weight:200}dt{font-size:17px;f
 @media(max-height:480px){.hint{display:none}.stage::before{height:170px}.stage::after{height:130px}}
 @media(max-width:700px){.stage::after{height:290px}.dials{gap:10px 14px}.zooms,.hint{width:100%}}
 
-/* Books: the themes are small circles strung on a line, as for the details of a photo,
+/* Books: a smaller title and introduction than other pages, to bring the covers up. */
+h1.books-top{font-size:clamp(30px,4vw,48px)}.lead.books-top{font-size:clamp(16px,1.5vw,19px);margin-bottom:1.6em}
+/* The themes are small circles strung on a line, as for the details of a photo,
    beside the covers of the chosen one, or above them in two columns on a small screen. */
 .shelves{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:32px clamp(40px,6vw,96px);align-items:start}
 .themes{display:grid}
