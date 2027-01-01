@@ -12,6 +12,7 @@ permalink: /books/
 <a href="#all" aria-current="true">Previous Years</a>
 {% for t in lists %}<a href="#{{ t.id }}">{{ t.year }}</a>
 {% endfor %}<a href="#future">Future Themes</a>
+<a href="#to-read">To Read</a>
 </nav>
 <div class="group shelves">
 <nav class="themes" aria-label="Themes">
@@ -40,7 +41,7 @@ permalink: /books/
 <section class="shelf" id="{{ t.id }}">
 <h2 tabindex="-1">{{ t.title }}</h2>
 <p class="to-read">A dashed outline means I haven’t read it yet.</p>
-{% include unread.html %}</section>
+{% include unread.html more=t.more %}</section>
 </div>
 {% endfor %}<div class="group shelves" hidden>
 <nav class="themes" aria-label="Future Themes">
@@ -55,8 +56,14 @@ permalink: /books/
 {% include shuffle.html %}</section>
 {% for t in site.data.books_future %}<section class="shelf" id="{{ t.id }}" hidden>
 <h2 tabindex="-1">{{ t.title }}</h2>
-{% include unread.html %}</section>
+{% include unread.html more=t.more %}</section>
 {% endfor %}</div>
+</div>
+<div class="group" hidden>
+<section class="shelf" id="to-read">
+<h2 tabindex="-1">To Read</h2>
+<p class="to-read">A dashed outline means I haven’t read it yet.</p>
+{% include unread.html more=site.data.books_to_read %}</section>
 </div>
 </div>
 <dialog class="about" aria-labelledby="about-title" data-src="{{ '/books/about.json' | relative_url }}" data-covers="{{ '/assets/images/books/' | relative_url }}">

@@ -1,0 +1,61 @@
+# Books to read one day, under To Read on the Books page, in order of when they came out.
+# None has been read yet. A book here can be in this year's reading list or a future
+# theme too, with the same cover. Once one is read, take it out and put it in a theme
+# in books.yml or in books_other.yml. "cover" and "drawn" work as in books.yml.
+- {title: Frankenstein, author: Mary Shelley, year: 1818, cover: frankenstein.webp, drawn: true}
+- {title: The Invisible Man, author: H. G. Wells, year: 1897, cover: the-invisible-man.webp, drawn: true}
+- {title: The Metamorphosis, author: Franz Kafka, year: 1915, cover: the-metamorphosis.webp, drawn: true}
+- {title: The Trial, author: Franz Kafka, year: 1925, cover: the-trial.webp, drawn: true}
+- {title: A Farewell to Arms, author: Ernest Hemingway, year: 1929, cover: a-farewell-to-arms.webp, drawn: true}
+- {title: Tortilla Flat, author: John Steinbeck, year: 1935, cover: tortilla-flat.webp, drawn: true}
+- {title: The Plague, author: Albert Camus, year: 1947, cover: the-plague.webp, drawn: true}
+- {title: The Catcher in the Rye, author: J. D. Salinger, year: 1951, cover: the-catcher-in-the-rye.webp, drawn: true}
+- {title: East of Eden, author: John Steinbeck, year: 1952, cover: east-of-eden.webp, drawn: true}
+- {title: Fahrenheit 451, author: Ray Bradbury, year: 1953, cover: fahrenheit-451.webp, drawn: true}
+- {title: Lord of the Flies, author: William Golding, year: 1954, cover: lord-of-the-flies.webp, drawn: true}
+- {title: On the Beach, author: Nevil Shute, year: 1957, cover: on-the-beach.webp, drawn: true}
+- {title: On the Road, author: Jack Kerouac, year: 1957, cover: on-the-road.webp, drawn: true}
+- {title: A Clockwork Orange, author: Anthony Burgess, year: 1962, cover: a-clockwork-orange.webp, drawn: true}
+- {title: One Flew Over the Cuckoo’s Nest, author: Ken Kesey, year: 1962, cover: one-flew-over-the-cuckoos-nest.webp, drawn: true}
+- {title: The Drowned World, author: J. G. Ballard, year: 1962, cover: the-drowned-world.webp, drawn: true}
+- {title: The Left Hand of Darkness, author: Ursula K. Le Guin, year: 1969, cover: the-left-hand-of-darkness.webp, drawn: true}
+- {title: Watership Down, author: Richard Adams, year: 1972, cover: watership-down.webp, drawn: true}
+- {title: The Rachel Papers, author: Martin Amis, year: 1973, cover: the-rachel-papers.webp, drawn: true}
+- {title: High-Rise, author: J. G. Ballard, year: 1975, cover: high-rise.webp, drawn: true}
+- {title: Requiem for a Dream, author: Hubert Selby Jr., year: 1978, cover: requiem-for-a-dream.webp, drawn: true}
+- {title: Suttree, author: Cormac McCarthy, year: 1979, cover: suttree.webp, drawn: true}
+- {title: The Name of the Rose, author: Umberto Eco, year: 1980, cover: the-name-of-the-rose.webp, drawn: true}
+- {title: Ender’s Game, author: Orson Scott Card, year: 1985, cover: enders-game.webp, drawn: true}
+- {title: Perfume, author: Patrick Süskind, year: 1985, cover: perfume.webp, drawn: true}
+- {title: The Handmaid’s Tale, author: Margaret Atwood, year: 1985, cover: the-handmaids-tale.webp, drawn: true}
+- {title: The New York Trilogy, author: Paul Auster, year: 1987, cover: the-new-york-trilogy.webp, drawn: true}
+- {title: The Silence of the Lambs, author: Thomas Harris, year: 1988, cover: the-silence-of-the-lambs.webp, drawn: true}
+- {title: Hollywood, author: Charles Bukowski, year: 1989, cover: hollywood.webp, drawn: true}
+- {title: London Fields, author: Martin Amis, year: 1989, cover: london-fields.webp, drawn: true}
+- {title: The Things They Carried, author: Tim O’Brien, year: 1990, cover: the-things-they-carried.webp, drawn: true}
+- {title: Shampoo Planet, author: Douglas Coupland, year: 1992, cover: shampoo-planet.webp, drawn: true}
+- {title: The Secret History, author: Donna Tartt, year: 1992, cover: the-secret-history.webp, drawn: true}
+- {title: Trainspotting, author: Irvine Welsh, year: 1993, cover: trainspotting.webp, drawn: true}
+- {title: Pulp, author: Charles Bukowski, year: 1994, cover: pulp.webp, drawn: true}
+- {title: High Fidelity, author: Nick Hornby, year: 1995, cover: high-fidelity.webp, drawn: true}
+- {title: "Darkness, Take My Hand", author: Dennis Lehane, year: 1996, cover: darkness-take-my-hand.webp, drawn: true}
+- {title: The Beach, author: Alex Garland, year: 1996, cover: the-beach.webp, drawn: true}
+- {title: "Angels & Demons", author: Dan Brown, year: 2000, cover: angels-demons.webp, drawn: true}
+- {title: House of Leaves, author: Mark Z. Danielewski, year: 2000, cover: house-of-leaves.webp, drawn: true}
+- {title: The Austere Academy, author: Lemony Snicket, year: 2000, cover: the-austere-academy.webp, drawn: true}
+- {title: Life of Pi, author: Yann Martel, year: 2001, cover: life-of-pi.webp, drawn: true}
+- {title: Cloud Atlas, author: David Mitchell, year: 2004, cover: cloud-atlas.webp, drawn: true}
+- {title: Dark Fire, author: C. J. Sansom, year: 2004, cover: dark-fire.webp, drawn: true}
+- {title: Never Let Me Go, author: Kazuo Ishiguro, year: 2005, cover: never-let-me-go.webp, drawn: true}
+- {title: JPod, author: Douglas Coupland, year: 2006, cover: jpod.webp, drawn: true}
+- {title: The Girl Who Played with Fire, author: Stieg Larsson, year: 2006, cover: the-girl-who-played-with-fire.webp, drawn: true}
+- {title: The Good Life, author: Jay McInerney, year: 2006, cover: the-good-life.webp, drawn: true}
+- {title: World War Z, author: Max Brooks, year: 2006, cover: world-war-z.webp, drawn: true}
+- {title: A Thousand Splendid Suns, author: Khaled Hosseini, year: 2007, cover: a-thousand-splendid-suns.webp, drawn: true}
+- {title: Patriot Acts, author: Greg Rucka, year: 2007, cover: patriot-acts.webp, drawn: true}
+- {title: The Girl Who Kicked the Hornets’ Nest, author: Stieg Larsson, year: 2007, cover: the-girl-who-kicked-the-hornets-nest.webp, drawn: true}
+- {title: The Three-Body Problem, author: Liu Cixin, year: 2008, cover: the-three-body-problem.webp, drawn: true}
+- {title: The Last Run, author: Greg Rucka, year: 2010, cover: the-last-run.webp, drawn: true}
+- {title: Let Me Be Frank with You, author: Richard Ford, year: 2014, cover: let-me-be-frank-with-you.webp, drawn: true}
+- {title: The Passenger, author: Cormac McCarthy, year: 2022, cover: the-passenger.webp, drawn: true}
+- {title: The Shards, author: Bret Easton Ellis, year: 2023, cover: the-shards.webp, drawn: true}
