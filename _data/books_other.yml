@@ -20,6 +20,9 @@
 - {title: The Circle, author: Dave Eggers, cover: the-circle.webp, drawn: true}
 - {title: Flowers for Algernon, author: Daniel Keyes, cover: flowers-for-algernon.webp, drawn: true}
 - {title: Fremder, author: Russell Hoban, cover: fremder.webp, drawn: true}
+- {title: Dune Messiah, author: Frank Herbert, cover: dune-messiah.webp, drawn: true}
+- {title: Children of Dune, author: Frank Herbert, cover: children-of-dune.webp, drawn: true}
+- {title: God Emperor of Dune, author: Frank Herbert, cover: god-emperor-of-dune.webp, drawn: true}
 - {title: Heretics of Dune, author: Frank Herbert, cover: heretics-of-dune.webp, drawn: true}
 - {title: Mickey7, author: Edward Ashton, cover: mickey7.webp, drawn: true}
 - {title: Nineteen Eighty-Four, author: George Orwell, cover: nineteen-eighty-four.webp, drawn: true}
@@ -31,6 +34,10 @@
 - {title: Channel SK1N, author: Jeff Noon, cover: channel-sk1n.webp, drawn: true}
 - {title: Count Zero, author: William Gibson, cover: count-zero.webp, drawn: true}
 - {title: Mona Lisa Overdrive, author: William Gibson, cover: mona-lisa-overdrive.webp, drawn: true}
+- {title: Vurt, author: Jeff Noon, cover: vurt.webp, drawn: true}
+- {title: Pollen, author: Jeff Noon, cover: pollen.webp, drawn: true}
+- {title: Automated Alice, author: Jeff Noon, cover: automated-alice.webp, drawn: true}
+- {title: Nymphomation, author: Jeff Noon, cover: nymphomation.webp, drawn: true}
 - {title: Needle in the Groove, author: Jeff Noon, cover: needle-in-the-groove.webp, drawn: true}
 - {title: Pixel Juice, author: Jeff Noon, cover: pixel-juice.webp, drawn: true}
 - {title: Beyond the Blue Event Horizon, author: Frederik Pohl, cover: beyond-the-blue-event-horizon.webp, drawn: true}
@@ -86,6 +93,15 @@
 - {title: Finch, author: Jeff VanderMeer, cover: finch.webp, drawn: true}
 - {title: The Fourth Bear, author: Jasper Fforde, cover: the-fourth-bear.webp, drawn: true}
 - {title: Fragile Things, author: Neil Gaiman, cover: fragile-things.webp, drawn: true}
+- {title: Truckers, author: Terry Pratchett, cover: truckers.webp, drawn: true}
+- {title: Diggers, author: Terry Pratchett, cover: diggers.webp, drawn: true}
+- {title: Wings, author: Terry Pratchett, cover: wings.webp, drawn: true}
+- {title: The Colour of Magic, author: Terry Pratchett, cover: the-colour-of-magic.webp, drawn: true}
+- {title: Mort, author: Terry Pratchett, cover: mort.webp, drawn: true}
+- {title: Pyramids, author: Terry Pratchett, cover: pyramids.webp, drawn: true}
+- {title: Eric, author: Terry Pratchett, cover: eric.webp, drawn: true}
+- {title: Moving Pictures, author: Terry Pratchett, cover: moving-pictures.webp, drawn: true}
+- {title: Reaper Man, author: Terry Pratchett, cover: reaper-man.webp, drawn: true}
 - {title: "Guards! Guards!", author: Terry Pratchett, cover: guards-guards.webp, drawn: true}
 - {title: Harry Potter and the Deathly Hallows, author: J. K. Rowling, cover: harry-potter-and-the-deathly-hallows.webp, drawn: true}
 - {title: Harry Potter and the Half-Blood Prince, author: J. K. Rowling, cover: harry-potter-and-the-half-blood-prince.webp, drawn: true}
