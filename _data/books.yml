@@ -5,6 +5,43 @@
 # assets/images/books, 600 by 900, with a copy in its small folder, 200 by 300.
 # "drawn" means the picture is an illustration, not the book's real cover.
 # Books that only show among all the covers, in no theme, are in books_other.yml.
+# A theme with "unread: true" is a reading list for its "year": its books are all in
+# "more", with their own years, and have dashed outlines until they have been read.
+- id: great-american-novel
+  title: The Great American Novel
+  year: 2027
+  unread: true
+  more:
+    - {title: The Scarlet Letter, author: Nathaniel Hawthorne, year: 1850, cover: the-scarlet-letter.webp, drawn: true}
+    - {title: Moby-Dick, author: Herman Melville, year: 1851, cover: moby-dick.webp, drawn: true}
+    - {title: The Portrait of a Lady, author: Henry James, year: 1881, cover: the-portrait-of-a-lady.webp, drawn: true}
+    - {title: Adventures of Huckleberry Finn, author: Mark Twain, year: 1884, cover: adventures-of-huckleberry-finn.webp, drawn: true}
+    - {title: My Ántonia, author: Willa Cather, year: 1918, cover: my-antonia.webp, drawn: true}
+    - {title: The Age of Innocence, author: Edith Wharton, year: 1920, cover: the-age-of-innocence.webp, drawn: true}
+    - {title: The Great Gatsby, author: F. Scott Fitzgerald, year: 1925, cover: the-great-gatsby.webp, drawn: true}
+    - {title: The Sound and the Fury, author: William Faulkner, year: 1929, cover: the-sound-and-the-fury.webp, drawn: true}
+    - {title: "Absalom, Absalom!", author: William Faulkner, year: 1936, cover: absalom-absalom.webp, drawn: true}
+    - {title: Their Eyes Were Watching God, author: Zora Neale Hurston, year: 1937, cover: their-eyes-were-watching-god.webp, drawn: true}
+    - {title: Native Son, author: Richard Wright, year: 1940, cover: native-son.webp, drawn: true}
+    - {title: The Heart Is a Lonely Hunter, author: Carson McCullers, year: 1940, cover: the-heart-is-a-lonely-hunter.webp, drawn: true}
+    - {title: All the King’s Men, author: Robert Penn Warren, year: 1946, cover: all-the-kings-men.webp, drawn: true}
+    - {title: The Catcher in the Rye, author: J. D. Salinger, year: 1951, cover: the-catcher-in-the-rye.webp, drawn: true}
+    - {title: Invisible Man, author: Ralph Ellison, year: 1952, cover: invisible-man.webp, drawn: true}
+    - {title: East of Eden, author: John Steinbeck, year: 1952, cover: east-of-eden.webp, drawn: true}
+    - {title: The Adventures of Augie March, author: Saul Bellow, year: 1953, cover: the-adventures-of-augie-march.webp, drawn: true}
+    - {title: Lolita, author: Vladimir Nabokov, year: 1955, cover: lolita.webp, drawn: true}
+    - {title: On the Road, author: Jack Kerouac, year: 1957, cover: on-the-road.webp, drawn: true}
+    - {title: Revolutionary Road, author: Richard Yates, year: 1961, cover: revolutionary-road.webp, drawn: true}
+    - {title: Stoner, author: John Williams, year: 1965, cover: stoner.webp, drawn: true}
+    - {title: Gravity’s Rainbow, author: Thomas Pynchon, year: 1973, cover: gravitys-rainbow.webp, drawn: true}
+    - {title: The Color Purple, author: Alice Walker, year: 1982, cover: the-color-purple.webp, drawn: true}
+    - {title: Beloved, author: Toni Morrison, year: 1987, cover: beloved.webp, drawn: true}
+    - {title: Infinite Jest, author: David Foster Wallace, year: 1996, cover: infinite-jest.webp, drawn: true}
+    - {title: American Pastoral, author: Philip Roth, year: 1997, cover: american-pastoral.webp, drawn: true}
+    - {title: The Corrections, author: Jonathan Franzen, year: 2001, cover: the-corrections.webp, drawn: true}
+    - {title: Gilead, author: Marilynne Robinson, year: 2004, cover: gilead.webp, drawn: true}
+    - {title: The Brief Wondrous Life of Oscar Wao, author: Junot Díaz, year: 2007, cover: the-brief-wondrous-life-of-oscar-wao.webp, drawn: true}
+    - {title: The Underground Railroad, author: Colson Whitehead, year: 2016, cover: the-underground-railroad.webp, drawn: true}
 - id: sci-fi
   title: Sci-Fi
   books:

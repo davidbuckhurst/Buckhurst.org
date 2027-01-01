@@ -358,8 +358,14 @@ dl{margin:0;font-size:clamp(22px,3.5vw,40px);font-weight:200}dt{font-size:17px;f
 .every a,.every span{display:block;border-radius:3px;transition:transform .15s}
 .every a:hover{transform:scale(1.06)}
 .every img{margin:0}
+.every .unread{padding:4px}.every .unread img{outline-offset:2px}
+/* Coming from the front page, the covers wait for the page itself, which shuffles them. */
+.sheet .every{visibility:hidden}
+/* Books still to be read. */
+.shelf .unread img{outline:2px dashed var(--m-text);outline-offset:3px}
+.shelf .to-read{margin:0 0 20px}
 /* The book that was chosen there. */
-.shelf .chosen img{outline:2px solid var(--ink);outline-offset:4px}
+.shelf li.chosen img{outline:3px solid var(--ink);outline-offset:4px}
 /* The rest of a theme's books, with smaller covers. */
 .shelf .also{margin:44px 0 20px;font-size:20px;font-weight:300}
 .shelf ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:28px clamp(14px,2vw,24px)}

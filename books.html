@@ -15,17 +15,30 @@ permalink: /books/
 <div>
 <section class="shelf" id="all">
 <h2 class="sr" tabindex="-1">All Books</h2>
+<p class="to-read">A dashed outline means I haven’t read it yet.</p>
 <div class="every">
 {% for t in site.data.books %}{% for b in t.books %}{% include book-link.html %}{% endfor %}{% for b in t.more %}{% include book-link.html %}{% endfor %}{% endfor %}{% assign t = nil %}{% for b in site.data.books_other %}{% include book-link.html %}{% endfor %}</div>
+<script>
+// A new order on every visit, set before the covers are first shown.
+{
+  const every = document.querySelector('.every'), covers = [...every.children];
+  for (let i = covers.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [covers[i], covers[j]] = [covers[j], covers[i]];
+  }
+  every.append(...covers);
+}
+</script>
 </section>
 {% for t in site.data.books %}<section class="shelf" id="{{ t.id }}" hidden>
-<h2 tabindex="-1">{{ t.title }}</h2>
-{% if t.books %}<ol>
+<h2 tabindex="-1">{% if t.year %}{{ t.year }}: {% endif %}{{ t.title }}</h2>
+{% if t.unread %}<p class="to-read">A dashed outline means I haven’t read it yet.</p>
+{% endif %}{% if t.books %}<ol>
 {% for b in t.books %}<li data-book="{{ b.cover }}"><img src="{{ '/assets/images/books/' | append: b.cover | relative_url }}" alt="{% if b.drawn %}Illustration for{% else %}Cover of{% endif %} {{ b.title | escape }}" width="600" height="900" loading="lazy"><h3>{{ b.title | escape }}</h3><p>{{ b.author }}, {{ b.year }}</p></li>
 {% endfor %}</ol>
 {% endif %}{% if t.more %}{% if t.books %}<h3 class="also">Other highlights</h3>
-{% endif %}<ul>
-{% for b in t.more %}<li data-book="{{ b.cover }}"><img src="{{ '/assets/images/books/' | append: b.cover | relative_url }}" alt="" width="600" height="900" loading="lazy">{{ b.title | escape }} <span>{{ b.author }}</span></li>
+{% endif %}<ul{% if t.unread %} class="unread"{% endif %}>
+{% for b in t.more %}<li data-book="{{ b.cover }}"><img src="{{ '/assets/images/books/' | append: b.cover | relative_url }}" alt="" width="600" height="900" loading="lazy">{{ b.title | escape }} <span>{{ b.author }}{% if b.year %}, {{ b.year }}{% endif %}</span></li>
 {% endfor %}</ul>
 {% endif %}</section>
 {% endfor %}</div>
