@@ -113,8 +113,8 @@
 - id: female-authors
   title: Female Authors
   books:
-    - {title: I Who Have Never Known Men, author: Jacqueline Harpman, year: 1995, cover: i-who-have-never-known-men.webp, drawn: true}
     - {title: The Wall, author: Marlen Haushofer, year: 1963, cover: the-wall.webp, drawn: true}
+    - {title: I Who Have Never Known Men, author: Jacqueline Harpman, year: 1995, cover: i-who-have-never-known-men.webp, drawn: true}
     - {title: Jonathan Strange & Mr Norrell, author: Susanna Clarke, year: 2004, cover: jonathan-strange-and-mr-norrell.webp, drawn: true}
   more:
     - {title: Station Eleven, author: Emily St. John Mandel, cover: station-eleven.webp, drawn: true}
