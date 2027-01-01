@@ -1,0 +1,833 @@
+# Themes for the years to come, under Future Themes on the Books page. Each theme's
+# books are in order of when they came out, and none has been read yet. A book here is
+# in no other list. "id" and "cover" work as in books.yml.
+- id: russian-classics
+  title: Russian Classics
+  more:
+    - title: Eugene Onegin
+      author: Alexander Pushkin
+      year: 1833
+      cover: eugene-onegin.webp
+    - title: A Hero of Our Time
+      author: Mikhail Lermontov
+      year: 1840
+      cover: a-hero-of-our-time.webp
+    - title: Dead Souls
+      author: Nikolai Gogol
+      year: 1842
+      cover: dead-souls.webp
+    - title: Oblomov
+      author: Ivan Goncharov
+      year: 1859
+      cover: oblomov.webp
+    - title: Fathers and Sons
+      author: Ivan Turgenev
+      year: 1862
+      cover: fathers-and-sons.webp
+    - title: Crime and Punishment
+      author: Fyodor Dostoevsky
+      year: 1866
+      cover: crime-and-punishment.webp
+    - title: War and Peace
+      author: Leo Tolstoy
+      year: 1869
+      cover: war-and-peace.webp
+    - title: The Idiot
+      author: Fyodor Dostoevsky
+      year: 1869
+      cover: the-idiot.webp
+    - title: Demons
+      author: Fyodor Dostoevsky
+      year: 1872
+      cover: demons.webp
+    - title: Anna Karenina
+      author: Leo Tolstoy
+      year: 1878
+      cover: anna-karenina.webp
+    - title: The Brothers Karamazov
+      author: Fyodor Dostoevsky
+      year: 1880
+      cover: the-brothers-karamazov.webp
+    - title: The Death of Ivan Ilyich
+      author: Leo Tolstoy
+      year: 1886
+      cover: the-death-of-ivan-ilyich.webp
+    - title: Petersburg
+      author: Andrei Bely
+      year: 1913
+      cover: petersburg.webp
+    - title: We
+      author: Yevgeny Zamyatin
+      year: 1924
+      cover: we.webp
+    - title: Envy
+      author: Yury Olesha
+      year: 1927
+      cover: envy.webp
+    - title: Doctor Zhivago
+      author: Boris Pasternak
+      year: 1957
+      cover: doctor-zhivago.webp
+    - title: One Day in the Life of Ivan Denisovich
+      author: Alexander Solzhenitsyn
+      year: 1962
+      cover: one-day-in-the-life-of-ivan-denisovich.webp
+    - title: The Master and Margarita
+      author: Mikhail Bulgakov
+      year: 1967
+      cover: the-master-and-margarita.webp
+    - title: Moscow Stations
+      author: Venedikt Yerofeev
+      year: 1973
+      cover: moscow-stations.webp
+    - title: Life and Fate
+      author: Vasily Grossman
+      year: 1980
+      cover: life-and-fate.webp
+- id: the-victorians
+  title: The Victorians
+  more:
+    - title: Jane Eyre
+      author: Charlotte Brontë
+      year: 1847
+      cover: jane-eyre.webp
+    - title: Vanity Fair
+      author: William Makepeace Thackeray
+      year: 1848
+      cover: vanity-fair.webp
+    - title: David Copperfield
+      author: Charles Dickens
+      year: 1850
+      cover: david-copperfield.webp
+    - title: Bleak House
+      author: Charles Dickens
+      year: 1853
+      cover: bleak-house.webp
+    - title: North and South
+      author: Elizabeth Gaskell
+      year: 1855
+      cover: north-and-south.webp
+    - title: The Woman in White
+      author: Wilkie Collins
+      year: 1860
+      cover: the-woman-in-white.webp
+    - title: The Mill on the Floss
+      author: George Eliot
+      year: 1860
+      cover: the-mill-on-the-floss.webp
+    - title: Great Expectations
+      author: Charles Dickens
+      year: 1861
+      cover: great-expectations.webp
+    - title: Alice’s Adventures in Wonderland
+      author: Lewis Carroll
+      year: 1865
+      cover: alices-adventures-in-wonderland.webp
+    - title: The Moonstone
+      author: Wilkie Collins
+      year: 1868
+      cover: the-moonstone.webp
+    - title: Middlemarch
+      author: George Eliot
+      year: 1872
+      cover: middlemarch.webp
+    - title: Far from the Madding Crowd
+      author: Thomas Hardy
+      year: 1874
+      cover: far-from-the-madding-crowd.webp
+    - title: The Way We Live Now
+      author: Anthony Trollope
+      year: 1875
+      cover: the-way-we-live-now.webp
+    - title: Treasure Island
+      author: Robert Louis Stevenson
+      year: 1883
+      cover: treasure-island.webp
+    - title: King Solomon’s Mines
+      author: H. Rider Haggard
+      year: 1885
+      cover: king-solomons-mines.webp
+    - title: The Mayor of Casterbridge
+      author: Thomas Hardy
+      year: 1886
+      cover: the-mayor-of-casterbridge.webp
+    - title: Three Men in a Boat
+      author: Jerome K. Jerome
+      year: 1889
+      cover: three-men-in-a-boat.webp
+    - title: The Sign of the Four
+      author: Arthur Conan Doyle
+      year: 1890
+      cover: the-sign-of-the-four.webp
+    - title: Tess of the d’Urbervilles
+      author: Thomas Hardy
+      year: 1891
+      cover: tess-of-the-durbervilles.webp
+    - title: New Grub Street
+      author: George Gissing
+      year: 1891
+      cover: new-grub-street.webp
+- id: japanese-fiction
+  title: Japanese Fiction
+  more:
+    - title: The Tale of Genji
+      author: Murasaki Shikibu
+      year: about 1010
+      cover: the-tale-of-genji.webp
+    - title: I Am a Cat
+      author: Natsume Soseki
+      year: 1906
+      cover: i-am-a-cat.webp
+    - title: Kokoro
+      author: Natsume Soseki
+      year: 1914
+      cover: kokoro.webp
+    - title: Some Prefer Nettles
+      author: Jun’ichirō Tanizaki
+      year: 1929
+      cover: some-prefer-nettles.webp
+    - title: The Makioka Sisters
+      author: Jun’ichirō Tanizaki
+      year: 1948
+      cover: the-makioka-sisters.webp
+    - title: Snow Country
+      author: Yasunari Kawabata
+      year: 1948
+      cover: snow-country.webp
+    - title: No Longer Human
+      author: Osamu Dazai
+      year: 1948
+      cover: no-longer-human.webp
+    - title: The Temple of the Golden Pavilion
+      author: Yukio Mishima
+      year: 1956
+      cover: the-temple-of-the-golden-pavilion.webp
+    - title: Masks
+      author: Fumiko Enchi
+      year: 1958
+      cover: masks.webp
+    - title: The Woman in the Dunes
+      author: Kōbō Abe
+      year: 1962
+      cover: the-woman-in-the-dunes.webp
+    - title: The Sailor Who Fell from Grace with the Sea
+      author: Yukio Mishima
+      year: 1963
+      cover: the-sailor-who-fell-from-grace-with-the-sea.webp
+    - title: Silence
+      author: Shūsaku Endō
+      year: 1966
+      cover: silence.webp
+    - title: The Silent Cry
+      author: Kenzaburō Ōe
+      year: 1967
+      cover: the-silent-cry.webp
+    - title: Kitchen
+      author: Banana Yoshimoto
+      year: 1988
+      cover: kitchen.webp
+    - title: The Memory Police
+      author: Yōko Ogawa
+      year: 1994
+      cover: the-memory-police.webp
+    - title: Out
+      author: Natsuo Kirino
+      year: 1997
+      cover: out.webp
+    - title: Strange Weather in Tokyo
+      author: Hiromi Kawakami
+      year: 2001
+      cover: strange-weather-in-tokyo.webp
+    - title: Kafka on the Shore
+      author: Haruki Murakami
+      year: 2002
+      cover: kafka-on-the-shore.webp
+    - title: The Housekeeper and the Professor
+      author: Yōko Ogawa
+      year: 2003
+      cover: the-housekeeper-and-the-professor.webp
+    - title: Convenience Store Woman
+      author: Sayaka Murata
+      year: 2016
+      cover: convenience-store-woman.webp
+- id: african-fiction
+  title: African Fiction
+  more:
+    - title: "Cry, the Beloved Country"
+      author: Alan Paton
+      year: 1948
+      cover: cry-the-beloved-country.webp
+    - title: Palace Walk
+      author: Naguib Mahfouz
+      year: 1956
+      cover: palace-walk.webp
+    - title: Things Fall Apart
+      author: Chinua Achebe
+      year: 1958
+      cover: things-fall-apart.webp
+    - title: God’s Bits of Wood
+      author: Ousmane Sembène
+      year: 1960
+      cover: gods-bits-of-wood.webp
+    - title: Arrow of God
+      author: Chinua Achebe
+      year: 1964
+      cover: arrow-of-god.webp
+    - title: Season of Migration to the North
+      author: Tayeb Salih
+      year: 1966
+      cover: season-of-migration-to-the-north.webp
+    - title: A Grain of Wheat
+      author: Ngũgĩ wa Thiong’o
+      year: 1967
+      cover: a-grain-of-wheat.webp
+    - title: The Beautyful Ones Are Not Yet Born
+      author: Ayi Kwei Armah
+      year: 1968
+      cover: the-beautyful-ones-are-not-yet-born.webp
+    - title: Burger’s Daughter
+      author: Nadine Gordimer
+      year: 1979
+      cover: burgers-daughter.webp
+    - title: The Joys of Motherhood
+      author: Buchi Emecheta
+      year: 1979
+      cover: the-joys-of-motherhood.webp
+    - title: So Long a Letter
+      author: Mariama Bâ
+      year: 1979
+      cover: so-long-a-letter.webp
+    - title: Waiting for the Barbarians
+      author: J. M. Coetzee
+      year: 1980
+      cover: waiting-for-the-barbarians.webp
+    - title: Nervous Conditions
+      author: Tsitsi Dangarembga
+      year: 1988
+      cover: nervous-conditions.webp
+    - title: The Famished Road
+      author: Ben Okri
+      year: 1991
+      cover: the-famished-road.webp
+    - title: Paradise
+      author: Abdulrazak Gurnah
+      year: 1994
+      cover: paradise.webp
+    - title: Half of a Yellow Sun
+      author: Chimamanda Ngozi Adichie
+      year: 2006
+      cover: half-of-a-yellow-sun.webp
+    - title: Americanah
+      author: Chimamanda Ngozi Adichie
+      year: 2013
+      cover: americanah.webp
+    - title: We Need New Names
+      author: NoViolet Bulawayo
+      year: 2013
+      cover: we-need-new-names.webp
+    - title: Kintu
+      author: Jennifer Nansubuga Makumbi
+      year: 2014
+      cover: kintu.webp
+    - title: Homegoing
+      author: Yaa Gyasi
+      year: 2016
+      cover: homegoing.webp
+- id: modernism
+  title: Modernism
+  more:
+    - title: Heart of Darkness
+      author: Joseph Conrad
+      year: 1899
+      cover: heart-of-darkness.webp
+    - title: Swann’s Way
+      author: Marcel Proust
+      year: 1913
+      cover: swanns-way.webp
+    - title: The Good Soldier
+      author: Ford Madox Ford
+      year: 1915
+      cover: the-good-soldier.webp
+    - title: A Portrait of the Artist as a Young Man
+      author: James Joyce
+      year: 1916
+      cover: a-portrait-of-the-artist-as-a-young-man.webp
+    - title: Ulysses
+      author: James Joyce
+      year: 1922
+      cover: ulysses.webp
+    - title: The Waste Land
+      author: T. S. Eliot
+      year: 1922
+      cover: the-waste-land.webp
+    - title: The Magic Mountain
+      author: Thomas Mann
+      year: 1924
+      cover: the-magic-mountain.webp
+    - title: A Passage to India
+      author: E. M. Forster
+      year: 1924
+      cover: a-passage-to-india.webp
+    - title: Mrs Dalloway
+      author: Virginia Woolf
+      year: 1925
+      cover: mrs-dalloway.webp
+    - title: The Trial
+      author: Franz Kafka
+      year: 1925
+      cover: the-trial.webp
+    - title: To the Lighthouse
+      author: Virginia Woolf
+      year: 1927
+      cover: to-the-lighthouse.webp
+    - title: Steppenwolf
+      author: Hermann Hesse
+      year: 1927
+      cover: steppenwolf.webp
+    - title: Berlin Alexanderplatz
+      author: Alfred Döblin
+      year: 1929
+      cover: berlin-alexanderplatz.webp
+    - title: The Man Without Qualities
+      author: Robert Musil
+      year: 1930
+      cover: the-man-without-qualities.webp
+    - title: As I Lay Dying
+      author: William Faulkner
+      year: 1930
+      cover: as-i-lay-dying.webp
+    - title: The Waves
+      author: Virginia Woolf
+      year: 1931
+      cover: the-waves.webp
+    - title: Journey to the End of the Night
+      author: Louis-Ferdinand Céline
+      year: 1932
+      cover: journey-to-the-end-of-the-night.webp
+    - title: Nightwood
+      author: Djuna Barnes
+      year: 1936
+      cover: nightwood.webp
+    - title: "Good Morning, Midnight"
+      author: Jean Rhys
+      year: 1939
+      cover: good-morning-midnight.webp
+    - title: At Swim-Two-Birds
+      author: Flann O’Brien
+      year: 1939
+      cover: at-swim-two-birds.webp
+- id: gothic
+  title: Gothic
+  more:
+    - title: The Castle of Otranto
+      author: Horace Walpole
+      year: 1764
+      cover: the-castle-of-otranto.webp
+    - title: The Mysteries of Udolpho
+      author: Ann Radcliffe
+      year: 1794
+      cover: the-mysteries-of-udolpho.webp
+    - title: The Monk
+      author: Matthew Lewis
+      year: 1796
+      cover: the-monk.webp
+    - title: Northanger Abbey
+      author: Jane Austen
+      year: 1817
+      cover: northanger-abbey.webp
+    - title: Frankenstein
+      author: Mary Shelley
+      year: 1818
+      cover: frankenstein.webp
+    - title: Melmoth the Wanderer
+      author: Charles Maturin
+      year: 1820
+      cover: melmoth-the-wanderer.webp
+    - title: The Fall of the House of Usher
+      author: Edgar Allan Poe
+      year: 1839
+      cover: the-fall-of-the-house-of-usher.webp
+    - title: Wuthering Heights
+      author: Emily Brontë
+      year: 1847
+      cover: wuthering-heights.webp
+    - title: The House of the Seven Gables
+      author: Nathaniel Hawthorne
+      year: 1851
+      cover: the-house-of-the-seven-gables.webp
+    - title: Uncle Silas
+      author: Sheridan Le Fanu
+      year: 1864
+      cover: uncle-silas.webp
+    - title: Carmilla
+      author: Sheridan Le Fanu
+      year: 1872
+      cover: carmilla.webp
+    - title: Strange Case of Dr Jekyll and Mr Hyde
+      author: Robert Louis Stevenson
+      year: 1886
+      cover: strange-case-of-dr-jekyll-and-mr-hyde.webp
+    - title: The Picture of Dorian Gray
+      author: Oscar Wilde
+      year: 1890
+      cover: the-picture-of-dorian-gray.webp
+    - title: The Turn of the Screw
+      author: Henry James
+      year: 1898
+      cover: the-turn-of-the-screw.webp
+    - title: The Phantom of the Opera
+      author: Gaston Leroux
+      year: 1910
+      cover: the-phantom-of-the-opera.webp
+    - title: Rebecca
+      author: Daphne du Maurier
+      year: 1938
+      cover: rebecca.webp
+    - title: Gormenghast
+      author: Mervyn Peake
+      year: 1950
+      cover: gormenghast.webp
+    - title: The Haunting of Hill House
+      author: Shirley Jackson
+      year: 1959
+      cover: the-haunting-of-hill-house.webp
+    - title: We Have Always Lived in the Castle
+      author: Shirley Jackson
+      year: 1962
+      cover: we-have-always-lived-in-the-castle.webp
+    - title: The Woman in Black
+      author: Susan Hill
+      year: 1983
+      cover: the-woman-in-black.webp
+- id: noir-and-hard-boiled
+  title: Noir and Hard-Boiled
+  more:
+    - title: Red Harvest
+      author: Dashiell Hammett
+      year: 1929
+      cover: red-harvest.webp
+    - title: The Maltese Falcon
+      author: Dashiell Hammett
+      year: 1930
+      cover: the-maltese-falcon.webp
+    - title: The Postman Always Rings Twice
+      author: James M. Cain
+      year: 1934
+      cover: the-postman-always-rings-twice.webp
+    - title: The Big Sleep
+      author: Raymond Chandler
+      year: 1939
+      cover: the-big-sleep.webp
+    - title: "Farewell, My Lovely"
+      author: Raymond Chandler
+      year: 1940
+      cover: farewell-my-lovely.webp
+    - title: Double Indemnity
+      author: James M. Cain
+      year: 1943
+      cover: double-indemnity.webp
+    - title: In a Lonely Place
+      author: Dorothy B. Hughes
+      year: 1947
+      cover: in-a-lonely-place.webp
+    - title: Strangers on a Train
+      author: Patricia Highsmith
+      year: 1950
+      cover: strangers-on-a-train.webp
+    - title: The Killer Inside Me
+      author: Jim Thompson
+      year: 1952
+      cover: the-killer-inside-me.webp
+    - title: The Long Goodbye
+      author: Raymond Chandler
+      year: 1953
+      cover: the-long-goodbye.webp
+    - title: The Talented Mr. Ripley
+      author: Patricia Highsmith
+      year: 1955
+      cover: the-talented-mr-ripley.webp
+    - title: The Galton Case
+      author: Ross Macdonald
+      year: 1959
+      cover: the-galton-case.webp
+    - title: The Hunter
+      author: Richard Stark
+      year: 1962
+      cover: the-hunter.webp
+    - title: Pop. 1280
+      author: Jim Thompson
+      year: 1964
+      cover: pop-1280.webp
+    - title: Cotton Comes to Harlem
+      author: Chester Himes
+      year: 1965
+      cover: cotton-comes-to-harlem.webp
+    - title: The Friends of Eddie Coyle
+      author: George V. Higgins
+      year: 1970
+      cover: the-friends-of-eddie-coyle.webp
+    - title: The Black Dahlia
+      author: James Ellroy
+      year: 1987
+      cover: the-black-dahlia.webp
+    - title: L.A. Confidential
+      author: James Ellroy
+      year: 1990
+      cover: l-a-confidential.webp
+    - title: Devil in a Blue Dress
+      author: Walter Mosley
+      year: 1990
+      cover: devil-in-a-blue-dress.webp
+    - title: Motherless Brooklyn
+      author: Jonathan Lethem
+      year: 1999
+      cover: motherless-brooklyn.webp
+- id: women-of-science-fiction
+  title: Women of Science Fiction
+  more:
+    - title: The Blazing World
+      author: Margaret Cavendish
+      year: 1666
+      cover: the-blazing-world.webp
+    - title: A Wrinkle in Time
+      author: Madeleine L’Engle
+      year: 1962
+      cover: a-wrinkle-in-time.webp
+    - title: The Left Hand of Darkness
+      author: Ursula K. Le Guin
+      year: 1969
+      cover: the-left-hand-of-darkness.webp
+    - title: The Dispossessed
+      author: Ursula K. Le Guin
+      year: 1974
+      cover: the-dispossessed.webp
+    - title: The Female Man
+      author: Joanna Russ
+      year: 1975
+      cover: the-female-man.webp
+    - title: Woman on the Edge of Time
+      author: Marge Piercy
+      year: 1976
+      cover: woman-on-the-edge-of-time.webp
+    - title: Where Late the Sweet Birds Sang
+      author: Kate Wilhelm
+      year: 1976
+      cover: where-late-the-sweet-birds-sang.webp
+    - title: Kindred
+      author: Octavia E. Butler
+      year: 1979
+      cover: kindred.webp
+    - title: The Snow Queen
+      author: Joan D. Vinge
+      year: 1980
+      cover: the-snow-queen.webp
+    - title: Downbelow Station
+      author: C. J. Cherryh
+      year: 1981
+      cover: downbelow-station.webp
+    - title: The Handmaid’s Tale
+      author: Margaret Atwood
+      year: 1985
+      cover: the-handmaids-tale.webp
+    - title: Dawn
+      author: Octavia E. Butler
+      year: 1987
+      cover: dawn.webp
+    - title: Doomsday Book
+      author: Connie Willis
+      year: 1992
+      cover: doomsday-book.webp
+    - title: Parable of the Sower
+      author: Octavia E. Butler
+      year: 1993
+      cover: parable-of-the-sower.webp
+    - title: The Sparrow
+      author: Mary Doria Russell
+      year: 1996
+      cover: the-sparrow.webp
+    - title: Oryx and Crake
+      author: Margaret Atwood
+      year: 2003
+      cover: oryx-and-crake.webp
+    - title: Ancillary Justice
+      author: Ann Leckie
+      year: 2013
+      cover: ancillary-justice.webp
+    - title: "The Long Way to a Small, Angry Planet"
+      author: Becky Chambers
+      year: 2014
+      cover: the-long-way-to-a-small-angry-planet.webp
+    - title: The Fifth Season
+      author: N. K. Jemisin
+      year: 2015
+      cover: the-fifth-season.webp
+    - title: A Memory Called Empire
+      author: Arkady Martine
+      year: 2019
+      cover: a-memory-called-empire.webp
+- id: booker-prize-winners
+  title: Booker Prize Winners
+  more:
+    - title: The Siege of Krishnapur
+      author: J. G. Farrell
+      year: 1973
+      cover: the-siege-of-krishnapur.webp
+    - title: "The Sea, the Sea"
+      author: Iris Murdoch
+      year: 1978
+      cover: the-sea-the-sea.webp
+    - title: Rites of Passage
+      author: William Golding
+      year: 1980
+      cover: rites-of-passage.webp
+    - title: Schindler’s Ark
+      author: Thomas Keneally
+      year: 1982
+      cover: schindlers-ark.webp
+    - title: Hotel du Lac
+      author: Anita Brookner
+      year: 1984
+      cover: hotel-du-lac.webp
+    - title: Oscar and Lucinda
+      author: Peter Carey
+      year: 1988
+      cover: oscar-and-lucinda.webp
+    - title: The Remains of the Day
+      author: Kazuo Ishiguro
+      year: 1989
+      cover: the-remains-of-the-day.webp
+    - title: Possession
+      author: A. S. Byatt
+      year: 1990
+      cover: possession.webp
+    - title: The English Patient
+      author: Michael Ondaatje
+      year: 1992
+      cover: the-english-patient.webp
+    - title: The Ghost Road
+      author: Pat Barker
+      year: 1995
+      cover: the-ghost-road.webp
+    - title: The God of Small Things
+      author: Arundhati Roy
+      year: 1997
+      cover: the-god-of-small-things.webp
+    - title: Disgrace
+      author: J. M. Coetzee
+      year: 1999
+      cover: disgrace.webp
+    - title: The Blind Assassin
+      author: Margaret Atwood
+      year: 2000
+      cover: the-blind-assassin.webp
+    - title: Life of Pi
+      author: Yann Martel
+      year: 2001
+      cover: life-of-pi.webp
+    - title: The Line of Beauty
+      author: Alan Hollinghurst
+      year: 2004
+      cover: the-line-of-beauty.webp
+    - title: The White Tiger
+      author: Aravind Adiga
+      year: 2008
+      cover: the-white-tiger.webp
+    - title: Wolf Hall
+      author: Hilary Mantel
+      year: 2009
+      cover: wolf-hall.webp
+    - title: A Brief History of Seven Killings
+      author: Marlon James
+      year: 2014
+      cover: a-brief-history-of-seven-killings.webp
+    - title: Lincoln in the Bardo
+      author: George Saunders
+      year: 2017
+      cover: lincoln-in-the-bardo.webp
+    - title: Shuggie Bain
+      author: Douglas Stuart
+      year: 2020
+      cover: shuggie-bain.webp
+- id: epics-and-myths
+  title: Epics and Myths
+  more:
+    - title: The Epic of Gilgamesh
+      author: Anonymous
+      year: about 1200 BC
+      cover: the-epic-of-gilgamesh.webp
+    - title: The Mahabharata
+      author: Vyasa
+      year: about 400 BC
+      cover: the-mahabharata.webp
+    - title: The Ramayana
+      author: Valmiki
+      year: about 500 BC
+      cover: the-ramayana.webp
+    - title: The Iliad
+      author: Homer
+      year: about 750 BC
+      cover: the-iliad.webp
+    - title: The Odyssey
+      author: Homer
+      year: about 725 BC
+      cover: the-odyssey.webp
+    - title: Theogony
+      author: Hesiod
+      year: about 700 BC
+      cover: theogony.webp
+    - title: The Oresteia
+      author: Aeschylus
+      year: 458 BC
+      cover: the-oresteia.webp
+    - title: The Argonautica
+      author: Apollonius of Rhodes
+      year: about 250 BC
+      cover: the-argonautica.webp
+    - title: The Aeneid
+      author: Virgil
+      year: 19 BC
+      cover: the-aeneid.webp
+    - title: Metamorphoses
+      author: Ovid
+      year: about AD 8
+      cover: metamorphoses.webp
+    - title: Beowulf
+      author: Anonymous
+      year: about 1000
+      cover: beowulf.webp
+    - title: The Shahnameh
+      author: Ferdowsi
+      year: 1010
+      cover: the-shahnameh.webp
+    - title: The Song of Roland
+      author: Anonymous
+      year: about 1100
+      cover: the-song-of-roland.webp
+    - title: The Mabinogion
+      author: Anonymous
+      year: about 1200
+      cover: the-mabinogion.webp
+    - title: The Nibelungenlied
+      author: Anonymous
+      year: about 1200
+      cover: the-nibelungenlied.webp
+    - title: The Poetic Edda
+      author: Anonymous
+      year: about 1270
+      cover: the-poetic-edda.webp
+    - title: The Divine Comedy
+      author: Dante Alighieri
+      year: about 1321
+      cover: the-divine-comedy.webp
+    - title: Sir Gawain and the Green Knight
+      author: Anonymous
+      year: about 1390
+      cover: sir-gawain-and-the-green-knight.webp
+    - title: Le Morte d’Arthur
+      author: Thomas Malory
+      year: 1485
+      cover: le-morte-darthur.webp
+    - title: The Kalevala
+      author: Elias Lönnrot
+      year: 1835
+      cover: the-kalevala.webp

@@ -1,0 +1,179 @@
+# Books that show among all the covers on the Books page but are in no theme. See books.yml.
+- {title: The Hitchhiker’s Guide to the Galaxy, author: Douglas Adams, cover: the-hitchhikers-guide-to-the-galaxy.webp, drawn: true}
+- {title: The Restaurant at the End of the Universe, author: Douglas Adams, cover: the-restaurant-at-the-end-of-the-universe.webp, drawn: true}
+- {title: "Life, the Universe and Everything", author: Douglas Adams, cover: life-the-universe-and-everything.webp, drawn: true}
+- {title: "So Long, and Thanks for All the Fish", author: Douglas Adams, cover: so-long-and-thanks-for-all-the-fish.webp, drawn: true}
+- {title: Mostly Harmless, author: Douglas Adams, cover: mostly-harmless.webp, drawn: true}
+- {title: Dirk Gently’s Holistic Detective Agency, author: Douglas Adams, cover: dirk-gentlys-holistic-detective-agency.webp, drawn: true}
+- {title: The Long Dark Tea-Time of the Soul, author: Douglas Adams, cover: the-long-dark-tea-time-of-the-soul.webp, drawn: true}
+- {title: The Meaning of Liff, author: Douglas Adams and John Lloyd, cover: the-meaning-of-liff.webp, drawn: true}
+- {title: Dracula, author: Bram Stoker, cover: dracula.webp, drawn: true}
+- {title: Interview with the Vampire, author: Anne Rice, cover: interview-with-the-vampire.webp, drawn: true}
+- {title: The Vampire Lestat, author: Anne Rice, cover: the-vampire-lestat.webp, drawn: true}
+- {title: The Queen of the Damned, author: Anne Rice, cover: the-queen-of-the-damned.webp, drawn: true}
+- {title: The Tale of the Body Thief, author: Anne Rice, cover: the-tale-of-the-body-thief.webp, drawn: true}
+- {title: Memnoch the Devil, author: Anne Rice, cover: memnoch-the-devil.webp, drawn: true}
+- {title: The Vampire Armand, author: Anne Rice, cover: the-vampire-armand.webp, drawn: true}
+- {title: Merrick, author: Anne Rice, cover: merrick.webp, drawn: true}
+- {title: Axiomatic, author: Greg Egan, cover: axiomatic.webp, drawn: true}
+- {title: Brave New World, author: Aldous Huxley, cover: brave-new-world.webp, drawn: true}
+- {title: The Circle, author: Dave Eggers, cover: the-circle.webp, drawn: true}
+- {title: Flowers for Algernon, author: Daniel Keyes, cover: flowers-for-algernon.webp, drawn: true}
+- {title: Fremder, author: Russell Hoban, cover: fremder.webp, drawn: true}
+- {title: Heretics of Dune, author: Frank Herbert, cover: heretics-of-dune.webp, drawn: true}
+- {title: Mickey7, author: Edward Ashton, cover: mickey7.webp, drawn: true}
+- {title: Nineteen Eighty-Four, author: George Orwell, cover: nineteen-eighty-four.webp, drawn: true}
+- {title: Prey, author: Michael Crichton, cover: prey.webp, drawn: true}
+- {title: The Shrinking Man, author: Richard Matheson, cover: the-shrinking-man.webp, drawn: true}
+- {title: The Sirens of Titan, author: Kurt Vonnegut, cover: the-sirens-of-titan.webp, drawn: true}
+- {title: Teranesia, author: Greg Egan, cover: teranesia.webp, drawn: true}
+- {title: Burning Chrome, author: William Gibson, cover: burning-chrome.webp, drawn: true}
+- {title: Channel SK1N, author: Jeff Noon, cover: channel-sk1n.webp, drawn: true}
+- {title: Count Zero, author: William Gibson, cover: count-zero.webp, drawn: true}
+- {title: Mona Lisa Overdrive, author: William Gibson, cover: mona-lisa-overdrive.webp, drawn: true}
+- {title: Needle in the Groove, author: Jeff Noon, cover: needle-in-the-groove.webp, drawn: true}
+- {title: Pixel Juice, author: Jeff Noon, cover: pixel-juice.webp, drawn: true}
+- {title: Beyond the Blue Event Horizon, author: Frederik Pohl, cover: beyond-the-blue-event-horizon.webp, drawn: true}
+- {title: Childhood’s End, author: Arthur C. Clarke, cover: childhoods-end.webp, drawn: true}
+- {title: Heechee Rendezvous, author: Frederik Pohl, cover: heechee-rendezvous.webp, drawn: true}
+- {title: Rendezvous with Rama, author: Arthur C. Clarke, cover: rendezvous-with-rama.webp, drawn: true}
+- {title: Against a Dark Background, author: Iain M. Banks, cover: against-a-dark-background.webp, drawn: true}
+- {title: The Algebraist, author: Iain M. Banks, cover: the-algebraist.webp, drawn: true}
+- {title: Children of Ruin, author: Adrian Tchaikovsky, cover: children-of-ruin.webp, drawn: true}
+- {title: The Fall of Hyperion, author: Dan Simmons, cover: the-fall-of-hyperion.webp, drawn: true}
+- {title: A Fire Upon the Deep, author: Vernor Vinge, cover: a-fire-upon-the-deep.webp, drawn: true}
+- {title: Inversions, author: Iain M. Banks, cover: inversions.webp, drawn: true}
+- {title: Matter, author: Iain M. Banks, cover: matter.webp, drawn: true}
+- {title: The Naked God, author: Peter F. Hamilton, cover: the-naked-god.webp, drawn: true}
+- {title: The Neutronium Alchemist, author: Peter F. Hamilton, cover: the-neutronium-alchemist.webp, drawn: true}
+- {title: The Reality Dysfunction, author: Peter F. Hamilton, cover: the-reality-dysfunction.webp, drawn: true}
+- {title: Surface Detail, author: Iain M. Banks, cover: surface-detail.webp, drawn: true}
+- {title: The Uplift War, author: David Brin, cover: the-uplift-war.webp, drawn: true}
+- {title: Rant, author: Chuck Palahniuk, cover: rant.webp, drawn: true}
+- {title: Counter-Clock World, author: Philip K. Dick, cover: counter-clock-world.webp, drawn: true}
+- {title: Dark Matter, author: Blake Crouch, cover: dark-matter.webp, drawn: true}
+- {title: The Dream Archipelago, author: Christopher Priest, cover: the-dream-archipelago.webp, drawn: true}
+- {title: The Evidence, author: Christopher Priest, cover: the-evidence.webp, drawn: true}
+- {title: The Ferryman, author: Justin Cronin, cover: the-ferryman.webp, drawn: true}
+- {title: The Gradual, author: Christopher Priest, cover: the-gradual.webp, drawn: true}
+- {title: Indoctrinaire, author: Christopher Priest, cover: indoctrinaire.webp, drawn: true}
+- {title: The Islanders, author: Christopher Priest, cover: the-islanders.webp, drawn: true}
+- {title: Real-Time World +2, author: Christopher Priest, cover: real-time-world-2.webp, drawn: true}
+- {title: The Separation, author: Christopher Priest, cover: the-separation.webp, drawn: true}
+- {title: VALIS, author: Philip K. Dick, cover: valis.webp, drawn: true}
+- {title: Battle Royale, author: Koushun Takami, cover: battle-royale.webp, drawn: true}
+- {title: Cabal, author: Clive Barker, cover: cabal.webp, drawn: true}
+- {title: The Cabin at the End of the World, author: Paul Tremblay, cover: the-cabin-at-the-end-of-the-world.webp, drawn: true}
+- {title: Diary, author: Chuck Palahniuk, cover: diary.webp, drawn: true}
+- {title: Earthbound, author: Richard Matheson, cover: earthbound.webp, drawn: true}
+- {title: Haunted, author: Chuck Palahniuk, cover: haunted.webp, drawn: true}
+- {title: Hell House, author: Richard Matheson, cover: hell-house.webp, drawn: true}
+- {title: The Last House on Needless Street, author: Catriona Ward, cover: the-last-house-on-needless-street.webp, drawn: true}
+- {title: Lullaby, author: Chuck Palahniuk, cover: lullaby.webp, drawn: true}
+- {title: Lunar Park, author: Bret Easton Ellis, cover: lunar-park.webp, drawn: true}
+- {title: The Salt Grows Heavy, author: Cassandra Khaw, cover: the-salt-grows-heavy.webp, drawn: true}
+- {title: Something Wicked This Way Comes, author: Ray Bradbury, cover: something-wicked-this-way-comes.webp, drawn: true}
+- {title: A Stir of Echoes, author: Richard Matheson, cover: a-stir-of-echoes.webp, drawn: true}
+- {title: Acceptance, author: Jeff VanderMeer, cover: acceptance.webp, drawn: true}
+- {title: Ascension, author: Nicholas Binge, cover: ascension.webp, drawn: true}
+- {title: Authority, author: Jeff VanderMeer, cover: authority.webp, drawn: true}
+- {title: The Amber Spyglass, author: Philip Pullman, cover: the-amber-spyglass.webp, drawn: true}
+- {title: Anansi Boys, author: Neil Gaiman, cover: anansi-boys.webp, drawn: true}
+- {title: Artemis Fowl, author: Eoin Colfer, cover: artemis-fowl.webp, drawn: true}
+- {title: The Big Over Easy, author: Jasper Fforde, cover: the-big-over-easy.webp, drawn: true}
+- {title: The Collectors, author: Philip Pullman, cover: the-collectors.webp, drawn: true}
+- {title: The Eyre Affair, author: Jasper Fforde, cover: the-eyre-affair.webp, drawn: true}
+- {title: Finch, author: Jeff VanderMeer, cover: finch.webp, drawn: true}
+- {title: The Fourth Bear, author: Jasper Fforde, cover: the-fourth-bear.webp, drawn: true}
+- {title: Fragile Things, author: Neil Gaiman, cover: fragile-things.webp, drawn: true}
+- {title: "Guards! Guards!", author: Terry Pratchett, cover: guards-guards.webp, drawn: true}
+- {title: Harry Potter and the Deathly Hallows, author: J. K. Rowling, cover: harry-potter-and-the-deathly-hallows.webp, drawn: true}
+- {title: Harry Potter and the Half-Blood Prince, author: J. K. Rowling, cover: harry-potter-and-the-half-blood-prince.webp, drawn: true}
+- {title: Harry Potter and the Order of the Phoenix, author: J. K. Rowling, cover: harry-potter-and-the-order-of-the-phoenix.webp, drawn: true}
+- {title: La Belle Sauvage, author: Philip Pullman, cover: la-belle-sauvage.webp, drawn: true}
+- {title: Lost in a Good Book, author: Jasper Fforde, cover: lost-in-a-good-book.webp, drawn: true}
+- {title: Lyra’s Oxford, author: Philip Pullman, cover: lyras-oxford.webp, drawn: true}
+- {title: Once Upon a Time in the North, author: Philip Pullman, cover: once-upon-a-time-in-the-north.webp, drawn: true}
+- {title: "Shriek: An Afterword", author: Jeff VanderMeer, cover: shriek-an-afterword.webp, drawn: true}
+- {title: Small Gods, author: Terry Pratchett, cover: small-gods.webp, drawn: true}
+- {title: Smoke and Mirrors, author: Neil Gaiman, cover: smoke-and-mirrors.webp, drawn: true}
+- {title: Something Rotten, author: Jasper Fforde, cover: something-rotten.webp, drawn: true}
+- {title: The Subtle Knife, author: Philip Pullman, cover: the-subtle-knife.webp, drawn: true}
+- {title: Twilight, author: Stephenie Meyer, cover: twilight.webp, drawn: true}
+- {title: The Well of Lost Plots, author: Jasper Fforde, cover: the-well-of-lost-plots.webp, drawn: true}
+- {title: After the Quake, author: Haruki Murakami, cover: after-the-quake.webp, drawn: true}
+- {title: Dance Dance Dance, author: Haruki Murakami, cover: dance-dance-dance.webp, drawn: true}
+- {title: Kleinzeit, author: Russell Hoban, cover: kleinzeit.webp, drawn: true}
+- {title: The Medusa Frequency, author: Russell Hoban, cover: the-medusa-frequency.webp, drawn: true}
+- {title: Mr. Penumbra’s 24-Hour Bookstore, author: Robin Sloan, cover: mr-penumbras-24-hour-bookstore.webp, drawn: true}
+- {title: Perdido Street Station, author: China Miéville, cover: perdido-street-station.webp, drawn: true}
+- {title: Pilgermann, author: Russell Hoban, cover: pilgermann.webp, drawn: true}
+- {title: The Satanic Verses, author: Salman Rushdie, cover: the-satanic-verses.webp, drawn: true}
+- {title: The Wind-Up Bird Chronicle, author: Haruki Murakami, cover: the-wind-up-bird-chronicle.webp, drawn: true}
+- {title: Fugue for a Darkening Island, author: Christopher Priest, cover: fugue-for-a-darkening-island.webp, drawn: true}
+- {title: Left Behind, author: Tim LaHaye and Jerry B. Jenkins, cover: left-behind.webp, drawn: true}
+- {title: Distress, author: Greg Egan, cover: distress.webp, drawn: true}
+- {title: Falling Out of Cars, author: Jeff Noon, cover: falling-out-of-cars.webp, drawn: true}
+- {title: Girlfriend in a Coma, author: Douglas Coupland, cover: girlfriend-in-a-coma.webp, drawn: true}
+- {title: Cities of the Plain, author: Cormac McCarthy, cover: cities-of-the-plain.webp, drawn: true}
+- {title: The Crossing, author: Cormac McCarthy, cover: the-crossing.webp, drawn: true}
+- {title: No Country for Old Men, author: Cormac McCarthy, cover: no-country-for-old-men.webp, drawn: true}
+- {title: Call for the Dead, author: John le Carré, cover: call-for-the-dead.webp, drawn: true}
+- {title: Casino Royale, author: Ian Fleming, cover: casino-royale.webp, drawn: true}
+- {title: Diamonds Are Forever, author: Ian Fleming, cover: diamonds-are-forever.webp, drawn: true}
+- {title: Dr. No, author: Ian Fleming, cover: dr-no.webp, drawn: true}
+- {title: For Your Eyes Only, author: Ian Fleming, cover: for-your-eyes-only.webp, drawn: true}
+- {title: "From Russia, with Love", author: Ian Fleming, cover: from-russia-with-love.webp, drawn: true}
+- {title: Live and Let Die, author: Ian Fleming, cover: live-and-let-die.webp, drawn: true}
+- {title: The Looking Glass War, author: John le Carré, cover: the-looking-glass-war.webp, drawn: true}
+- {title: Moonraker, author: Ian Fleming, cover: moonraker.webp, drawn: true}
+- {title: A Murder of Quality, author: John le Carré, cover: a-murder-of-quality.webp, drawn: true}
+- {title: Private Wars, author: Greg Rucka, cover: private-wars.webp, drawn: true}
+- {title: A Small Town in Germany, author: John le Carré, cover: a-small-town-in-germany.webp, drawn: true}
+- {title: The Spy Who Came in from the Cold, author: John le Carré, cover: the-spy-who-came-in-from-the-cold.webp, drawn: true}
+- {title: Desolation Island, author: Patrick O’Brian, cover: desolation-island.webp, drawn: true}
+- {title: The Far Side of the World, author: Patrick O’Brian, cover: the-far-side-of-the-world.webp, drawn: true}
+- {title: The Fortune of War, author: Patrick O’Brian, cover: the-fortune-of-war.webp, drawn: true}
+- {title: HMS Surprise, author: Patrick O’Brian, cover: hms-surprise.webp, drawn: true}
+- {title: The Ionian Mission, author: Patrick O’Brian, cover: the-ionian-mission.webp, drawn: true}
+- {title: The Letter of Marque, author: Patrick O’Brian, cover: the-letter-of-marque.webp, drawn: true}
+- {title: The Mauritius Command, author: Patrick O’Brian, cover: the-mauritius-command.webp, drawn: true}
+- {title: The Reverse of the Medal, author: Patrick O’Brian, cover: the-reverse-of-the-medal.webp, drawn: true}
+- {title: The Surgeon’s Mate, author: Patrick O’Brian, cover: the-surgeons-mate.webp, drawn: true}
+- {title: Treason’s Harbour, author: Patrick O’Brian, cover: treasons-harbour.webp, drawn: true}
+- {title: American Psycho, author: Bret Easton Ellis, cover: american-psycho.webp, drawn: true}
+- {title: Cat’s Cradle, author: Kurt Vonnegut, cover: cats-cradle.webp, drawn: true}
+- {title: Cobralingus, author: Jeff Noon, cover: cobralingus.webp, drawn: true}
+- {title: The Crying of Lot 49, author: Thomas Pynchon, cover: the-crying-of-lot-49.webp, drawn: true}
+- {title: The Dice Man, author: Luke Rhinehart, cover: the-dice-man.webp, drawn: true}
+- {title: The French Lieutenant’s Woman, author: John Fowles, cover: the-french-lieutenants-woman.webp, drawn: true}
+- {title: Glamorama, author: Bret Easton Ellis, cover: glamorama.webp, drawn: true}
+- {title: In the Lake of the Woods, author: Tim O’Brien, cover: in-the-lake-of-the-woods.webp, drawn: true}
+- {title: A Maggot, author: John Fowles, cover: a-maggot.webp, drawn: true}
+- {title: Money, author: Martin Amis, cover: money.webp, drawn: true}
+- {title: Time’s Arrow, author: Martin Amis, cover: times-arrow.webp, drawn: true}
+- {title: Underworld, author: Don DeLillo, cover: underworld.webp, drawn: true}
+- {title: "Unlikely Stories, Mostly", author: Alasdair Gray, cover: unlikely-stories-mostly.webp, drawn: true}
+- {title: Inverted World, author: Christopher Priest, cover: inverted-world.webp, drawn: true}
+- {title: The Space Machine, author: Christopher Priest, cover: the-space-machine.webp, drawn: true}
+- {title: A Dream of Wessex, author: Christopher Priest, cover: a-dream-of-wessex.webp, drawn: true}
+- {title: The Affirmation, author: Christopher Priest, cover: the-affirmation.webp, drawn: true}
+- {title: The Glamour, author: Christopher Priest, cover: the-glamour.webp, drawn: true}
+- {title: The Quiet Woman, author: Christopher Priest, cover: the-quiet-woman.webp, drawn: true}
+- {title: The Extremes, author: Christopher Priest, cover: the-extremes.webp, drawn: true}
+- {title: An American Story, author: Christopher Priest, cover: an-american-story.webp, drawn: true}
+- {title: "2001: A Space Odyssey", author: Arthur C. Clarke, cover: 2001-a-space-odyssey.webp, drawn: true}
+- {title: "2010: Odyssey Two", author: Arthur C. Clarke, cover: 2010-odyssey-two.webp, drawn: true}
+- {title: "2061: Odyssey Three", author: Arthur C. Clarke, cover: 2061-odyssey-three.webp, drawn: true}
+- {title: "3001: The Final Odyssey", author: Arthur C. Clarke, cover: 3001-the-final-odyssey.webp, drawn: true}
+- {title: ’Salem’s Lot, author: Stephen King, cover: salems-lot.webp, drawn: true}
+- {title: OtherSyde, author: J. Michael Straczynski, cover: othersyde.webp, drawn: true}
+- {title: The Caves of Steel, author: Isaac Asimov, cover: the-caves-of-steel.webp, drawn: true}
+- {title: Foundation, author: Isaac Asimov, cover: foundation.webp, drawn: true}
+- {title: Foundation and Empire, author: Isaac Asimov, cover: foundation-and-empire.webp, drawn: true}
+- {title: Do Androids Dream of Electric Sheep?, author: Philip K. Dick, cover: do-androids-dream-of-electric-sheep.webp, drawn: true}
+- {title: Beyond Lies the Wub, author: Philip K. Dick, cover: beyond-lies-the-wub.webp, drawn: true}
+- {title: The Cosmic Puppets, author: Philip K. Dick, cover: the-cosmic-puppets.webp, drawn: true}
+- {title: We Can Build You, author: Philip K. Dick, cover: we-can-build-you.webp, drawn: true}
+- {title: The Three Stigmata of Palmer Eldritch, author: Philip K. Dick, cover: the-three-stigmata-of-palmer-eldritch.webp, drawn: true}
+- {title: A Scanner Darkly, author: Philip K. Dick, cover: a-scanner-darkly.webp, drawn: true}
