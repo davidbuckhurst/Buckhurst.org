@@ -2,25 +2,29 @@
 // show is in the address, as in /books/#horror, so that it can be linked to and the
 // Back button works.
 {
-  const books = document.querySelector('.reading'), previous = books.querySelector('.shelves');
-  // "Previous" is the first link and stands for all the themes, which open from it.
-  const [back, ...years] = books.querySelectorAll('.years a');
-  const links = [...previous.querySelectorAll('.themes a'), ...years];
+  const books = document.querySelector('.reading');
+  // Each choice at the top has its own group of themes, and opens the first of them.
+  // A group with no themes to choose between is a single list, which its choice opens.
+  const choices = [...books.querySelectorAll('.years a')];
+  const groups = [...books.querySelectorAll('.group')].map((group, i) => {
+    const themes = [...group.querySelectorAll('.themes a')];
+    return { group, choice: choices[i], links: themes.length ? themes : [choices[i]] };
+  });
   // The addresses are only for finding a theme here: with no such place left on the
   // page, a link to one opens at the top, with the themes in view.
-  const shelves = links.map(a => document.getElementById(a.hash.slice(1)));
-  for (const shelf of shelves) shelf.removeAttribute('id');
+  const shelves = new Map(groups.flatMap(g => g.links).map(a => [a.hash, document.getElementById(a.hash.slice(1))]));
+  for (const shelf of shelves.values()) shelf.removeAttribute('id');
+  const mark = (a, on) => on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
   const show = () => {
-    const chosen = links.find(a => a.hash === location.hash) || links[0];
-    const mark = (a, on) => on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
-    links.forEach((a, i) => {
-      mark(a, a === chosen);
-      shelves[i].hidden = a !== chosen;
-    });
-    previous.hidden = years.includes(chosen);
-    mark(back, !previous.hidden);
+    const hash = shelves.has(location.hash) ? location.hash : choices[0].hash;
+    for (const [id, shelf] of shelves) shelf.hidden = id !== hash;
+    for (const { group, choice, links } of groups) {
+      for (const a of links) mark(a, a.hash === hash);
+      group.hidden = !links.some(a => a.hash === hash);
+      mark(choice, !group.hidden);
+    }
     document.querySelector('.chosen')?.classList.remove('chosen');
-    return shelves[links.indexOf(chosen)];
+    return shelves.get(hash);
   };
   books.addEventListener('click', e => {
     const link = e.target.closest('a');

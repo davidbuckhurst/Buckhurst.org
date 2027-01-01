@@ -1,0 +1,12 @@
+<script>
+// A new order on every visit, set before the covers are first shown. This follows
+// the covers that it shuffles.
+{
+  const every = document.currentScript.previousElementSibling, covers = [...every.children];
+  for (let i = covers.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [covers[i], covers[j]] = [covers[j], covers[i]];
+  }
+  every.append(...covers);
+}
+</script>

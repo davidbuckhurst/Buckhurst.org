@@ -9,10 +9,11 @@ permalink: /books/
 <p class="lead">Every year I pick a theme or genre to help focus my reading selection. This year (2027) is “The Great American Novel”.</p>
 {% assign themes = site.data.books | where_exp: "t", "t.unread != true" %}{% assign lists = site.data.books | where: "unread", true %}<div class="reading">
 <nav class="themes years" aria-label="Reading">
-<a href="#all" aria-current="true">Previous</a>
-{% for t in lists %}<a href="#{{ t.id }}">{{ t.year }}: {{ t.title }}</a>
-{% endfor %}</nav>
-<div class="shelves">
+<a href="#all" aria-current="true">Previous Years</a>
+{% for t in lists %}<a href="#{{ t.id }}">{{ t.year }}</a>
+{% endfor %}<a href="#future">Future Themes</a>
+</nav>
+<div class="group shelves">
 <nav class="themes" aria-label="Themes">
 <a href="#all" aria-current="true">All Books</a>
 {% for t in themes %}<a href="#{{ t.id }}">{{ t.title }}</a>
@@ -22,18 +23,7 @@ permalink: /books/
 <h2 class="sr" tabindex="-1">All Books</h2>
 <div class="every">
 {% for t in themes %}{% for b in t.books %}{% include book-link.html %}{% endfor %}{% for b in t.more %}{% include book-link.html %}{% endfor %}{% endfor %}{% assign t = nil %}{% for b in site.data.books_other %}{% include book-link.html %}{% endfor %}</div>
-<script>
-// A new order on every visit, set before the covers are first shown.
-{
-  const every = document.querySelector('.every'), covers = [...every.children];
-  for (let i = covers.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [covers[i], covers[j]] = [covers[j], covers[i]];
-  }
-  every.append(...covers);
-}
-</script>
-</section>
+{% include shuffle.html %}</section>
 {% for t in themes %}<section class="shelf" id="{{ t.id }}" hidden>
 <h2 tabindex="-1">{{ t.title }}</h2>
 {% if t.books %}<ol>
@@ -46,13 +36,29 @@ permalink: /books/
 {% endif %}</section>
 {% endfor %}</div>
 </div>
-{% for t in lists %}<section class="shelf" id="{{ t.id }}" hidden>
-<h2 class="sr" tabindex="-1">{{ t.year }}: {{ t.title }}</h2>
+{% for t in lists %}<div class="group" hidden>
+<section class="shelf" id="{{ t.id }}">
+<h2 tabindex="-1">{{ t.title }}</h2>
 <p class="to-read">A dashed outline means I haven’t read it yet.</p>
-<ul class="unread">
-{% for b in t.more %}<li><img src="{{ '/assets/images/books/' | append: b.cover | relative_url }}" alt="" width="600" height="900" loading="lazy">{{ b.title | escape }} <span>{{ b.author }}, {{ b.year }}</span></li>
-{% endfor %}</ul>
-</section>
+{% include unread.html %}</section>
+</div>
+{% endfor %}<div class="group shelves" hidden>
+<nav class="themes" aria-label="Future Themes">
+<a href="#future" aria-current="true">All Future Themes</a>
+{% for t in site.data.books_future %}<a href="#{{ t.id }}">{{ t.title }}</a>
+{% endfor %}</nav>
+<div>
+<section class="shelf" id="future">
+<h2 class="sr" tabindex="-1">All Future Themes</h2>
+<p class="to-read">Ideas for the years to come. A dashed outline means I haven’t read it yet.</p>
+<div class="every unread">
+{% for t in site.data.books_future %}{% for b in t.more %}{% include book-link.html %}{% endfor %}{% endfor %}</div>
+{% include shuffle.html %}</section>
+{% for t in site.data.books_future %}<section class="shelf" id="{{ t.id }}" hidden>
+<h2 tabindex="-1">{{ t.title }}</h2>
+{% include unread.html %}</section>
 {% endfor %}</div>
-<noscript><style>.shelf[hidden]{display:block}.themes a::before{background:var(--bg)!important}</style></noscript>
+</div>
+</div>
+<noscript><style>.shelf[hidden],.group[hidden]{display:block}.themes a::before{background:var(--bg)!important}</style></noscript>
 <script src="{{ '/assets/books.js' | relative_url }}"></script>

@@ -1,0 +1,3 @@
+<ul class="unread">
+{% for b in t.more %}<li data-book="{{ b.cover }}"><img src="{{ '/assets/images/books/' | append: b.cover | relative_url }}" alt="" width="600" height="900" loading="lazy">{{ b.title | escape }} <span>{{ b.author }}, {{ b.year }}</span></li>
+{% endfor %}</ul>
