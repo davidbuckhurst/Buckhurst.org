@@ -140,19 +140,20 @@
 - id: post-apocalyptic-fiction
   title: Post-Apocalyptic Fiction
   books:
-    - {title: Riddley Walker, author: Russell Hoban, year: 1980, cover: riddley-walker.webp, drawn: true}
-    - {title: A Canticle for Leibowitz, author: Walter M. Miller Jr., year: 1959, cover: a-canticle-for-leibowitz.webp, drawn: true}
     - {title: The Road, author: Cormac McCarthy, year: 2006, cover: the-road.webp, drawn: true}
+    - {title: Earth Abides, author: George R. Stewart, year: 1949, cover: earth-abides.webp, drawn: true}
+    - {title: The Day of the Triffids, author: John Wyndham, year: 1951, cover: the-day-of-the-triffids.webp, drawn: true}
   more:
-    - {title: Earth Abides, author: George R. Stewart, cover: earth-abides.webp, drawn: true}
-    - {title: The Day of the Triffids, author: John Wyndham, cover: the-day-of-the-triffids.webp, drawn: true}
     - {title: Metronome, author: Tom Watson, cover: metronome.webp, drawn: true}
 - id: nuclear-survival-fiction
   title: Nuclear Survival Fiction
   books:
+    - {title: Riddley Walker, author: Russell Hoban, year: 1980, cover: riddley-walker.webp, drawn: true}
+    - {title: A Canticle for Leibowitz, author: Walter M. Miller Jr., year: 1959, cover: a-canticle-for-leibowitz.webp, drawn: true}
     - {title: "Alas, Babylon", author: Pat Frank, year: 1959, cover: alas-babylon.webp, drawn: true}
-    - {title: Z for Zachariah, author: Robert C. O’Brien, year: 1974, cover: z-for-zachariah.webp, drawn: true}
-    - {title: Toward the End of Time, author: John Updike, year: 1997, cover: toward-the-end-of-time.webp, drawn: true}
+  more:
+    - {title: Z for Zachariah, author: Robert C. O’Brien, cover: z-for-zachariah.webp, drawn: true}
+    - {title: Toward the End of Time, author: John Updike, cover: toward-the-end-of-time.webp, drawn: true}
 - id: female-authors
   title: Female Authors
   books:
