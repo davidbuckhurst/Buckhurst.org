@@ -27,11 +27,11 @@ permalink: /books/
 {% for t in themes %}<section class="shelf" id="{{ t.id }}" hidden>
 <h2 tabindex="-1">{{ t.title }}</h2>
 {% if t.books %}<ol>
-{% for b in t.books %}<li data-book="{{ b.cover }}"><img src="{{ '/assets/images/books/' | append: b.cover | relative_url }}" alt="{% if b.drawn %}Illustration for{% else %}Cover of{% endif %} {{ b.title | escape }}" width="600" height="900" loading="lazy"><h3>{{ b.title | escape }}</h3><p>{{ b.author }}, {{ b.year }}</p></li>
+{% for b in t.books %}<li data-book="{{ b.cover }}"><img src="{{ '/assets/images/books/' | append: b.cover | relative_url }}" alt="{% if b.drawn %}Illustration for{% else %}Cover of{% endif %} {{ b.title | escape }}" width="600" height="900" loading="lazy"><h3>{% include book-title.html %}</h3><p>{{ b.author }}, {{ b.year }}</p></li>
 {% endfor %}</ol>
 {% endif %}{% if t.more %}{% if t.books %}<h3 class="also">Other highlights</h3>
 {% endif %}<ul>
-{% for b in t.more %}<li data-book="{{ b.cover }}"><img src="{{ '/assets/images/books/' | append: b.cover | relative_url }}" alt="" width="600" height="900" loading="lazy">{{ b.title | escape }} <span>{{ b.author }}</span></li>
+{% for b in t.more %}<li data-book="{{ b.cover }}"><img src="{{ '/assets/images/books/' | append: b.cover | relative_url }}" alt="" width="600" height="900" loading="lazy">{% include book-title.html %} <span>{{ b.author }}</span></li>
 {% endfor %}</ul>
 {% endif %}</section>
 {% endfor %}</div>
@@ -59,5 +59,13 @@ permalink: /books/
 {% endfor %}</div>
 </div>
 </div>
+<dialog class="about" aria-labelledby="about-title" data-src="{{ '/books/about.json' | relative_url }}" data-covers="{{ '/assets/images/books/' | relative_url }}">
+<button type="button" class="shut" aria-label="Close">×</button>
+<img alt="" width="600" height="900">
+<div><h2 id="about-title"></h2><p class="by"></p>
+<blockquote></blockquote>
+<div class="summary"><p class="text"></p><p class="credit">From <a class="article"></a> on Wikipedia, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p></div>
+<a class="more" href="#all"></a></div>
+</dialog>
 <noscript><style>.shelf[hidden],.group[hidden]{display:block}.themes a::before{background:var(--bg)!important}</style></noscript>
 <script src="{{ '/assets/books.js' | relative_url }}"></script>

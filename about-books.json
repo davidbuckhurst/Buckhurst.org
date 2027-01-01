@@ -1,0 +1,7 @@
+---
+layout: null
+permalink: /books/about.json
+---
+{
+{% assign first = true %}{% assign read = site.data.books | concat: site.data.books_future %}{% for t in read %}{% for b in t.books %}{% include book-data.html %}{% endfor %}{% for b in t.more %}{% include book-data.html %}{% endfor %}{% endfor %}{% assign t = nil %}{% for b in site.data.books_other %}{% include book-data.html %}{% endfor %}
+}

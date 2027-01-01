@@ -1,0 +1,30 @@
+# What opens when some books are chosen, under the name of the book's cover. "quote" is
+# the book's own words, checked against "checked", a published copy. "summary" is
+# sentences copied unchanged from the English Wikipedia article in "article", with … where
+# some are left out. Wikipedia's words are under CC BY-SA 4.0, which the page says.
+# Leave out either one if there is nothing to copy it from: never write it from memory.
+a-short-stay-in-hell:
+  quote: "Although I have loved many, there has been only one genuine love in my near-eternally stretched life – Rachel who fell to the bottom of the library without me."
+  checked: https://www.everand.com/book/193800916/A-Short-Stay-in-Hell
+  article: A_Short_Stay_in_Hell
+  summary: "A Short Stay in Hell is a 2009 psychological horror novella by the American writer Steven L. Peck. It follows Soren Johanssen, a condemned soul in Hell — which has taken the form of a library orders of magnitude larger than the known universe — tasked with searching for a book that perfectly describes his Earthly life."
+blindsight:
+  quote: "It didn’t start out here. Not with the scramblers or Rorschach, not with Big Ben or Theseus or the vampires."
+  checked: https://science.whoi.edu/users/mcgillic/cruises/nbp1201/pictures/Josh/peter%20watts%20books/PeterWatts_Blindsight.pdf
+  article: Blindsight_(Watts_novel)
+  summary: "Blindsight is a hard science fiction novel by Canadian writer Peter Watts, published by Tor Books in 2006. … The story follows a crew of astronauts sent to investigate a trans-Neptunian comet dubbed “Burns-Caulfield” that has been found to be transmitting an unidentified radio signal, followed by their subsequent first contact. The novel explores themes of identity, consciousness, free will, artificial intelligence, neurology, and game theory as well as evolution and biology."
+annihilation:
+  quote: "The tower, which was not supposed to be there, plunges into the earth in a place just before the black pine forest begins to give way to swamp and then the reeds and wind-gnarled trees of the marsh flats."
+  checked: https://weirdfictionreview.com/2014/02/annihilation-by-jeff-vandermeer-excerpt
+  article: Annihilation_(VanderMeer_novel)
+  summary: "Annihilation is a 2014 novel by Jeff VanderMeer and is the first book of the Southern Reach Series. The novel follows a team of four women who are sent into a government-managed, uninhabited location called Area X to study and survey the land and ecosystem. They are the twelfth expedition, with previous expeditions having fallen apart due to disappearances, suicides, aggressive cancers, and mental trauma."
+the-book-of-skulls:
+  quote: "How would that be for irony, eh? Four sterling young men heading west to win eternal life, wiped out by a truck driver on the New England Thruway."
+  checked: https://www.everand.com/book/372491445/The-Book-of-Skulls
+  article: The_Book_of_Skulls
+  summary: "The Book of Skulls is a science fiction novel by American writer Robert Silverberg, first published in 1972. … The plot concerns four college students who discover a Catalan manuscript, The Book of Skulls, dealing with an order of monks living in a monastery in the Arizona desert, whose members allegedly have the power to bestow immortality on those who complete their initiation rite."
+the-divine-farce:
+  quote: "We were in darkness. It was our home."
+  checked: https://www.everand.com/book/352547409/The-Divine-Farce
+  article: The_Divine_Farce
+  summary: "The Divine Farce is a 2009 horror novella by Michael Graziano about a man navigating an ambiguous afterlife. The narrator, referred to only by Sage, shares a cramped cell with a man and a woman named Rose and Henry. As their world continues to expand, so does Sage’s perspective on their shared universe."
