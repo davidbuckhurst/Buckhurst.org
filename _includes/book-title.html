@@ -1,0 +1,1 @@
+{% assign k = b.cover | remove: '.webp' %}{% if site.data.books_about[k] %}<button type="button" data-about="{{ b.cover }}">{{ b.title | escape }}</button>{% else %}{{ b.title | escape }}{% endif %}
